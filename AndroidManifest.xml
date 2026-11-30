@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.foodlife.android"
+    android:versionCode="13" android:versionName="2.4.2">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:allowBackup="false" android:enableOnBackInvokedCallback="false"
+        android:usesCleartextTraffic="false"
+        android:extractNativeLibs="true" android:label="食刻健康 FoodLife" android:icon="@drawable/foodlife" android:theme="@style/FoodLifeTheme">
+        <provider android:name="app.foodlife.MealPhotoProvider"
+            android:authorities="app.foodlife.android.meal-photo"
+            android:exported="false" android:grantUriPermissions="true" />
+        <activity android:name="app.foodlife.MealPhotoActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name="app.foodlife.MainActivity" android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

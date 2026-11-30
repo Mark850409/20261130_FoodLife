@@ -1,0 +1,11 @@
+<resources>
+    <style name="FoodLifeTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">#196650</item>
+        <item name="android:windowBackground">#F4F7F1</item>
+        <item name="android:statusBarColor">#F4F7F1</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#FDFDF9</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

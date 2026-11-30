@@ -1,0 +1,963 @@
+# id	name	food group	portion	kcal	protein_g	carbs_g	fat_g	channel	brand	source note	source URL	aliases
+3af57a890e335843	玉米蛋餅	0	1 份（約 130 g）	331	10.0	39.0	15.0	1		一般份量估算	
+0c7e141d74c98c78	培根蛋餅	0	1 份（約 140 g）	395	14.0	33.0	23.0	1		一般份量估算	
+36682e7cb1fdc0af	薯餅蛋餅	0	1 份（約 155 g）	444	11.0	46.0	24.0	1		一般份量估算	
+e3a8c956ad440ae5	泡菜蛋餅	0	1 份（約 130 g）	323	10.0	37.0	15.0	1		一般份量估算	
+2aebf11af4076752	蔬菜蛋餅	0	1 份（約 140 g）	310	10.0	36.0	14.0	1		一般份量估算	
+2e04f517c154e09e	肉鬆蛋餅	0	1 份（約 130 g）	357	13.0	38.0	17.0	1		一般份量估算	
+a0274cd210f7af3b	九層塔蛋餅	0	1 份（約 110 g）	294	10.0	32.0	14.0	1		一般份量估算	
+1a65f2d6316129e3	鮮奶饅頭	0	1 個（約 100 g）	255	8.0	49.0	3.0	1		一般份量估算	
+d6895c422812a24f	黑糖饅頭	0	1 個（約 100 g）	258	6.0	54.0	2.0	1		一般份量估算	
+c2b6acf1cacc93a9	饅頭夾蛋	0	1 個（約 150 g）	333	13.0	50.0	9.0	1		一般份量估算	
+3ec47c04f2547a47	菜包	0	1 個（約 115 g）	238	7.0	39.0	6.0	1		一般份量估算	
+8a9a91ee7ae88f1c	豆沙包	0	1 個（約 95 g）	231	6.0	45.0	3.0	1		一般份量估算	
+9c49a821654f9c02	小籠包	0	6 顆（約 180 g）	412	16.0	42.0	20.0	1		一般份量估算	
+aee081659013fc6f	飯糰加蛋	0	1 個（約 260 g）	600	19.0	77.0	24.0	1		一般份量估算	
+32594d25d909a3f4	紫米飯糰	0	1 個（約 210 g）	457	11.0	74.0	13.0	1		一般份量估算	
+3f759c917d8e09c8	燒餅夾蛋	0	1 份（約 130 g）	395	14.0	42.0	19.0	1		一般份量估算	
+2284d899461bb69c	油條	0	1 根（約 65 g）	308	5.0	27.0	20.0	1		一般份量估算	
+98b5e532cb07600f	中式鹹豆漿	0	1 碗（約 300 mL）	199	13.0	12.0	11.0	1		一般份量估算	
+520f4ed1d87ffac6	韭菜盒子	0	1 個（約 120 g）	327	9.0	39.0	15.0	1		一般份量估算	
+e97f685c437fff8b	鍋貼	0	5 顆（約 130 g）	302	11.0	33.0	14.0	1		一般份量估算	
+3cb47fa145d07376	蔥抓餅	0	1 張（約 105 g）	351	7.0	38.0	19.0	1		一般份量估算	
+4c8c33785b8734d2	白吐司	0	2 片（約 60 g）	163	5.0	29.0	3.0	1		一般份量估算	
+c6ae91d4d87acb8f	全麥吐司	0	2 片（約 65 g）	167	7.0	28.0	3.0	1		一般份量估算	
+a41e6f4b78367e96	草莓果醬吐司	0	1 份（約 90 g）	260	6.0	50.0	4.0	1		一般份量估算	
+d877284aa00da6cc	奶油吐司	0	1 份（約 75 g）	268	5.0	35.0	12.0	1		一般份量估算	
+406490220264893e	巧克力厚片吐司	0	1 片（約 90 g）	342	7.0	47.0	14.0	1		一般份量估算	
+72e926a1ea826464	蒜香厚片	0	1 片（約 90 g）	327	7.0	41.0	15.0	1		一般份量估算	
+7fb576416d4e6105	法式吐司	0	1 份（約 135 g）	394	13.0	45.0	18.0	1		一般份量估算	
+cb57498cea136609	肉鬆吐司	0	1 份（約 110 g）	340	12.0	37.0	16.0	1		一般份量估算	
+fd3f010e81ab7926	里肌豬排蛋吐司	0	1 份（約 155 g）	411	23.0	37.0	19.0	1		一般份量估算	
+5d89d81cffa7e555	總匯三明治	0	1 份（約 235 g）	548	25.0	58.0	24.0	1		一般份量估算	
+e7fa168a75ad4335	雞腿蛋漢堡	0	1 個（約 195 g）	503	26.0	48.0	23.0	1		一般份量估算	
+140bf8fcbd3ffd91	卡啦雞腿堡	0	1 個（約 190 g）	530	23.0	51.0	26.0	1		一般份量估算	
+6f9a16f275aafdd2	牛肉起司堡	0	1 個（約 180 g）	503	25.0	40.0	27.0	1		一般份量估算	
+94c4abadcf3a72bc	培根蛋貝果	0	1 份（約 160 g）	454	19.0	54.0	18.0	1		一般份量估算	
+c2ca62f6132a423d	鮪魚可頌	0	1 份（約 140 g）	426	15.0	33.0	26.0	1		一般份量估算	
+cae2685dc2371b72	雞蛋沙拉三明治	0	1 份（約 130 g）	351	11.0	34.0	19.0	1		一般份量估算	
+32714373291acd9a	雞排便當	1	1 盒（約 540 g）	896	38.0	105.0	36.0	1		一般份量估算	
+276240398355b15b	炸魚排便當	1	1 盒（約 520 g）	796	31.0	105.0	28.0	1		一般份量估算	
+606f70507d3109df	滷雞腿便當	1	1 盒（約 550 g）	774	37.0	98.0	26.0	1		一般份量估算	
+1ecb55bdb4fdb4f9	燒臘三寶飯	1	1 盒（約 520 g）	837	35.0	91.0	37.0	1		一般份量估算	
+bb6505a76382c23c	叉燒飯	1	1 盒（約 480 g）	708	32.0	91.0	24.0	1		一般份量估算	
+08de933dcbc3268c	烤鴨飯	1	1 盒（約 500 g）	802	32.0	92.0	34.0	1		一般份量估算	
+a6657be3e95ef169	控肉飯便當	1	1 盒（約 510 g）	866	27.0	95.0	42.0	1		一般份量估算	
+734b434145ff5b90	乾煎鯖魚便當	1	1 盒（約 490 g）	732	34.0	95.0	24.0	1		一般份量估算	
+38645cd60ac3577c	蝦仁炒飯	1	1 盤（約 410 g）	698	24.0	92.0	26.0	1		一般份量估算	
+786b649d6ee5e7f1	肉絲蛋炒飯	1	1 盤（約 420 g）	710	24.0	95.0	26.0	1		一般份量估算	
+204f7ca375fe7722	香腸炒飯	1	1 盤（約 420 g）	743	23.0	93.0	31.0	1		一般份量估算	
+362e220340fd108c	泡菜炒飯	1	1 盤（約 390 g）	591	17.0	88.0	19.0	1		一般份量估算	
+8ab798a6ce3a115d	廣州炒麵	1	1 盤（約 450 g）	636	24.0	81.0	24.0	1		一般份量估算	
+f021e8323f6b618f	沙茶牛肉炒麵	1	1 盤（約 430 g）	665	27.0	83.0	25.0	1		一般份量估算	
+2819e74bd4c7a028	咖哩雞肉飯	1	1 盤（約 460 g）	662	27.0	89.0	22.0	1		一般份量估算	
+450543e32d5514ad	日式豬排咖哩飯	1	1 盤（約 500 g）	812	31.0	100.0	32.0	1		一般份量估算	
+6aeeb6f8c7bb2cda	親子丼	1	1 碗（約 470 g）	655	32.0	89.0	19.0	1		一般份量估算	
+e3d593e120cc0cd2	牛丼	1	1 碗（約 450 g）	644	24.0	83.0	24.0	1		一般份量估算	
+4186a0feb3a04a81	日式炸豬排丼	1	1 碗（約 490 g）	761	29.0	96.0	29.0	1		一般份量估算	
+6f1acf3a1bf203b7	白飯	1	1 碗（約 150 g）	192	4.0	43.0	0.5	1		一般份量估算	
+af07288a11b81472	糙米飯	1	1 碗（約 150 g）	174	4.0	36.0	1.6	1		一般份量估算	
+5d39c57c670519fe	紫米飯	1	1 碗（約 150 g）	185	4.0	40.0	1.0	1		一般份量估算	
+df2e3b5b7691208a	麻油雞飯	1	1 份（約 320 g）	535	21.0	61.0	23.0	1		一般份量估算	
+1c1ee1cc44c0f198	筒仔米糕	1	1 個（約 150 g）	321	8.0	43.0	13.0	1		一般份量估算	
+4feceb2a58c46f2b	肉粽	1	1 顆（約 190 g）	456	15.0	54.0	20.0	1		一般份量估算	
+a0f3fcdd43766039	素粽	1	1 顆（約 180 g）	377	9.0	56.0	13.0	1		一般份量估算	
+42b4603db175a388	油飯	1	1 碗（約 180 g）	357	10.0	50.0	13.0	1		一般份量估算	
+97145acfb5ef9edf	肉燥麵	1	1 碗（約 295 g）	504	16.0	65.0	20.0	1		一般份量估算	
+8064b39978b4147e	麻醬麵	1	1 碗（約 295 g）	550	15.0	73.0	22.0	1		一般份量估算	
+ede9220ee8e956b6	榨菜肉絲麵	1	1 碗（約 550 g）	470	21.0	65.0	14.0	1		一般份量估算	
+2e6a4961c4f93ed8	餛飩麵	1	1 碗（約 550 g）	497	21.0	65.0	17.0	1		一般份量估算	
+d54a5c417d4fea51	陽春湯麵	1	1 碗（約 470 g）	402	12.0	66.0	10.0	1		一般份量估算	
+6ac56ef74abdad76	清燉牛肉麵	1	1 碗（約 640 g）	593	34.0	76.0	17.0	1		一般份量估算	
+0ec0ab3ae2690604	牛肉湯麵	1	1 碗（約 540 g）	482	14.0	75.0	14.0	1		一般份量估算	
+7fe227b378fd5342	鍋燒意麵	1	1 碗（約 590 g）	531	24.0	57.0	23.0	1		一般份量估算	
+796913619b436306	鍋燒烏龍麵	1	1 碗（約 610 g）	465	24.0	63.0	13.0	1		一般份量估算	
+4243fac1e13562b8	鍋燒冬粉	1	1 碗（約 570 g）	395	21.0	53.0	11.0	1		一般份量估算	
+7e8869c1b1448708	米粉湯	1	1 碗（約 380 g）	338	10.0	52.0	10.0	1		一般份量估算	
+46472ea176407116	炒米粉	1	1 盤（約 260 g）	444	10.0	65.0	16.0	1		一般份量估算	
+cdcb3652da866c30	炒粄條	1	1 盤（約 360 g）	570	16.0	77.0	22.0	1		一般份量估算	
+7c9513d9ed009c2e	客家湯粄條	1	1 碗（約 530 g）	470	17.0	69.0	14.0	1		一般份量估算	
+e3d397a6f062fbd5	蚵仔麵線	1	1 碗（約 365 g）	266	11.0	42.0	6.0	1		一般份量估算	
+603f25eeac878f8f	大腸麵線	1	1 碗（約 385 g）	321	12.0	48.0	9.0	1		一般份量估算	
+098bc8148edfbab9	海鮮粥	1	1 碗（約 500 g）	364	25.0	48.0	8.0	1		一般份量估算	
+de0aee7bf36fa459	皮蛋瘦肉粥	1	1 碗（約 480 g）	362	19.0	49.0	10.0	1		一般份量估算	
+17fec2bd99375ace	清粥	1	1 碗（約 300 g）	127	3.0	28.0	0.3	1		一般份量估算	
+9db8808b22f1f2be	虱目魚肚粥	1	1 碗（約 490 g）	485	25.0	49.0	21.0	1		一般份量估算	
+0ec7d0f8549d865b	青醬雞肉義大利麵	1	1 盤（約 410 g）	632	29.0	75.0	24.0	1		一般份量估算	
+75180a16b1a855d9	番茄肉醬義大利麵	1	1 盤（約 400 g）	588	25.0	77.0	20.0	1		一般份量估算	
+2b576d96d2dc1ef7	奶油培根義大利麵	1	1 盤（約 420 g）	675	24.0	75.0	31.0	1		一般份量估算	
+dbe4244fb6dd3bb0	高麗菜水餃	1	10 顆（約 225 g）	428	14.0	57.0	16.0	1		一般份量估算	
+2a3fd80f93d50413	韭菜水餃	1	10 顆（約 225 g）	429	16.0	53.0	17.0	1		一般份量估算	
+de345c60a12ccf72	鮮蝦水餃	1	10 顆（約 230 g）	418	22.0	51.0	14.0	1		一般份量估算	
+3aa48a45cdbe4466	越式牛肉河粉	1	1 碗（約 600 g）	505	29.0	68.0	13.0	1		一般份量估算	
+1c652021ab7f2d1d	泰式打拋豬飯	1	1 盤（約 435 g）	704	29.0	84.0	28.0	1		一般份量估算	
+26291e62ced5ceeb	蚵仔煎	2	1 份（約 235 g）	396	13.0	50.0	16.0	1		一般份量估算	
+0f477ddf1c9424dd	潤餅	2	1 捲（約 185 g）	361	11.0	50.0	13.0	1		一般份量估算	
+02cb3524584e5249	刈包	2	1 個（約 150 g）	423	14.0	40.0	23.0	1		一般份量估算	
+8808f4126d19466b	清蒸肉圓	2	1 顆（約 165 g）	352	11.0	50.0	12.0	1		一般份量估算	
+3cb8b6072bd5cf03	油炸肉圓	2	1 顆（約 170 g）	423	11.0	52.0	19.0	1		一般份量估算	
+fa2928c3d0961a53	蒸碗粿	2	1 碗（約 190 g）	327	8.0	49.0	11.0	1		一般份量估算	
+91d7d0d546b014ed	咸粿	2	1 份（約 140 g）	219	5.0	34.0	7.0	1		一般份量估算	
+f9f00fe28e5cb59d	烤甜不辣	2	2 片（約 100 g）	263	11.0	30.0	11.0	1		一般份量估算	
+62912aa220ddb5b2	甜不辣羹	2	1 碗（約 300 g）	303	13.0	38.0	11.0	1		一般份量估算	
+ac1f6f9b57ef49de	台式臭豆腐	2	1 份（約 180 g）	360	16.0	29.0	20.0	1		一般份量估算	
+b9bf1bd583bc8f98	鹽酥雞	2	1 份（約 150 g）	441	29.0	25.0	25.0	1		一般份量估算	
+c4eabe547a0cdba7	炸雞排	2	1 片（約 190 g）	581	36.0	35.0	33.0	1		一般份量估算	
+c23883b03c0c57a4	炸地瓜	2	1 份（約 140 g）	368	3.0	53.0	16.0	1		一般份量估算	
+ccfece5df283ddb6	地瓜球	2	1 小袋（約 100 g）	337	2.0	53.0	13.0	1		一般份量估算	
+fd80238ea3bf815f	烤玉米	2	1 支（約 145 g 可食部）	260	5.0	42.0	8.0	1		一般份量估算	
+d07d9dc7142e9e50	煮玉米	2	1 支（約 130 g 可食部）	150	5.0	28.0	2.0	1		一般份量估算	
+a07327fbbda1dd6e	鹽水雞胸	2	1 份（約 110 g）	174	28.0	2.0	6.0	1		一般份量估算	
+e73e23dc7462cb2d	滷豆干	2	1 份（約 80 g）	135	13.0	5.0	7.0	1		一般份量估算	
+79e57183df8a420a	滷海帶	2	1 份（約 90 g）	56	1.5	8.0	2.0	1		一般份量估算	
+a11edbaa004b09cd	滷蛋	2	1 顆（約 50 g）	75	6.5	1.0	5.0	1		一般份量估算	
+6ff6ceb99098a9c4	荷包蛋	2	1 顆（約 55 g）	102	7.0	0.5	8.0	1		一般份量估算	
+abd3b2b1e4928df3	溏心蛋	2	1 顆（約 50 g）	75	6.5	1.0	5.0	1		一般份量估算	
+cc80fe2461698ea6	皮蛋豆腐	2	1 份（約 200 g）	200	15.0	8.0	12.0	1		一般份量估算	
+0fe3f77ff1fbf256	涼拌小黃瓜	2	1 小盤（約 100 g）	74	1.5	8.0	4.0	1		一般份量估算	
+55b1e910ebc3ab62	炒高麗菜	2	1 盤（約 150 g）	124	3.0	10.0	8.0	1		一般份量估算	
+ba4618b8448e1d11	炒空心菜	2	1 盤（約 150 g）	125	4.0	7.0	9.0	1		一般份量估算	
+85b8108c51623907	燙花椰菜	2	1 盤（約 150 g）	74	5.0	9.0	2.0	1		一般份量估算	
+84b03f11481d2fd5	炒杏鮑菇	2	1 盤（約 150 g）	132	4.0	11.0	8.0	1		一般份量估算	
+a6d8430498e8e7bd	涼拌毛豆	2	1 碟（約 80 g 可食部）	113	9.0	8.0	5.0	1		一般份量估算	
+39109abfecf233b2	滷筍絲	2	1 小盤（約 120 g）	103	2.0	8.0	7.0	1		一般份量估算	
+57d046366849b7b0	蒸蛋	2	1 碗（約 130 g）	111	9.0	3.0	7.0	1		一般份量估算	
+b6bcb59fea814f1f	番茄炒蛋	2	1 盤（約 185 g）	223	13.0	9.0	15.0	1		一般份量估算	
+f2e448b14a29d689	魚丸湯	2	1 碗（約 280 mL）	133	11.0	11.0	5.0	1		一般份量估算	
+8cae8e7c71d7109c	貢丸湯	2	1 碗（約 280 mL）	176	10.0	7.0	12.0	1		一般份量估算	
+f07035a6aed2c34a	酸辣湯	2	1 碗（約 300 mL）	192	9.0	21.0	8.0	1		一般份量估算	
+6e5e280b13224939	紫菜蛋花湯	2	1 碗（約 290 mL）	89	7.0	4.0	5.0	1		一般份量估算	
+0499da79f2d85348	蘿蔔排骨湯	2	1 碗（約 330 mL）	174	13.0	8.0	10.0	1		一般份量估算	
+f5fcc5f79a0d0fb8	蛤蜊湯	2	1 碗（約 300 mL）	86	11.0	6.0	2.0	1		一般份量估算	
+5e6e6354988328df	餛飩湯	2	1 碗（約 320 mL）	242	13.0	25.0	10.0	1		一般份量估算	
+f9d95c8a3e419f9f	剝皮辣椒雞湯	2	1 碗（約 310 mL）	194	19.0	7.0	10.0	1		一般份量估算	
+602b366fe9ca6752	無糖紅茶	3	1 杯（350 mL）	0	0.0	0.0	0.0	1		一般份量估算	
+e409d895bc98ffa8	無糖綠茶	3	1 杯（350 mL）	0	0.0	0.0	0.0	1		一般份量估算	
+8544a71a21f5701c	無糖烏龍茶	3	1 杯（350 mL）	0	0.0	0.0	0.0	1		一般份量估算	
+46ee8b44040933fb	半糖紅茶	3	1 杯（350 mL）	64	0.0	16.0	0.0	1		一般份量估算	
+0d59eb384130a00e	半糖綠茶	3	1 杯（350 mL）	64	0.0	16.0	0.0	1		一般份量估算	
+e404cdc8e2cf01d8	冬瓜茶	3	1 杯（500 mL）	188	0.0	47.0	0.0	1		一般份量估算	
+e80bfac941fdca64	鮮榨柳橙汁	3	1 杯（300 mL）	136	2.0	32.0	0.0	1		一般份量估算	
+fe1986a9b65f130d	現榨西瓜汁	3	1 杯（350 mL）	128	2.0	30.0	0.0	1		一般份量估算	
+d1d43812d1068f32	木瓜牛奶	3	1 杯（350 mL）	263	8.0	42.0	7.0	1		一般份量估算	
+3dd573c6287541ce	香蕉牛奶	3	1 杯（350 mL）	283	9.0	46.0	7.0	1		一般份量估算	
+a59a958151bd9ffa	米漿	3	1 杯（350 mL）	256	5.0	41.0	8.0	1		一般份量估算	
+f1bd7194e6780cf0	低脂鮮奶	3	1 杯（240 mL）	116	8.0	12.0	4.0	1		一般份量估算	
+681a4b09e08241aa	半糖鮮奶茶	3	1 杯（500 mL）	240	8.0	34.0	8.0	1		一般份量估算	
+4902a127d3d4e73a	珍珠鮮奶茶（半糖）	3	1 杯（500 mL）	360	8.0	64.0	8.0	1		一般份量估算	
+b299bf604e5ea586	珍珠奶茶（半糖）	3	1 杯（500 mL）	355	2.0	62.0	11.0	1		一般份量估算	
+c8c15f52e6290497	黑糖珍珠鮮奶	3	1 杯（500 mL）	424	10.0	69.0	12.0	1		一般份量估算	
+a911dc244ad8fa84	檸檬紅茶（半糖）	3	1 杯（500 mL）	136	0.0	34.0	0.0	1		一般份量估算	
+5ddc37404d082ca2	無糖冷萃咖啡	3	1 杯（350 mL）	4	0.0	1.0	0.0	1		一般份量估算	
+9f3c2c22b644f8c5	卡布奇諾（無糖）	3	1 杯（240 mL）	114	6.0	9.0	6.0	1		一般份量估算	
+f4b259687ea30299	蘋果	5	1 顆（約 160 g 可食部）	93	0.5	22.0	0.3	1		一般份量估算	
+a012ebb5a7f7f0f9	芭樂	5	1 份（約 150 g 可食部）	90	2.0	19.0	0.7	1		一般份量估算	
+2497c7f63d50be2b	柳橙	5	1 顆（約 140 g 可食部）	75	1.0	17.0	0.3	1		一般份量估算	
+d6b4a6f50b67a5d7	奇異果	5	1 顆（約 80 g 可食部）	56	1.0	12.0	0.4	1		一般份量估算	
+3454051daa8f1603	鳳梨	5	1 碗（約 150 g）	85	0.8	20.0	0.2	1		一般份量估算	
+9210f20d8a94af72	西瓜	5	1 碗（約 160 g）	54	1.0	12.0	0.2	1		一般份量估算	
+dd793a2d4b67148a	葡萄	5	1 碗（約 130 g）	99	1.0	23.0	0.3	1		一般份量估算	
+3c08124e93e02128	愛文芒果	5	1 碗（約 150 g）	108	1.0	25.0	0.5	1		一般份量估算	
+909e33138bf06248	火龍果	5	1 碗（約 150 g）	89	2.0	19.0	0.6	1		一般份量估算	
+f2cadeaa3ce16a23	蓮霧	5	2 顆（約 160 g 可食部）	51	1.0	11.0	0.3	1		一般份量估算	
+4f8e4eb01167b91d	木瓜	5	1 碗（約 150 g）	76	1.0	17.0	0.4	1		一般份量估算	
+3c713345e1a311bd	鳳梨酥	5	1 個（約 45 g）	210	2.0	28.0	10.0	1		一般份量估算	
+ad254eabeced1604	蛋黃酥	5	1 個（約 60 g）	292	6.0	31.0	16.0	1		一般份量估算	
+ca7e6fb393359501	太陽餅	5	1 個（約 55 g）	276	4.0	38.0	12.0	1		一般份量估算	
+c05c48204be5b972	車輪餅紅豆	5	1 個（約 90 g）	208	5.0	38.0	4.0	1		一般份量估算	
+c8c66fd18192ebf9	車輪餅奶油	5	1 個（約 90 g）	232	4.0	36.0	8.0	1		一般份量估算	
+658f6f653ef7ca6d	雞蛋糕	5	5 個（約 100 g）	267	7.0	44.0	7.0	1		一般份量估算	
+132bf2dc379efe8a	紅豆湯	5	1 碗（約 280 mL）	250	9.0	49.0	2.0	1		一般份量估算	
+eb67a1d7ea314294	綠豆湯	5	1 碗（約 280 mL）	217	8.0	44.0	1.0	1		一般份量估算	
+7a345b72aac9eef7	豆花（原味糖水）	5	1 碗（約 270 g）	197	7.0	31.0	5.0	1		一般份量估算	
+2639c0d99f98d16e	芋圓仙草	5	1 碗（約 280 g）	263	3.0	56.0	3.0	1		一般份量估算	
+99290306c1a20c49	芝麻湯圓	5	4 顆（約 90 g）	301	4.0	42.0	13.0	1		一般份量估算	
+d726807da778a62e	布丁	5	1 個（約 100 g）	145	4.0	21.0	5.0	1		一般份量估算	
+8cfca703261c35b0	原味優格	5	1 杯（約 130 g）	117	6.0	12.0	5.0	1		一般份量估算	
+72eb8892086a7c5a	巧克力冰淇淋	5	1 球（約 80 g）	190	3.0	22.0	10.0	1		一般份量估算	
+fce39c6d37b5fde1	香草霜淇淋	5	1 支（約 120 g）	208	5.0	29.0	8.0	1		一般份量估算	
+fc65f077ffc68234	雞蛋布丁麵包	5	1 個（約 95 g）	318	7.0	50.0	10.0	1		一般份量估算	
+db1e0712c77da02c	原味蛋餅	0	1 份	282	9	30	14	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/pancake-rolls-flaky-scalliom-pancakes
+9720be94972188fa	鮪魚蛋餅	0	1 份	358	16	33	18	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/pancake-rolls-flaky-scalliom-pancakes
+fcb50cc70c81c687	玉米蛋餅	0	1 份	331	10	39	15	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/pancake-rolls-flaky-scalliom-pancakes
+0540ca8c88483d5f	九層塔蛋餅	0	1 份	294	10	32	14	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/pancake-rolls-flaky-scalliom-pancakes
+e01201ebebbd7e1c	火腿蛋餅	0	1 份	341	13	34	17	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/pancake-rolls-flaky-scalliom-pancakes
+a05d23fd964cbee7	培根蛋餅	0	1 份	395	14	33	23	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/pancake-rolls-flaky-scalliom-pancakes
+fad001874e8faf7d	100%肉鬆蛋餅	0	1 份	357	13	38	17	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/pancake-rolls-flaky-scalliom-pancakes
+469371bae0de46a3	里肌豬排蛋餅	0	1 份	430	22	36	22	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/pancake-rolls-flaky-scalliom-pancakes
+2b4ba680cbabba22	怪怪總匯蛋餅	0	1 份	552	21	54	28	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/pancake-rolls-flaky-scalliom-pancakes
+4517100824b7faf7	原味蔥抓餅	0	1 份	351	7	38	19	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/pancake-rolls-flaky-scalliom-pancakes
+10d1d472b3809db0	里肌豬排蔥抓餅	0	1 份	491	22	40	27	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/pancake-rolls-flaky-scalliom-pancakes
+6f47d525a11898fe	卡啦雞腿堡	0	1 個	530	23	51	26	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/burgers
+09ccbc0a7ea914e3	嫩脆雞胸堡	0	1 個	494	25	49	22	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/burgers
+68a30cf4d3da11aa	牛肉起士堡	0	1 個	486	24	39	26	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/burgers
+6c8aefb8011dcba6	里肌豬排堡	0	1 個	440	22	43	20	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/burgers
+26a88c5bb5a517b6	香煎菲力雞堡	0	1 個	417	24	42	17	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/burgers
+b5747502b6175d7e	阿拉斯加鱈魚堡	0	1 個	428	16	46	20	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/burgers
+3233f93d68a08faa	波浪薯條	2	1 份	346	4	42	18	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/snacks
+ac0e52e29e77632d	麥克雞塊	2	1 份	273	13	17	17	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/snacks
+217ec5de122566d7	金牌蘿蔔糕	2	1 份	223	4	36	7	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/snacks
+e82d8543feb504fa	QQ地瓜球	2	1 份	337	2	53	13	2	Q Burger	官網菜單 · 營養估算	https://www.qburger.com.tw/meals/snacks
+633478b6d169ee99	厚切豬飽飽特餐	1	1 份	842	25.9	68.6	52.3	2	麥味登	公開營養資料轉錄	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+2eef34220df33103	元氣地瓜蛋白特餐	1	1 份	314	24	44	4.4	2	麥味登	公開營養資料轉錄	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+4a7bcd1de0e1f502	原塊嫩雞蛋白特餐	1	1 份	353	41	28	9	2	麥味登	公開營養資料轉錄	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+9321fdd2437843ad	原塊嫩雞起司蛋白堡	0	1 份	296	43	8	12	2	麥味登	公開營養資料轉錄	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+49091b13a03afd9d	黑胡椒豬里肌起司蛋白堡	0	1 份	246	29	5	13	2	麥味登	公開營養資料轉錄	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+9bf43e65439c6a78	泰式卡滋脆雞餐	1	1 份	1062	45.1	119.5	44.8	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+6c6a3a6f3a3f20ad	蘿勒燻雞燉飯	1	1 份	751	31.9	95.8	26.7	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+56c3e18080d4b740	青醬雞肉義大利麵	1	1 份	480	24.0	61.2	15.5	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+7fdff24fb5617d15	鮪魚握蛋捲餅	0	1 份	569	27.0	56.9	25.9	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+17bc5d14865afe1d	時蔬雙蛋豆皮蛋餅	0	1 份	336	16.0	31.1	16.4	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+374b0409ba2c7c30	鮮蛋沙拉	2	1 份	147	7.0	6.2	10.5	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+6312b3eef4df9ecc	奶油玉米濃湯	2	1 碗	160	4.0	22.0	6.2	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+97a823a604d26b11	無糖豆漿 (XL)	3	XL 1 杯	199	17.4	12.9	8.6	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+1220334173fe07ff	豬里肌蛋餅	0	1 份	211	13.7	22.7	7.3	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+70fe56245aa31a5f	肉鬆玉子新極大飯糰	6	1 個	311.0	10.9	50.5	7.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+afebb61bc546faa1	壹番屋-炸雞起司咖哩飯糰	6	1 個	266.0	9.3	43.2	6.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+ca7d57c5dfdf3e01	嫩雞毛豆炊飯飯糰(圓)	6	1 個	187.0	6.5	30.4	4.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+b4b9d3572228a2ea	櫸木燻雞飯糰	6	1 個	215.0	7.5	34.9	5.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+38bfb1975c4e196a	新極上飯糰-炙烤鮭魚腹	6	1 個	184.0	6.9	27.1	5.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+4ed3d898840bd26c	炙烤鹽蔥燒肉飯糰	6	1 個	191.0	6.7	31.0	4.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+2c6a69a8c5468d8d	石安牧場溏心蛋飯糰	6	1 個	168.0	5.0	27.7	4.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+6f434a0c3751703b	肉鬆火腿蛋三明治	7	1 份	269.0	13.5	28.2	11.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/16_sandwich/
+db758ac1cc2faef4	(熱壓土司)厚起司蛋	7	1 份	333.0	16.7	35.0	14.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/16_sandwich/
+76e7389ef8231638	(熱壓土司)紐奧良風味烤雞	7	1 份	293.0	14.7	30.8	12.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/16_sandwich/
+17ee9decfc1501c0	溏心蛋紐奧良風味烤雞三明治	7	1 份	235.0	11.8	24.7	9.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/16_sandwich/
+b4e580c1989876b3	鮪魚洋芋溏心蛋三明治	7	1 份	281.0	14.1	29.5	11.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/16_sandwich/
+c996bd7716f6b32c	米香-三杯雞	8	1 盒	560.0	28.0	71.4	18.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+5a853b6cbedf5bd2	溫野菜-和風時蔬涮肉餐盒	8	1 盒	384.0	19.2	49.0	12.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+7e743f24d975884f	極饗-椒鹽重量級雞排便當	8	1 盒	862.0	38.8	101.3	33.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+39be43aa73b61e40	21Plus嘉義風味雞肉飯	8	1 盒	639.0	32.0	81.5	20.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+7a372c85e7dc818f	21Plus美式烤雞柳時蔬餐	10	1 份	235.0	25.3	15.3	8.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+1b8135bf70c3e390	21Plus主廚烤雞沙拉	10	1 份	94.0	10.6	8.0	2.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+7f0919279e76a209	一日野菜-海藻沙拉	10	1 份	36.0	1.6	6.0	0.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+c7082b270573cb23	21Plus椒鹽黑皮鹹酥雞	2	1 份	252.0	15.1	19.5	12.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+7eac5cbed2d87df8	上口美食清蒸筍香肉圓	2	1 份	331.0	9.9	57.1	7.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+97dc0179fedbc585	黑金松露嫩雞胸	2	1 份	146.0	27.0	1.8	3.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+3fefb0a4d7c8f8d9	一風堂-醬油豚骨拉麵	9	1 份	492.0	19.7	72.6	13.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+f359f4080ada85bd	極饗-鮮肉餛飩麵	9	1 份	431.0	17.2	63.6	12.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+65c064fbdf8e06e3	韓式泡菜冷烏龍麵	9	1 份	356.0	14.2	52.5	9.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+693660c6b71dfe79	德國鹼水乳酪麵包	5	1 個	336.0	8.4	47.0	12.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+5f03dbc0c7ba2f11	Loveez-爆漿卡士達脆糖菠蘿	5	1 個	301.0	7.5	42.1	11.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+672e12c7c1040d0b	香雞蛋堡	7	1 份（116 g）	254.0	11.9	28.1	10.4	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0554650
+2987d45135fb0bdb	經典火腿玉米蛋三明治	7	1 份（69 g）	168.0	8.6	13.5	8.8	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1231249
+94fbf96100b432c4	炙烤醬香燒豚飯	8	1 份（336 g）	645.0	17.5	93.4	22.5	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0468958
+58e896d85a535dad	健身G肉餐盒(健康志向)	8	1 盒（385 g）	481	30	66.6	10.4	3	全家	官方營養標示	https://foodsafety.family.com.tw/Web_FFD_2022/product/0904302	健康志向 健康志向餐盒
+79922af10087c806	海鮮魚板（關東煮）	2	1 份（50 g）	83.0	3.7	5.2	5.3	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0646794
+86d28a8e4d30bc75	剝皮辣椒雞湯	2	1 份（321 g）	128.0	20.2	5.8	2.6	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0645043
+ebaa600c1db5d84b	起酥蛋糕	5	1 份（70 g）	235.0	5.2	32.1	9.5	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0065326
+e51d4681f05a81ba	法式檸檬塔	5	1 份（72 g）	267.0	4.5	31.6	13.6	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0415773
+60770ce687f68eb1	鮪魚飯糰	6	1 份（106 g）	188.0	5.0	32.0	4.3	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0612008
+f5e985821a0b1e24	麻油雞飯糰	6	1 份（197 g）	319.0	9.9	44.7	11.2	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0843029
+de55806ebb7aa77a	壹號醬炙烤牛飯糰	6	1 份（109 g）	191.0	4.7	36.5	2.8	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0775379
+96c0544f34b69ac4	贅澤鮭魚肚飯糰	6	1 份（97 g）	173.0	6.3	29.5	3.3	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1123941
+c8431f42ad5852f2	經典人氣雙手卷	6	1 份（170 g）	315.0	8.2	56.6	6.1	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1416841
+4b651609838afa92	經典肉鬆飯糰	6	1 份（104 g）	223.0	6.4	37.2	5.3	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1234683
+a7ca8b033e1870c6	大口義式香草雞腿排飯糰	6	1 份（208 g）	347	15.4	44.5	12.1	3	全家	官方營養標示	https://foodsafety.family.com.tw/Web_FFD_2022/product/0984449
+b4a49335a9ed753f	原味舒肥雞胸餐盒	1	1 盒	515	35	64.5	13	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q?diningMode=DELIVERY
+f3a49cdcba47f439	檸香蒜辣雞胸餐盒	1	1 盒	520	35	63.5	14	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q?diningMode=DELIVERY
+6c81e96efca7904d	招牌雞胸雙拼餐盒	1	1 盒	554	42	65.0	14	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q?diningMode=DELIVERY
+9afa1a4d1568f97e	川香舒肥鱸魚餐盒	1	1 盒	512	38	63.0	12	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q?diningMode=DELIVERY
+3a227989324ee0c8	銷魂雞腿餐盒	1	1 盒	510	28	61.2	17	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q?diningMode=DELIVERY
+ad005ef392331fce	泰味卡滋炸雞餐盒	1	1 盒	685	32	78.5	27	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q?diningMode=DELIVERY
+507307082e3f3156	橄欖羅勒雞胸餐盒	1	1 盒	527	35.6	60.6	15.8	4	浩克	菜單熱量 · 三大營養素估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q?diningMode=DELIVERY
+4c15f3c9c50a9cfe	椒鹽板腱牛排餐盒	1	1 盒	549	34.3	61.8	18.3	4	浩克	菜單熱量 · 三大營養素估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q?diningMode=DELIVERY
+0ede94621f5e7b4d	火腿起司可頌	0	1 份（約 145 g）	446	16.0	37.0	26.0	1		一般份量估算	
+08f7d1d57a4186ee	起司厚片	0	1 片（約 92 g）	314	11.0	36.0	14.0	1		一般份量估算	
+66b31ba2c9b1a4e2	奶油雞肉燉飯	1	1 盤（約 420 g）	641	26.0	78.0	25.0	1		一般份量估算	
+978c2062d63d14d5	羅勒雞肉燉飯	1	1 盤（約 400 g）	587	28.0	76.0	19.0	1		一般份量估算	
+972ff41cb3eb18db	酸辣湯餃	1	1 碗（約 560 g）	528	24.0	63.0	20.0	1		一般份量估算	
+567c950876fe1ff6	韓式石鍋拌飯	1	1 碗（約 475 g）	648	25.0	83.0	24.0	1		一般份量估算	
+2d99a50f643b7512	海南雞飯	1	1 盤（約 460 g）	662	31.0	76.0	26.0	1		一般份量估算	
+404a8090fa4aa22b	炒豆芽	2	1 盤（約 150 g）	119	5.0	9.0	7.0	1		一般份量估算	
+d76714c994968a78	鮮魚味噌湯	2	1 碗（約 280 mL）	125	13.0	7.0	5.0	1		一般份量估算	
+a04f4d3b30ae634e	當歸鴨湯	2	1 碗（約 330 mL）	249	19.0	5.0	17.0	1		一般份量估算	
+7d7665d563d36df9	麻油雞湯	2	1 碗（約 350 mL）	315	23.0	4.0	23.0	1		一般份量估算	
+c7e155abdb7faba2	無糖麥茶	3	1 杯（350 mL）	2	0.0	0.5	0.0	1		一般份量估算	
+a995b6f9667d2a2f	楊桃汁	3	1 杯（500 mL）	156	0.0	39.0	0.0	1		一般份量估算	
+b41542b337c240a2	仙草茶	3	1 杯（500 mL）	136	0.0	34.0	0.0	1		一般份量估算	
+caed577dbfcc7dcc	青草茶	3	1 杯（500 mL）	132	0.0	33.0	0.0	1		一般份量估算	
+508ac68c64110639	蜂蜜檸檬	3	1 杯（500 mL）	176	0.0	44.0	0.0	1		一般份量估算	
+ddf95e5deaa9eedc	無糖燕麥奶	3	1 杯（300 mL）	149	4.0	22.0	5.0	1		一般份量估算	
+5d1bf98c0f4550a8	半糖奶茶	3	1 杯（500 mL）	209	2.0	30.0	9.0	1		一般份量估算	
+676e2b3a1b6ad117	椰果綠茶（半糖）	3	1 杯（500 mL）	172	0.0	43.0	0.0	1		一般份量估算	
+1282bc1052453a8f	百香雙響炮（半糖）	3	1 杯（500 mL）	232	0.0	58.0	0.0	1		一般份量估算	
+fd223f24a28f1d57	摩卡咖啡	3	1 杯（350 mL）	259	9.0	31.0	11.0	1		一般份量估算	
+e6e9e359b2e493b0	抹茶拿鐵	3	1 杯（350 mL）	245	9.0	32.0	9.0	1		一般份量估算	
+ea833bea4fdcef38	黑糖拿鐵	3	1 杯（350 mL）	245	9.0	32.0	9.0	1		一般份量估算	
+3ab6ac2e5443a980	水梨	5	1 份（約 150 g）	73	0.5	17.0	0.3	1		一般份量估算	
+ddb83a36b454790e	花生湯	5	1 碗（約 270 mL）	320	9.0	35.0	16.0	1		一般份量估算	
+676c396891ecff8c	杏仁豆腐（甜）	5	1 碗（約 160 g）	149	3.0	23.0	5.0	1		一般份量估算	
+b009a444ccb75c16	花生湯圓	5	4 顆（約 90 g）	305	5.0	42.0	13.0	1		一般份量估算	
+dff1e6236092a301	爆漿起司燻腸飯卷	6	1 個	488.0	19.5	75.6	11.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+8a149bab2346509f	肉鬆海苔新極大壽司	6	1 個	440.0	17.6	68.2	10.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+87430e292ea6352e	新極上飯糰-煙燻銀鮭	6	1 個	221.0	8.8	34.3	5.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+3e61f3d3c976cda5	新極上飯糰-炭烤銀鮭	6	1 個	190.0	7.6	29.4	4.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+a9554105e9d4bf22	新極上飯糰-炙燒明太子鮭魚	6	1 個	195.0	7.8	30.2	4.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+ae7c7672912600c5	新極上飯糰-蔥鹽生鮭	6	1 個	196.0	7.8	30.4	4.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+03052bd25464fa3e	新極上飯糰-鮭魚鮭魚卵	6	1 個	220.0	8.8	34.1	5.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+de314911bbf84892	星宇握便當-明太子火腿厚蛋	6	1 個	379.0	19.9	47.4	12.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+54060cc90b95ded6	奮起湖秘製雙拼握便當	6	1 個	419.0	22.0	52.4	13.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+0004085aecda394e	新極大飯糰-炙燒蔥鹽牛肉	6	1 個	256.0	10.2	39.7	6.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+64933afb40c9e0a7	新極上飯糰-明太子鮭魚	6	1 個	228.0	9.1	35.3	5.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+9ef41192352f78be	哇沙米秋鮭飯糰	6	1 個	198.0	7.9	30.7	4.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+d769d222e39e4299	林聰明-雞肉飯飯糰	6	1 個	226.0	11.9	28.2	7.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+f839f3b5ebdc61e2	炙燒明太子鮭魚飯糰	6	1 個	185.0	7.4	28.7	4.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+7c279dd53c9f3e85	鮪魚肉鬆雙手卷	6	1 個	404.0	16.2	62.6	9.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+b3145b6f948d4469	北海道秋鮭鮪魚雙手卷	6	1 個	364.0	14.6	56.4	8.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+77f18dcdb0808fc8	握便當-黑胡椒烤雞	6	1 個	334.0	17.5	41.8	10.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+ba4fc31630ba574b	炭火燒肉飯糰	6	1 個	179.0	7.2	27.7	4.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+fa7dc23694e70ef8	御選肉鬆飯糰	6	1 個	248.0	9.9	38.4	6.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+3890c38df726ed3c	雙蔬鮪魚飯糰	6	1 個	221.0	8.8	34.3	5.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/1_Ricerolls/
+730b610cc9792f81	(熱壓土司)八棟花生麻糬	7	1 份	305.0	15.2	32.0	12.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/16_sandwich/
+b9c7774a75e16aae	(熱壓土司)里肌肉蛋	7	1 份	287.0	14.4	30.1	12.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/16_sandwich/
+a27d168fa40819ed	藍莓乳酪三明治	7	1 份	175.0	8.8	18.4	7.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/16_sandwich/
+dcce6ef78ae3a840	極饗-沙茶豬肉燴飯	8	1 盒	684.0	35.9	85.5	22.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+52a697dff006fdfb	肉絲黃金蛋炒飯	8	1 盒	616.0	32.3	77.0	19.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+d6947e368c723d6b	【冷凍】Homeal 韓式牛肉拌飯	8	1 盒	546.0	28.7	68.2	17.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+a70239628eaa1b52	【冷凍】Homeal 香辣醬肉絲炒飯	8	1 盒	610.0	32.0	76.2	19.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+640724ad558b3f3b	極饗-滑蛋牛肉燴飯	8	1 盒	580.0	30.4	72.5	18.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+ac8ad558b59bd9d0	壹番屋-豬排咖哩蛋包飯	8	1 盒	770.0	40.4	96.2	24.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+c7cace9366ab0bf7	極饗-台灣鯛西魯肉燴飯	8	1 盒	603.0	31.7	75.4	19.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+bb9977d4b09029ef	歐姆蛋牛肉咖哩飯	8	1 盒	666.0	35.0	83.2	21.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+d5c2d7d985e6594c	一鍋燒-滑蛋嫩雞親子丼	8	1 盒	613.0	32.2	76.6	19.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+46c8a95c72cad423	頌丹樂-泰式打拋豬肉飯	8	1 盒	575.0	30.2	71.9	18.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+c5a56608b4ef488e	星宇航空-雙醬雞排咖哩飯	8	1 盒	764.0	40.1	95.5	24.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+79fb817b0a430383	爪哇咖哩豬肉飯	8	1 盒	553.0	29.0	69.1	17.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+af61dc98709f242b	日式佛蒙特咖哩雞肉飯	8	1 盒	795.0	41.7	99.4	25.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+4f025762455b2bdc	21Plus主廚烤雞時蔬餐	8	1 盒	432.0	22.7	54.0	13.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+eb37afcf6c6aa5ca	增雞蛋白餐	8	1 盒	595.0	31.2	74.4	19.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+da34cf5d289ad804	極饗-四川風味麻辣豆腐飯	8	1 盒	655.0	34.4	81.9	21.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+5dd209bf19c4cc7e	極饗-豪華秘製雙拼餐盒	8	1 盒	715.0	37.5	89.4	23.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+e07ec47da96ed354	極饗-紅燒牛雙寶燴飯	8	1 盒	574.0	30.1	71.8	18.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+b46c9e72ae676dba	【冷凍】Homeal x 壹番屋 奶油咖哩雞肉飯	8	1 盒	592.0	31.1	74.0	19.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+3f0f8822feb17a62	【冷凍】Homeal x鄧師傅-客家小炒	8	1 盒	310.0	16.3	38.8	10.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+6459f688b2f2bf21	【冷凍】Homeal x鄧師傅-塔香風味炒花蛤	8	1 盒	295.5	15.5	36.9	9.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+ebdeec18f8fa75d4	【冷凍】Homeal x鄧師傅-鳳梨糖醋肉	8	1 盒	408.5	21.4	51.1	13.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/23_rice/
+5225607b2ffbef23	極饗-蒜蓉蝦拌麵	9	1 份	415.0	16.6	60.2	12.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+3d794ab97f0ec75e	極饗-蕃茄蛋湯麵	9	1 份	453.0	18.1	65.7	13.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+25fe2dc2c5bcdba2	極饗-府城鹽水風味意麵	9	1 份	491.0	19.6	71.2	14.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+590ea84d536d39b1	太和殿-藤椒風味烤雞拌麵(辣)	9	1 份	483.0	19.3	70.0	14.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+5a8f45982e0ae2e5	【冷凍】Homeal 鮮肉餛飩麵	9	1 份	372.0	14.9	53.9	10.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+e32bb4c5906f2f91	【冷凍】Homeal 紅燒牛肉湯餃	9	1 份	344.0	13.8	49.9	9.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+771158b786bd64ed	Homeal 奶香起司烤雞筆管麵	9	1 份	569.0	22.8	82.5	16.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+65eeb34b2f4e8055	蔥鹽增雞蛋白麵	9	1 份	463.0	18.5	67.1	13.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+179c5f065a1286b7	極饗-蔥爆沙茶牛肉炒麵	9	1 份	645.0	25.8	93.5	18.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+ebd4ac4fcbb8d2c1	【冷凍】Homeal x SN 剝皮辣椒雞細扁麵	9	1 份	419.0	16.8	60.8	12.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+a1c1824d5bbe4ef4	【冷凍】Homeal x貳樓雙起司肉醬義大利麵	9	1 份	492.0	19.7	71.3	14.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+441dc5ca2e20028e	【冷凍】Homeal x貳樓烤雞佐青醬義大利麵	9	1 份	529.0	21.2	76.7	15.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+4393018ef570172e	北海道蕎麥風味沾麵	9	1 份	336.0	13.4	48.7	9.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/6_Noodles/
+932ddd9a4f7fb49c	肉日子-洋蔥豬肉漢堡排	10	1 份	225.0	11.2	23.6	9.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+3e74c6950be70589	Crami-魚肉起司球	10	1 份	60.4	4.2	5.4	2.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+e5d5df43f3a7cc04	Crami-魚漿蟹味棒	10	1 份	32.0	2.2	2.9	1.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+a9efce0dfe6d2747	韓式雜菜冬粉	10	1 份	198.0	7.9	28.7	5.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+4f86cf27c06c7854	藍鑽蝦舒肥嫩雞沙拉	10	1 份	128.0	9.0	11.5	5.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+fbe37beb4b02a9c6	煙燻鮭魚、帆立貝沙拉	10	1 份	89.0	6.2	8.0	3.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+691966edf645171d	一日野菜-活力彩蔬	10	1 份	96.0	6.7	8.6	3.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+f4b9f3b8411a51d4	芝麻葉海鮮佐義式油醋沙拉	10	1 份	139.0	9.7	12.5	5.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+646d7483e38328c2	和風胡麻醬	10	1 份	171.0	12.0	15.4	6.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+5738bdbf9dbc2d61	蔬果和風醬	10	1 份	28.0	2.0	2.5	1.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+caed2c318f34fb19	千島醬	10	1 份	122.0	8.5	11.0	4.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/2_Light/
+cc97cf8f0cc18a3b	蠔油粉絲煲	2	1 份	213.0	8.5	30.9	6.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+b07d8e549b26b464	蜂蜜蒜香醬烤雞翅	2	1 份	235.0	10.0	25.9	10.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+94e2f87659082252	中一排骨-經典香蒜排骨	2	1 份	209.4	8.9	23.0	9.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+bfdf05b3192effd1	來一客上湯獅子頭湯品	2	1 份	21.0	0.9	2.3	0.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+af7efbe39c98c55e	水牛城風味香辣雞翅	2	1 份	209.0	8.9	23.0	9.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+e2b657cb9b5f589b	椒鹽無骨排骨酥	2	1 份	354.0	15.0	38.9	15.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+ae6def5e8ed705d7	獨饗三起司蔥抓餅	2	1 份	494.0	21.0	54.3	21.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+3c582083d802855a	一甲子餐飲經典台式碗粿	2	1 份	238.8	10.1	26.3	10.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+ed6261b1e22442be	鹽烤蒜味雞肉丸	2	1 份	197.0	8.4	21.7	8.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+b3534c2d36f20f7b	(盒)玉米起司蛋餅	2	1 份	288.0	12.2	31.7	12.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+a034815b78499f47	(蔬)酸辣湯	2	1 份	78.0	5.3	5.5	3.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+210a7bc6dd605651	膳馨綠竹筍排骨湯	2	1 份	103.0	7.0	7.2	5.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+ea6d45ac2c55f50b	粥天子-廣式皮蛋瘦肉煲粥	2	1 份	301.0	12.8	33.1	13.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+cbba4dc8dee9106b	鹽烤麻辣雞心	2	1 份	132.0	5.6	14.5	5.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+a6ab437968e63dc1	粥天子-白粥	2	1 份	152.0	6.5	16.7	6.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+1d94909fc089fd19	粥天子-田園雞蓉玉米粥	2	1 份	261.0	11.1	28.7	11.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+dc86cee78919fd51	Simple Fit黃金玉米棒	2	1 份	167.0	7.1	18.4	7.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+b7fef99b8ebb86c1	21Plus藜麥毛豆嫩雞丁	2	1 份	161.0	6.8	17.7	7.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+cade838e1f3f49ae	石安牧場椒麻溫泉蛋	2	1 份	106.0	4.5	11.7	4.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+bccbfe2ac4bd7b70	阿桐阿寶四神湯	2	1 份	114.0	7.7	8.0	5.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+a66d57d8eddce3a7	黃金玉米棒	2	1 份	264.0	11.2	29.0	11.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+40e0ccaee633ce71	日式半熟蛋	2	1 份	63.0	2.7	6.9	2.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+7726822f9591195c	凱薩風味嫩雞鮮蔬捲餅	2	1 份	171.0	7.3	18.8	7.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+f892b3f0fa4a3ddb	21Plus甘梅薯條	2	1 份	209.4	11.5	18.3	10.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+ea861f543e031233	及第豬肉熟水餃	2	1 份	430.0	16.1	52.7	17.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+46885a7ef23a37a5	博客海鹽嫩雞胸	2	1 份	99.0	16.3	1.7	3.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+8e03b8409d48548f	獨饗薄皮黃金煎餃	2	1 份	276.0	11.7	30.4	12.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+d2956be547db5988	滿漢小香腸_青花椒	2	1 份	221.0	9.4	24.3	9.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+20e1d13d4d04db92	21Plus剝皮辣椒雞胸肉	2	1 份	163.0	26.9	2.9	4.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+4de01b7fcb5890cf	十三香烤雞翅	2	1 份	232.0	9.9	25.5	10.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+d54f1466a71fdad1	粥天子-阿發師香菇雞肉粥	2	1 份	234.0	9.9	25.7	10.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+60ee92e87a8138fb	乾杯炭火燒肉包	2	1 份	263.0	11.2	28.9	11.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+0e4d97af63c24f0c	雞肉蛋白棒-黑胡椒風味	2	1 份	163.0	6.9	17.9	7.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+5b0b899de0b63f9b	21xBEING Fit桃木燻雞胸	2	1 份	120.0	19.8	2.1	3.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+24d7257d6895c6a9	21Plus蒜香鹽酥雞	2	1 份	281.0	11.9	30.9	12.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+e93e6549315bb1a6	永心鳳茶剝皮辣椒燉雞盅	2	1 份	130.0	5.5	14.3	5.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+7e9bb972a606ab72	芋頭排骨酥湯	2	1 份	207.0	14.0	14.5	10.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+8a3a55da97b82112	麻油米血	2	1 份	145.0	6.2	15.9	6.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+5912eda0db1685dc	筒仔米糕	2	1 份	207.0	8.8	22.8	9.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+066403bf6b37ed6c	石安牧場剝皮辣椒茶碗蒸	2	1 份	94.0	4.0	10.3	4.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+e238ff3f4503e3e6	石安牧場蔬食茶碗蒸	2	1 份	98.0	4.2	10.8	4.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+3864580e3dff4c99	油香椒麻蒟蒻(全素)	2	1 份	170.0	7.2	18.7	7.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+dba1027e172b863a	如記真空綠竹筍	2	1 份	28.0	1.2	3.1	1.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+385deeb16a5efad6	厚燒玉子	2	1 份	164.0	7.0	18.0	7.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/4_Snacks/
+94a4d289c412ca7d	法朋-濃醇黑巧柑橘切片	5	1 個	423.0	13.7	60.3	14.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+a67e5d1aa95fc0c6	吉可頌-焦糖核桃肉桂捲	5	1 個	323.0	10.5	46.0	10.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+d51e2eef62421c8f	檸檬磅蛋糕丹麥	5	1 個	413.0	8.3	60.9	15.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+b5eb69ed0c38256b	統一蛋糕屋日式蜂蜜蛋糕	5	1 個	190.0	3.8	28.0	7.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+796f70112bb0c6b5	黑雷神巧克力脆脆甜甜圈	5	1 個	331.7	6.6	48.9	12.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+f55e837f6878e8ca	晨光厚奶酥土司	5	1 個	722.0	36.1	75.8	30.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+a4b20b330f6dcb7e	鄉村雜糧三起司	5	1 個	310.3	10.1	44.2	10.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+0a6d3d3d1c593b31	原神-草莓果泥麵包	5	1 個	247.0	8.0	35.2	8.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+051a1d210543a6aa	統一蛋糕屋蒸果子三乳酪戚風	5	1 個	262.0	5.2	38.6	9.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+82c2a2089c4248a8	吳寶春-巧克力布朗尼軟法	5	1 個	333.0	10.8	47.5	11.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+6033fe56a0691f89	生白巧草莓Q鬆餅	5	1 個	312.5	6.2	46.1	11.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+a383d72663343657	Loveez-鈴鐺小蛋糕	5	1 個	230.9	4.6	34.1	8.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+c89ca47e9fd485bd	Loveez-台式馬卡龍	5	1 個	189.0	6.1	26.9	6.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+e94db4356c1cd42f	貝洛邦雙乳酪核桃	5	1 個	439.0	14.3	62.6	14.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+0c1fb1ad5d1c0805	吳寶春-荔枝玫瑰軟法	5	1 個	257.0	8.4	36.6	8.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+d6f8de1c1c6f2f2f	吳寶春-抹茶紅豆麻糬麵包	5	1 個	389.0	12.6	55.4	13.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+8a2121e853c6aae0	黑雷神巧克力脆脆麵包	5	1 個	481.0	15.6	68.5	16.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+113e4f10a418f758	文世成-焦糖海鹽小可頌	5	1 個	240.8	7.8	34.3	8.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+4d6b8759b4b78202	統一麵包特濃奶酥麵包	5	1 個	403.0	13.1	57.4	13.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+3e3b6088742670b8	王鵬傑-荔香莓果土司	5	1 個	204.0	10.2	21.4	8.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+a3aa65332076d8ac	豐實果乾切片麵包	5	1 個	447.0	14.5	63.7	14.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+8f96a7834f68eb4a	蛋白力量-濃醇可可	5	1 個	390.0	12.7	55.6	13.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+8c35248902fb1fa1	高纖地瓜雜糧麵包	5	1 個	380.0	12.3	54.1	12.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+ea86eb45ad0a65cb	虎皮蛋糕	5	1 個	280.0	5.6	41.3	10.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+2c0ceb82e5916842	新感覺鮪魚沙拉	5	1 個	211.0	14.8	19.0	8.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+e033e55b0cb0bf4e	甘納豆芋泥平燒	5	1 個	286.0	9.3	40.8	9.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+e9c22f55b1cb45f8	重量級-雞蛋牛奶棒	5	1 個	446.0	8.9	88.1	6.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+5a1264d347060a91	重量級-奶油手撕餐包	5	1 個	397.0	12.9	56.6	13.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+bbc33312a2059832	蜂蜜奶霜Q鬆餅	5	1 個	284.6	5.7	42.0	10.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+e478c5dc42a1e561	晶華法式千層派	5	1 個	412.4	13.4	58.8	13.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+b7ea5ef3da89d5c1	傳說-巨大巧克力雙餡蛋糕捲	5	1 個	222.0	4.4	32.7	8.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+03955bf516553761	LaDears芋泥生乳捲	5	1 個	188.0	6.1	26.8	6.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+e94a3fe7887544ff	昂舒巴黎卡士達奶霜生甜甜圈	5	1 個	342.8	6.9	50.6	12.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+5688db20e110d771	金桃家月見芋泥金沙大福	5	1 個	149.0	4.8	21.2	5.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+1bd3b24187a6997c	吳寶春雞蛋布丁	5	1 個	174.0	3.5	25.7	6.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+54383d351fe494e1	AB+益菌優格135g	5	1 個	136.0	4.4	19.4	4.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+96df199c3471ac16	韓國KIM新鮮藍莓蒟蒻吸凍飲	5	1 個	5.6	0.2	0.8	0.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+61e38b1809831cd4	無框架甜點-金沙雪椪	5	1 個	211.6	4.2	31.2	7.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+233641e0ebf76ba1	開心果奶霜脆糖菠蘿	5	1 個	326.0	10.6	46.5	10.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+60bfd976a5164e2f	統一麵包菱格香菠蘿	5	1 個	413.0	13.4	58.9	13.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+620b87b293e96bc2	炸彈菠蘿葡萄奶酥	5	1 個	466.5	25.7	40.8	22.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+219b3567321da3c3	韓國延世大學提拉米蘇風味生乳包	5	1 個	474.0	15.4	67.5	15.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+aea6f4b8259f4821	昂舒巴黎提拉米蘇	5	1 個	198.0	6.4	28.2	6.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+1bf1282fd147c6a2	線條小狗草莓優格愛心馬卡龍	5	1 個	129.0	4.2	18.4	4.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+7aead3664e36e77f	LaDears焦糖布蕾馬卡龍	5	1 個	136.0	4.4	19.4	4.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+df7c8d56848d0ff9	圓山-寶山黑糖手撕包	5	1 個	264.0	8.6	37.6	8.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+2f9fa8a6936dac0f	藍莓丹麥	5	1 個	361.0	11.7	51.4	12.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+5795f2065784f0e7	夢甜屋北海道霜淇淋風味Q皮鬆餅	5	1 個	164.9	3.3	24.3	6.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+67a0c703e971af77	極濃生乳布丁	5	1 個	152.9	3.1	22.6	5.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+e153fb1cd6821b33	八棟圓仔湯 花生薏仁湯	5	1 個	273.0	18.4	19.1	13.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+bb334663ba94b71e	LaDears焦糖海鹽達克瓦茲	5	1 個	117.0	3.8	16.7	3.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+487e1d2e43362af7	昂舒巴黎焦糖生甜甜圈	5	1 個	288.0	5.8	42.5	10.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+cfbf1477d86cbd7a	地瓜燒	5	1 個	104.1	3.4	14.8	3.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+86bc1657012fcd5f	杜拜巧克力千層蛋糕	5	1 個	243.0	4.9	35.8	8.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+6536e0fbf0a233a4	野生藍莓貝果	5	1 個	290.0	9.4	41.3	9.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+3a7ae806b2dd518e	法式香頌	5	1 個	326.0	10.6	46.5	10.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+09ec4da97d8f1d5d	杜拜巧克力大福	5	1 個	172.0	5.6	24.5	5.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+9a8f9afdc3f831d5	竹葉堂黑糖蕨餅	5	1 個	275.4	9.0	39.2	9.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+47d6d51ec81849cd	新感覺雙重巧克力夾心	5	1 個	263.0	8.5	37.5	8.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+800b256c0995f84a	統一麵包濃醇巧克力派司	5	1 個	396.0	12.9	56.4	13.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+d58ec22f7fe2450d	光泉百香蜜桃雙格優酪	5	1 個	144.8	4.7	20.6	4.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+8bfff100973c800e	光泉森林莓果雙格優酪	5	1 個	134.8	4.4	19.2	4.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+a72321d8a98b1298	福樂Q果蘋果蔓越莓優酪135g	5	1 個	108.0	3.5	15.4	3.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+92a0387812b5dc7a	線條小狗布丁大福	5	1 個	108.0	2.2	15.9	4.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+1011519dda5bb92b	昂舒巴黎卡士達雙餡泡芙	5	1 個	156.0	5.1	22.2	5.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+4c62ad571aa34cf4	吳寶春芒果奶酪	5	1 個	187.9	3.8	27.7	6.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+f90fb1c788fe5089	韓國延世大學原味生乳包105g	5	1 個	337.0	11.0	48.0	11.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+5bf538c6aa775d1c	愛樂薇水果優格-藍莓	5	1 個	119.0	3.9	17.0	4.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+37edda5e5d143df1	愛樂薇水果優格-草莓	5	1 個	113.0	3.7	16.1	3.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+89b7586c267af685	LaDears芋泥波士頓派	5	1 個	177.0	5.8	25.2	5.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+62bf439af8def391	春上方塊戚風杯(北海道奶霜)	5	1 個	296.4	9.6	42.2	9.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+79c614d299439df6	生乳烤布丁	5	1 個	191.1	3.8	28.2	7.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+207d3eebfdd3c0f6	LaDears草莓黑森林蛋糕	5	1 個	294.2	5.9	43.4	10.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+780c753eaf0d8b35	LaDears法式乳酪塔	5	1 個	202.0	6.6	28.8	6.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+ec234689c81b4299	LADEARS北海道生乳捲	5	1 個	198.0	6.4	28.2	6.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+813c84454ae382dd	夢甜屋紅豆鮮奶油雙餡銅鑼燒	5	1 個	207.0	6.7	29.5	6.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+7df36f4ceef8499d	黑丸-蠟筆小新愛玉寒天	5	1 個	85.6	2.8	12.2	2.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+7a238c0fe30cf409	黑丸-蠟筆小新仙草奶凍	5	1 個	69.1	2.2	9.8	2.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+992c939379753806	LaDears提拉米蘇蛋糕杯	5	1 個	197.0	3.9	29.1	7.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+a7880b11336a2c9c	統一布丁(焦糖出走咘布)	5	1 個	111.0	2.2	16.4	4.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+01caf539841d4594	光泉純乳優酪	5	1 個	84.2	2.7	12.0	2.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+b124dac27c493ced	統一麵包鹽奶油厚菠蘿	5	1 個	477.0	15.5	68.0	15.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+848ccded020c1c0f	新感覺花生夾心	5	1 個	297.0	9.7	42.3	9.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+a9fa8884ef0f729a	丹麥紅豆土司	5	1 個	354.0	17.7	37.2	14.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+4f55ee1f327922fc	貓福珊迪草莓派	5	1 個	166.8	5.4	23.8	5.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+8868c7f520088241	The Smurfs 藍莓戚風夾心蛋糕	5	1 個	91.0	1.8	13.4	3.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+dde65348ecbcb72d	開心果千層塔	5	1 個	193.8	6.3	27.6	6.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+4e6b64c14440ca3e	昂舒巴黎提拉米蘇覆盆莓口味	5	1 個	181.0	5.9	25.8	6.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+648f28232baac44e	統一麵包椰香葡萄	5	1 個	356.0	11.6	50.7	11.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+9ca0eedf3a9a3305	LaDears榛果脆脆可麗捲	5	1 個	287.0	9.3	40.9	9.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+58d8bc2dfc87987e	LADEARS經典檸檬塔	5	1 個	256.0	8.3	36.5	8.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+6cf5f95c53a984f6	吉伊卡哇草莓卡士達麻糬泡芙	5	1 個	106.0	3.4	15.1	3.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+aa2f3b04d47da4b2	提拉米蘇 QQ 蛋糕捲	5	1 個	233.0	4.7	34.4	8.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+4b33a405bde962d4	晨光GOLD巧克力生土司	5	1 個	255.0	12.8	26.8	10.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+8978487c514b92a3	統一麵包糖蜜香紅豆麵包	5	1 個	303.0	9.8	43.2	10.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+1b4eaf1a30f6dffd	統一麵包鹽奶油捲	5	1 個	277.0	9.0	39.5	9.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+ce5b30dac06ebf1a	盛香珍完熟芒果鮮果凍	5	1 個	183.0	5.9	26.1	6.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+2d19bc3d1fde7878	中華豆花(水果風味)	5	1 個	90.0	2.9	12.8	3.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+df68c12f6043fff3	光泉正庄杏仁豆腐	5	1 個	82.9	2.7	11.8	2.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+59777c1abc1d9ed9	優菓甜坊醇厚熟布丁	5	1 個	208.4	4.2	30.7	7.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+77a27a7d74057db2	黑丸招牌仙草吸凍飲	5	1 個	91.0	3.0	13.0	3.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+1095ded1a9025aed	OPEN!蘋果吸凍飲PP220	5	1 個	164.6	5.3	23.5	5.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+29fb195a968794d0	OPEN!雙葡萄吸凍飲PP220	5	1 個	147.8	4.8	21.1	4.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+a50cb258305b156b	順天本草輕點龜苓膏-蜂蜜	5	1 個	63.5	2.1	9.0	2.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+524fca0f4886a5d1	福樂超能蛋白無加糖優酪	5	1 個	113.0	3.7	16.1	3.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+ddd1d72edce9261b	福樂超能蛋白百香果優酪	5	1 個	113.0	3.7	16.1	3.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+e56b0f9ca07be9e5	植物的優芒果蜜桃優格	5	1 個	202.0	6.6	28.8	6.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+93d7829efa18eb41	福樂燕麥草莓優酪150g	5	1 個	133.0	4.3	19.0	4.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+4f748bcb4fda803a	福樂Q果草莓覆盆莓優酪	5	1 個	111.0	3.6	15.8	3.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+7a2a2f82f17341bd	愛餡大亨-煉乳牛奶	5	1 個	293.0	5.9	57.9	4.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+cf56650bf4436e48	丹麥起司火腿	5	1 個	396.0	12.9	56.4	13.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+d37ec37b63a79a08	蛋黃奶香麵包	5	1 個	310.0	10.1	44.2	10.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+fd9b0434d9092508	原之果實小蜜柑鮮果凍	5	1 個	204.0	6.6	29.1	6.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+b9d8f080ed7e15fb	晶典小品-咖啡凍	5	1 個	91.6	3.0	13.1	3.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+c1826a9c1f2099d5	晶典小品-茉莉茶凍	5	1 個	85.6	2.8	12.2	2.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+47fc78ccd5cecc43	優菓甜坊摩摩喳喳甜湯	5	1 個	250.3	16.9	17.5	12.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+2d7ff76045df7738	優菓甜坊紅豆紫米湯	5	1 個	263.48	17.8	18.4	13.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+93b11f0356dfd8fb	優菓甜坊椰香紫芋露	5	1 個	235.2	7.6	33.5	7.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+50141f773e25a1bf	優菓甜坊蒟蒻薏仁綠豆湯	5	1 個	207.8	14.0	14.5	10.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+fa98156c9201868f	優菓甜坊可可玉米片鮮奶酪	5	1 個	161.2	3.2	23.8	5.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+dd62a33cdfc29860	優菓甜坊黑糖豆花	5	1 個	164.6	5.3	23.5	5.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+5f210bc696b305c2	優菓甜坊仙草凍	5	1 個	137.8	4.5	19.6	4.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+59e6e6757d67ef18	優菓甜坊銀耳蓮子湯	5	1 個	141.8	9.6	9.9	7.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/11_bread/
+fcc5352f4061f0ab	御料小館x老四川-川辣寬粉	2	1 份	256.0	10.9	28.2	11.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+c8a04cdd42bdf928	御料小館x老四川麻辣燙	2	1 份	236.0	10.0	26.0	10.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+e631fc0d4d15df73	御料小館纖穀元氣飯	2	1 份	339.0	14.4	37.3	14.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+99ffb8b616f42fb3	御料小館 x SN-炸裂椒麻腿	2	1 份	390.0	21.4	34.1	18.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+ef5b807ab530d31f	御料小館 x SN-美式BBQ烤雞翅	2	1 份	272.0	0.0	68.0	0.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+c65dc1a99e6389a7	御料小館美式經典紐奧良烤雞翅	2	1 份	292.0	0.0	73.0	0.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+d0481ed6650d666f	御料小館麻辣大鍋貼	2	1 份	421.0	15.8	51.6	16.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+9920422dc7bd8b33	御料小館四季紅油雞丁	2	1 份	223.0	9.5	24.5	9.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+9a1cd1d80fbe8ea4	御料小館日式照燒雞肉丸	2	1 份	276.0	11.7	30.4	12.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+96d3833c6f2daccc	涓豆腐泡菜冬粉	2	1 份	155.0	6.2	22.5	4.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+6bf91b0cf0d46c2e	御料小館玉米豬肉水餃	2	1 份	294.0	11.0	36.0	11.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+e6e4ef7985932d17	大大大香辣鹽酥雞	2	1 份	238.1	10.1	26.2	10.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+9fbd6f73a317749f	御料小館X艋舺雞排-爆汁嫩雞	2	1 份	242.0	10.3	26.6	10.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+92e2b8dd92a91110	御料小館韓風甜辣醬炸雞	2	1 份	284.0	15.6	24.8	13.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+c411bc6cbe5d2496	御料小館x膳馨 無骨秘製排骨酥	2	1 份	242.0	10.3	26.6	10.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+2f44d97d92517168	御料小館x世界的山將夢幻唐揚雞	2	1 份	331.5	14.1	36.5	14.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+43ae0843b0c6afa1	御料小館X世界的山將夢幻雞翅	2	1 份	180.7	7.7	19.9	7.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+a33a9031d3eb8d82	御料小館奶油培根義大利麵	2	1 份	350.0	14.0	50.8	10.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+55f688af32bac76e	御料小館招牌水煎包	2	1 份	457.0	19.4	50.3	19.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+e092e06d44cde977	御料小館招牌水餃	2	1 份	376.0	14.1	46.1	15.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+710ed818e3ae2198	御料小館鮮肉鍋貼	2	1 份	412.0	15.4	50.5	16.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+ecb72221f81ea254	御料小館沙茶豬肉蛋炒飯	2	1 份	413.0	17.6	45.4	17.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+dd50866b5946fc70	御料小館火腿肉絲黃金蛋炒飯	2	1 份	479.0	20.4	52.7	20.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+e6fa03a2226df6eb	御料小館辣味雞柳條	2	1 份	188.0	31.0	3.3	5.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+1607c309c26cb942	御料小館香辣炸雞球	2	1 份	245.0	13.5	21.4	11.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+9a2be0ba1fe2ebc7	御料小館泰式打拋豬炒飯	2	1 份	349.0	14.8	38.4	15.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+c247a45483817447	御料小館原味嫩雞塊	2	1 份	243.0	10.3	26.7	10.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+24e4fc8aca6e9847	御料小館椒鹽鹽酥雞	2	1 份	281.0	11.9	30.9	12.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+8cb752e7bd1f9f29	御料小館豆乳雞	2	1 份	248.0	10.5	27.3	10.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+4a200df89843d3c6	御料小館韓式泡菜鍋貼	2	1 份	402.0	15.1	49.2	16.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+1474271d923170a6	御料小館青醬蛤蜊義大利麵	2	1 份	327.0	13.1	47.4	9.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+fdfc4305a19f44f0	御料小館番茄肉醬義大利麵	2	1 份	335.0	13.4	48.6	9.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+4cb7ee4a110efeb8	御料小館蔥抓餅	2	1 份	411.0	17.5	45.2	17.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+d939637b1219cc2c	松稜糖燻雞翅	2	1 份	238.0	10.1	26.2	10.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+375328b32a7ad6b0	石安牧場香滷蛋白丁	2	1 份	33.0	1.4	3.6	1.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+041fc98873a036f7	石安牧場溫泉蛋(2入)	2	1 份	106.0	4.5	11.7	4.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/13_luwei/
+47149534871aa424	雙色地瓜沙拉三明治	10	1 份	228.0	11.4	23.9	9.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+118265b70dd86f8f	八寶冬粉	10	1 份	155.0	6.2	22.5	4.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+1177c32545e9445f	陽明春天古早味香菇竹筍粥	10	1 份	150.0	10.5	13.5	6.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+3210840b35096ea4	祥和茄燒蔬食湯麵	10	1 份	470.0	18.8	68.1	13.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+84aea6d4a4ac1bf9	雲川水月彩蔬參巴拌飯	10	1 份	501.0	35.1	45.1	20.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+c88b4d7b98ecbb39	陽明春天香辣豆腐拌麵	10	1 份	470.0	18.8	68.1	13.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+9be261d311643eff	香鬆紫米風味飯糰	10	1 份	396.0	15.8	61.4	9.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+4e667f611a0db2e5	小小樹食松露蕈菇燉飯	10	1 份	598.0	31.4	74.8	19.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+a453bc14524c0c87	陽明春天南洋咖哩燴飯	10	1 份	653.0	34.3	81.6	21.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+6f9e9427c4a404c7	日式豆皮蕎麥風味冷麵	10	1 份	387.0	15.5	56.1	11.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+b25a3d826fe2bc83	椒鹽蔬食香雞排	10	1 份	435.5	30.5	39.2	17.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+ea45b8a53cbd3237	波隆那風植物肉醬義大利麵	10	1 份	481.0	19.2	69.7	13.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+c0006527b4bbe410	烘蛋植肉堡	10	1 份	426.0	21.3	44.7	18.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+a1f02effea1104fc	金沙烤豆腐義大利麵	10	1 份	600.0	24.0	87.0	17.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+9808589dcd133154	輕滷時蔬	10	1 份	43.0	3.0	3.9	1.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+b77cd4b67142df0f	火腿醬香炒飯	10	1 份	645.0	45.2	58.0	25.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+af81988fd7281ab1	塔香杏鮑菇飯糰	10	1 份	215.0	8.6	33.3	5.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+f01ec26ea1ab010e	陽明春天菇菇毛豆飯糰	10	1 份	202.0	8.1	31.3	4.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+afc2a806b34fa8ca	麻油菇菇拌飯	10	1 份	369.0	25.8	33.2	14.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+2904a56593abd9cc	香辣堅果蛋炒飯	10	1 份	585.0	41.0	52.6	23.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+457372534815df74	弘揚植物肉青花椒熟水餃	10	1 份	206.0	7.7	25.2	8.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+99ff0cad2be85744	弘陽-植物肉玉米熟水餃	10	1 份	210.0	7.9	25.7	8.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+31a62aa104b832a9	桂冠素三杯炒飯	10	1 份	620.0	43.4	55.8	24.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+4acf088af246f061	松珍素鮮嫩炸雞塊	10	1 份	200.0	11.0	17.5	9.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+4556086b88363216	松珍素花枝丸	10	1 份	133.0	9.3	12.0	5.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/18_veg/
+434f0a581708b006	晶英-麻辣奶油鮮蝦義大利麵	8	1 份	586.0	23.4	85.0	16.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+8f2ba96d4f71bb3f	可口-半筋半肉紅燒牛肉麵	8	1 份	583.0	23.3	84.5	16.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+d3198c64b4bf0fa7	晶華-港式油雞臘味飯	8	1 份	541.0	28.4	67.6	17.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+b35b3b74a2e91273	晶華紐奧良風味烤雞堡	8	1 份	332.0	16.6	34.9	14.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+39abe6491d109c41	晶華-府城肉燥厚切排骨飯	8	1 份	696.0	36.5	87.0	22.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+dd524d31ce026a7d	潮粵坊-爆炒豚肉	8	1 份	579.0	30.4	72.4	18.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+cf5da1ef42beae76	頌丹樂泰奶提拉米蘇	8	1 份	185.0	9.7	23.1	6.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+22b7f626ee9aba76	帕泰家-泰式綠咖哩嫩雞飯(辣)	8	1 份	668.0	35.1	83.5	21.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+f0273bb26baeeb5c	頌丹樂-遇見泰式打拋雞拌麵	8	1 份	568.0	22.7	82.4	16.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+168b48463bece32f	米香-蟹黃豆腐煲燴飯	8	1 份	627.0	32.9	78.4	20.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+a6b8f7b2d92068b5	阜杭豆漿-里肌肉蛋紫米飯糰	8	1 份	422.0	8.4	83.3	6.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+aa820082d29af977	阜杭豆漿-經典飯糰	8	1 份	469.0	9.4	92.6	6.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+aa2977cb789130dd	米香-催淚蛋親子丼飯	8	1 份	636.0	33.4	79.5	20.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+81c85ba1d05937c7	潮粵坊 楊枝甘露	8	1 份	166.0	8.7	20.8	5.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+56d2eb60d282301d	米香-三杯雞燴飯	8	1 份	700.0	36.8	87.5	22.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+9b9cd92c04ae0375	星級饗宴-麻油雞飯糰	8	1 份	354.0	14.2	54.9	8.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+85c62c1a254c86b9	晶華-四起司香草烤雞握便當	8	1 份	414.0	21.7	51.8	13.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+4b756a1237530cdb	馨苑干貝海鮮煲粥	8	1 份	175.0	9.2	21.9	5.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+cc2f1b6ae4dcd3c7	米香-蟹黃蝦仁豆腐煲燴飯	8	1 份	627.0	32.9	78.4	20.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+bee61e790226ef2b	【冷凍】帕泰家-泰式辣炒雞肉拌飯	8	1 份	556.0	29.2	69.5	17.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+b92e76db238e2e3a	晶華-金黃魚子燒賣	8	1 份	271.0	10.2	33.2	10.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+3a5aa8cd456a4f08	【冷凍】晶英-港式醬燜牛肉燴飯	8	1 份	488.0	25.6	61.0	15.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+a66fc3f0ceb6c1ad	星級饗宴X晶華-碧玉鮮蝦餃	8	1 份	224.0	11.8	28.0	7.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/19_star/
+b5686f0878be65d8	爆汁起司熱狗	5	1 份	210.0	4.2	31.0	7.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+5e2f1e5a3f4dd3e6	爆汁美式熱狗	5	1 份	203.0	0.0	50.8	0.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+cf5b8513a0f13b01	黑雷神巧克力風味霜淇淋	5	1 份	175.0	3.5	25.8	6.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+f6eb5829e6c02670	統一木瓜牛乳霜淇淋	5	1 份	166.1	3.3	24.5	6.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+2f13dcd4181eecff	日東紅茶焙茶歐蕾霜淇淋	5	1 份	221.0	4.4	43.6	3.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+818f3de6fcbb3ec3	蜂蜜柚子霜淇淋	5	1 份	189.7	3.8	28.0	7.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+4663ff0909dc166f	芋頭牛奶霜淇淋	5	1 份	154.7	3.1	30.6	2.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+e023c87fa31d9e4d	椒麻辣味熱狗	5	1 份	217.0	4.3	32.0	8.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+656967b0dfacfd9c	原味香腸	5	1 份	265.0	5.3	39.1	9.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+5b0a97cfafab33d3	亨氏番茄醬爆汁熱狗	5	1 份	190.0	3.8	28.0	7.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+6799f9f480f3db97	起司四重奏熱狗堡	5	1 份	453.0	22.7	47.6	19.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+6d074f9788afb762	大亨堡麵包	5	1 份	177.0	8.8	18.6	7.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+ac8575de8a152337	乖乖奶油椰子霜淇淋	5	1 份	155.7	3.1	23.0	5.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+2270be458940c7b7	甘王草莓卡士達霜淇淋	5	1 份	173.7	3.5	25.6	6.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+b8d83192e6fbf0b0	橙香雪貝霜淇淋	5	1 份	164.7	3.3	24.3	6.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+9403b5c0361cb0f1	可爾必思水蜜桃霜淇淋	5	1 份	171.5	3.4	25.3	6.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+b1cb78997282607c	甜鹽蜜語牛奶霜淇淋	5	1 份	191.37	3.8	37.8	2.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+1d70768fa164c758	日東紅茶皇家奶茶霜淇淋	5	1 份	175.7	3.5	34.7	2.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+3dcd7843d8cbbbe6	香檳葡萄霜淇淋	5	1 份	173.0	3.5	25.5	6.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+134538a4edf859da	黑芝麻牛奶霜淇淋	5	1 份	186.0	3.7	36.7	2.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+f38fbfb335b01d07	藍莓起司霜淇淋	5	1 份	192.0	3.8	28.3	7.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+5a5a76521374dd77	開心果霜淇淋	5	1 份	191.0	3.8	28.2	7.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+0a5e413f089eb6ef	玫瑰鹽濃焦糖霜淇淋	5	1 份	186.0	3.7	27.4	6.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+feab257d1ca14f38	Binggrae香蕉牛奶霜淇淋	5	1 份	151.0	3.0	29.8	2.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+fb7296e149a60ff6	水蜜桃牛奶霜淇淋	5	1 份	178.78	3.6	35.3	2.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+0c47b59773d43c7c	海鹽蜂蜜牛奶霜淇淋	5	1 份	191.37	3.8	37.8	2.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+1dbd571c8ccdcffe	可爾必思牛奶霜淇淋	5	1 份	159.5	3.2	31.5	2.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+8594acaa4b043a73	芋香牛奶霜淇淋	5	1 份	154.7	3.1	30.6	2.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+4eb2d740a29618b7	不知火橘霜淇淋	5	1 份	164.7	3.3	24.3	6.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+da80b5d4c97c45ed	義美牛奶霜淇淋	5	1 份	248.2	5.0	49.0	3.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+5c2471a34c4b6092	泰濃郁！奶茶風味霜淇淋	5	1 份	171.7	3.4	33.9	2.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+f12bbc46ff292e26	夏日芒芒芒果風味霜淇淋	5	1 份	199.0	4.0	29.4	7.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+f94c46345017ce58	加點蜜桃風味霜淇淋	5	1 份	246.3	4.9	36.3	9.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+df3d768268c08abe	蜜桃風味霜淇淋	5	1 份	199.9	4.0	29.5	7.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+1f377ea254d5185f	酷黑岩鹽牛奶糖風味霜淇淋(脆餅)	5	1 份	223.3	4.5	44.1	3.2	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+2cd7f88495b18f3e	酷黑岩鹽牛奶糖風味霜淇淋	5	1 份	202.0	4.0	39.9	2.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+ac3d77cae3a1f1a8	布丁霜淇淋	5	1 份	172.12	3.4	25.4	6.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+94a3345b8a506398	巧克力霜淇淋	5	1 份	184.75	3.7	27.3	6.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+ce27ca0f36942457	草莓開運霜饗霜淇淋	5	1 份	289.5	5.8	42.7	10.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/24_dessert/
+a32401249ab7d7ec	星宇航空-香蒜蝦墨魚麵	5	1 份	453.0	18.1	65.7	13.1	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+9a85d29f236b3e89	青醬蛤蠣義大利麵	5	1 份	646.0	25.8	93.7	18.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+5f46bd43545b46cf	21Plus莎莎醬繽紛雞肉冷義麵	5	1 份	346.0	13.8	50.2	10.0	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+249ff45b611c4274	波隆那風肉醬焗烤麵	5	1 份	550.0	22.0	79.8	15.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+1135ff67dde359f1	蒜香油封蝦義大利麵	5	1 份	482.0	19.3	69.9	13.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+1b12e21fb5080f50	香烤魚排檸檬白醬義大利麵	5	1 份	571.0	22.8	82.8	16.5	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+1a553b565478eb30	焗烤奶油蝦仁通心粉	5	1 份	490.0	15.9	69.8	16.3	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+ac854c48fb10c818	燻腸紅醬義大利麵	5	1 份	684.0	27.4	99.2	19.8	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+e3710237688c1281	香蒜白酒蛤蠣義大利麵	5	1 份	438.0	17.5	63.5	12.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+e38c9f3c8fa90e4c	奶油蛋黃醬培根義大利麵	5	1 份	579.0	23.2	84.0	16.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+8adfcf21816593e3	蝦仁白醬焗烤飯	5	1 份	567.0	18.4	80.8	18.9	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+b33fe63090cddd6a	烤雞奶香焗飯	5	1 份	642.0	20.9	91.5	21.4	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+17f6da38102d46f1	香蒜奶油雙拼義大利麵	5	1 份	646.0	25.8	93.7	18.7	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+b22274fe97d271ab	義式蕃茄肉醬義大利麵	5	1 份	609.0	24.4	88.3	17.6	3	7-ELEVEN	官網熱量 · 三大營養素估算	https://www.7-11.com.tw/freshfoods/17_ohlala/
+a8473ad035ea1908	雞蛋沙拉三明治	7	每份 86公克	204.0	7.1	20.8	10.2	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1234506
+6243029895919828	經典雙牛起司堡	7	每份 129公克	328.0	19.0	32.4	13.5	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0672987
+80a9c2ab3a1ae16c	美式雞腿堡	7	每份 132公克	379.0	17.8	34.6	18.7	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1160050
+31ffe835493d3f2c	經典總匯三明治	7	每份 104公克	209.0	8.6	22.7	9.3	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1444240
+714f9919885bc1d2	鮪魚起司溏心蛋三明治	7	每份 100公克	240.0	9.9	22.4	12.3	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1444254
+13d171b3dfcd7cd3	黃金魚堡	7	每份 100公克	309.0	12.0	31.1	15.2	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1408741
+543c4abe62e1d78a	Let's Café 中熱經典美式	3	1 份	11.0	0.0	2.8	0.0	3	全家	公開熱量轉錄 · 三大營養素估算	https://foodsafety.family.com.tw/Web_FFD_2022/product/0120512
+e77622c5df5ec531	Let's Café 中熱拿鐵	3	1 份	176.0	3.5	34.8	2.5	3	全家	公開熱量轉錄 · 三大營養素估算	https://foodsafety.family.com.tw/Web_FFD_2022/product/0120558
+7eba0dda7fb13ba1	Let's Café 大熱經典美式	3	1 份	15.0	0.0	3.8	0.0	3	全家	公開熱量轉錄 · 三大營養素估算	https://foodsafety.family.com.tw/Web_FFD_2022/product/0121518
+3bd4fc1afa181cb0	黃金霸王腿條	2	每份 88公克	241.0	11.3	10.6	17.0	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0204883
+d33fdb08820c40ab	蜜汁火烤雞排	2	每份 130公克	332.0	15.1	32.9	15.6	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0909611
+5406d12bce9ff153	黃金翅包飯	2	每份 120公克	219.4	14.6	25.4	6.6	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0615260
+e237ec2ee12b6d5c	王子麵（關東煮）	2	每份 50公克	249.0	4.2	32.6	11.3	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0644760
+1b17432689a6949d	香辣霸王雞球	2	每份 96公克	292.0	13.6	16.3	19.2	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0204906
+02535c38290eeb06	匈牙利香草烤雞翅	2	每份 95公克	202.0	19.4	1.5	13.1	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0204924
+43dfd935a24f8e70	韓式蒜味炸雞	2	每份 85公克	182.0	14.9	13.4	7.7	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0977395
+521ba5b98555192a	鹹酥雞	2	每份 100公克	270.0	16.0	18.1	14.8	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1353720
+2e770e23909c7a50	及第豬肉熟水餃	2	每份 227公克	456.0	15.0	39.7	26.3	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1550378
+1fc9b49812b69174	香菇雞燉湯	2	每份 320公克	131.0	19.8	1.0	5.4	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1284438
+6c71a6656ab393d0	香草卡士達生甜甜圈	5	每份 80公克	252.0	5.4	28.4	13.0	3	全家	包裝營養標示轉錄	https://food.codecity.com.tw/b/family/vanilla-custard-donut
+a21f08b809521a7d	雙目糖蜂蜜蛋糕	5	每份 100公克	357.0	7.4	49.0	14.6	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0943045
+e277410632b169fc	巧克力捲	5	每份 58公克	213.0	6.4	34.6	5.5	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1076314
+1a844e6925444af5	義美鮮奶酪	5	每份 106公克	129.0	2.7	12.5	7.6	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1253295
+fa93b677c6c45ebd	杏仁豆腐	5	每份 115公克	125.0	1.4	21.5	3.7	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1208072
+e146ba41a18b0e2e	芝麻香鬆飯糰(植覺生活)	6	每份 104公克	229.0	5.6	38.1	6.0	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1080915
+895b58d9af9cfd56	碳烤燒肉飯飯糰	6	每份 108公克	184.0	5.8	33.6	2.9	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0909839
+dfbef1f0582757df	韓式辣炒豬肉飯卷	6	每份 124公克	191.0	6.3	34.3	3.1	3	全家	包裝營養標示轉錄	https://food.codecity.com.tw/b/family/korean-spicy-pork-rice-roll
+bee0be3c5d805278	鹽蔥燒肉飯糰	6	每份 105公克	174.0	5.7	30.8	3.2	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0558422
+6064ff8cfa6ce696	雞肉飯飯糰	6	每份 106公克	181.0	5.1	32.3	3.5	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0615010
+866c9422d71f4b02	菠蘿麵包	5	每份 107公克	395.0	10.5	56.2	14.2	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0226857
+27357737226e1604	大納言紅豆鬆餅	5	每份 120公克	359.0	6.8	56.4	11.8	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0556725
+7ba2529a3d322efe	小麥胚芽土司	5	每份 105公克	280.0	11.3	49.1	4.2	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1972017
+653f9a3d1d17b501	巧克力派司	5	每份 75公克	405.0	5.9	37.0	25.9	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0040786
+85a60875ccc10185	海鹽奶油羅宋	5	每份 100公克	335.0	8.4	57.6	7.9	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0671022
+269e089abac8562d	莫札瑞拉起司火腿貝果	5	每份 90公克	252.0	17.9	32.9	5.4	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1406553
+69a8d916eaed8617	牛角麵包	5	每份 80公克	344.0	7.5	39.0	17.6	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1406567
+7edb1e0d1aeec414	紅豆麵包	5	每份 100公克	261.0	8.4	50.8	2.7	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/1870021
+58424e041717ea20	雙重芝士條	5	每份 86公克	302.0	9.6	38.2	12.3	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0623065
+d5c852d9c61d67d7	經典肉醬義大利麵	2	每份 186公克	264.0	11.7	38.5	7.1	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0571565
+f1e0f03087ca905e	沙茶豬肉炒麵	2	每份 339公克	556.0	22.0	73.2	19.3	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0842823
+97bd69e54d2423d2	越式牛肉寬粉	2	每份 453公克	227.0	16.8	24.0	7.2	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0101269
+b98c649524ff3ba5	青醬蛤蜊義大利麵	2	每份 193公克	267.0	11.0	34.2	9.7	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0842900
+a873faee0dcc83e3	台式麻醬涼麵	2	每份 293公克	510.0	15.2	61.2	22.6	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0789584
+74e58f5c8fcb61d5	椒麻香蔥雞涼拌麵	2	每份 232公克	445.0	17.2	55.7	17.2	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0763166
+eed533e2b93dc1d9	奶油蘑菇培根義大利麵	2	每份 188公克	251.0	9.6	29.9	10.3	3	全家	包裝營養標示轉錄	https://foodsafety.family.com.tw/Web_FFD_2022/product/0983025
+867acda558be6c9d	麥香雞堡	0	1 份	450	22.5	47.2	19.0	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/burgers
+c86bd574a566e9a6	香煎豬堡	0	1 份	450	22.5	47.2	19.0	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/burgers
+24155ab7a1cc3494	蜜汁嫩雞腿堡	0	1 份	450	22.5	47.2	19.0	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/burgers
+c7c41cb2c0e5b131	花生熔岩卡啦雞腿堡	0	1 份	450	22.5	47.2	19.0	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/burgers
+1c479bba5ec8d153	經典牛肉起士堡	0	1 份	450	22.5	47.2	19.0	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/burgers
+d48f90b335300864	嫩脆雞胸墨西哥捲餅	0	1 份	460	23.0	48.3	19.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/burritos
+f7674cc2b725f1e3	卡啦雞腿墨西哥捲餅	0	1 份	460	23.0	48.3	19.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/burritos
+0d225c7039324a22	蜜汁嫩雞腿墨西哥捲餅	0	1 份	460	23.0	48.3	19.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/burritos
+34b104d24b1a276a	田園蔬菜墨西哥捲餅	0	1 份	460	23.0	48.3	19.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/burritos
+1a75e2069b2db4a6	德式香腸墨西哥捲餅	0	1 份	460	23.0	48.3	19.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/burritos
+37de5333992a3482	義式蕃茄焗烤時蔬	1	1 份	640	33.6	80.0	20.6	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/classic-plates
+2e4734cb3c7ebe5f	中式組合餐	1	1 份	640	33.6	80.0	20.6	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/classic-plates
+e581ebc95e1ca508	QB經典大滿足	1	1 份	780	40.9	97.5	25.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/classic-plates
+0a3967a797755e7d	歡樂兒童餐	1	1 份	640	33.6	80.0	20.6	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/classic-plates
+a4d1d6873fe85774	活力豬排	1	1 份	640	33.6	80.0	20.6	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/classic-plates
+ccd3cf159ce6b540	活力菲力雞	1	1 份	640	33.6	80.0	20.6	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/classic-plates
+0944009c56f050fd	活力德式香腸	1	1 份	640	33.6	80.0	20.6	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/classic-plates
+887ee360bdb1f3a0	樂活歐姆	1	1 份	640	33.6	80.0	20.6	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/classic-plates
+40a829395497bf54	香煎豬總匯餐	1	1 份	780	39.0	81.9	32.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/classic-plates
+4bb25034439b0bac	里肌豬總匯餐	1	1 份	780	39.0	81.9	32.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/classic-plates
+d58a487d33906c55	鮪魚玉米可朗芙餐	1	1 份	640	33.6	80.0	20.6	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/classic-plates
+8e4af4c1d42c4a29	草莓巧克可朗芙	0	1 份	400	8.0	59.0	14.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/croffles
+994001f7de4d29c8	雙饗瘋蜜卡啦雞可朗芙	0	1 份	490	9.8	72.3	18.0	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/croffles
+3d1496bfbf65b200	檸檬巧克可朗芙	0	1 份	400	8.0	59.0	14.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/croffles
+ea320c0762e59531	醇黑巧克可朗芙	0	1 份	400	8.0	59.0	14.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/croffles
+4d3d69d278f82115	鮪魚玉米可朗芙	0	1 份	400	8.0	59.0	14.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/croffles
+7fa29b7982ee650d	起士嫩蛋可朗芙	0	1 份	400	8.0	59.0	14.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/croffles
+0d609bb12382c122	經典可朗芙	0	1 份	400	8.0	59.0	14.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/croffles
+8c1664f16fd716be	雙重巧克可朗芙	0	1 份	400	8.0	59.0	14.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/croffles
+92fbe9bb024ad192	花醬可朗芙	0	1 份	400	8.0	59.0	14.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/croffles
+c255e5f9144ca991	蜂蜜可朗芙	0	1 份	400	8.0	59.0	14.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/croffles
+dbeb43265e54d5b4	草莓煉乳可朗芙	0	1 份	400	8.0	59.0	14.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/croffles
+ee5c9b5999af273b	香蘋煉乳可朗芙	0	1 份	400	8.0	59.0	14.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/croffles
+5d11ca7cdc201d15	鯊魚拿鐵	3	1 杯	125	2.5	24.7	1.8	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/drinks
+fd138be2a316bb4b	美式黑咖啡	3	1 杯	3	0.0	0.8	0.0	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/drinks
+ff941898fc4a3c1a	鮮乳拿鐵	3	1 杯	125	2.5	24.7	1.8	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/drinks
+ac5d41f82290291e	特調咖啡	3	1 杯	125	2.5	24.7	1.8	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/drinks
+1afc180242c5d574	焦糖風味拿鐵	3	1 杯	125	2.5	24.7	1.8	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/drinks
+a112ad395365f303	榛果風味拿鐵	3	1 杯	125	2.5	24.7	1.8	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/drinks
+5d9130359b967fbd	經典雙起士瑪格麗特烤餅	0	1 份	430	14.0	61.3	14.3	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/flatbreads
+a846fad3547591a0	起士三饗烤餅	0	1 份	430	14.0	61.3	14.3	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/flatbreads
+b80043a976fd6991	炭烤牛肉烤餅	0	1 份	430	14.0	61.3	14.3	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/flatbreads
+30a82a9c5b62638c	瑪格麗特烤餅	0	1 份	430	14.0	61.3	14.3	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/flatbreads
+99c5bfe8de195f1c	夏威夷烤餅	0	1 份	430	14.0	61.3	14.3	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/flatbreads
+c68568cabcb27fa3	花生乳酪烤餅	0	1 份	430	14.0	61.3	14.3	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/flatbreads
+d3c7497333b44e49	金芒冰沙	3	1 杯	145	2.9	28.6	2.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/fong-wei-yin-pin
+b55b88b606f46176	金芒氣泡飲	3	1 杯	145	2.9	28.6	2.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/fong-wei-yin-pin
+06205aeaac4ee6bc	金芒青茶	3	1 杯	145	2.9	28.6	2.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/fong-wei-yin-pin
+9dcaf503eec4dcb0	太妃焦糖風味鮮奶茶	3	1 杯	145	2.9	28.6	2.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/fong-wei-yin-pin
+b953a643d8795cd9	巨峰葡萄風味氣泡飲	3	1 杯	145	2.9	28.6	2.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/fong-wei-yin-pin
+9b9cafe8b6789b96	青檸氣泡飲	3	1 杯	145	2.9	28.6	2.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/fong-wei-yin-pin
+1177ecd6b2fb8ca2	蘋果200冰茶	3	1 杯	145	2.9	28.6	2.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/fong-wei-yin-pin
+5471cc5581e4c5d2	雲朵奶蓋紅茶	3	1 杯	145	2.9	28.6	2.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/fong-wei-yin-pin
+92d43d24194fe7a5	雲朵奶蓋青茶	3	1 杯	145	2.9	28.6	2.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/fong-wei-yin-pin
+99d6ae8a79743c12	經典紅茶	3	1 杯	145	2.9	28.6	2.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/fong-wei-yin-pin
+6f189d967560c5ed	招牌奶茶	3	1 杯	145	2.9	28.6	2.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/fong-wei-yin-pin
+1edd0d00258a1c37	非基改豆漿	3	1 杯	145	2.9	28.6	2.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/fong-wei-yin-pin
+1b41d6e14935f869	里肌豬排鍋燒麵	1	1 份	475	19.0	68.9	13.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/guo-shao-mian
+76b042e2c480814f	鮮蔬鍋燒麵	1	1 份	475	19.0	68.9	13.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/guo-shao-mian
+82739da45cbf7432	厚切雞腿輕享沙拉	2	1 份	280	19.6	25.2	11.2	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/high-fiber-diet
+82c2473af0e379d8	鮮蔬輕享沙拉	2	1 份	280	19.6	25.2	11.2	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/high-fiber-diet
+8be0d0e856daa735	鮪魚鮮蔬輕享沙拉	2	1 份	280	19.6	25.2	11.2	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/high-fiber-diet
+707c4bb26319e7c7	蜜汁雞腿輕享沙拉	2	1 份	280	19.6	25.2	11.2	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/high-fiber-diet
+e456f7185cac1f1c	雙倍菲力雞輕享沙拉	2	1 份	280	19.6	25.2	11.2	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/high-fiber-diet
+55588f332dc2841b	鮮蔬馬鈴薯沙拉吐司	2	1 份	280	14.0	29.4	11.8	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/high-fiber-diet
+c29a732aec005e4a	鮮蔬蕃茄起士吐司	2	1 份	280	14.0	29.4	11.8	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/high-fiber-diet
+872a55c1413fc883	蔬菜蛋吐司	2	1 份	280	14.0	29.4	11.8	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/high-fiber-diet
+aed4ed2c5df2b35c	蔬菜總匯	2	1 份	340	17.0	35.7	14.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/high-fiber-diet
+eafd04c2e3f9901b	里肌豬排吐司	0	1 份	420	21.0	44.1	17.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/jing-dian-bi-chih
+2c074fd3f58a053a	100%肉鬆花生蛋吐司	0	1 份	420	21.0	44.1	17.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/jing-dian-bi-chih
+a49d4d70d9cf0bbc	燒肉蛋吐司	0	1 份	420	21.0	44.1	17.7	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/jing-dian-bi-chih
+464c282e4de09dce	椒麻炒泡麵經典組合	0	1 份	420	16.8	60.9	12.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/jing-dian-bi-chih
+b722da952a0cc02d	蔬果杯+草莓吐司+雞塊	1	1 份	430	21.5	45.1	18.2	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/kid-s-meals
+2377ce9e5e360a6b	蔬果杯+草莓吐司+熱狗	1	1 份	430	21.5	45.1	18.2	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/kid-s-meals
+08afd9bd5c57250e	蔬果杯+薯條+雞塊	1	1 份	430	23.6	37.6	20.5	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/kid-s-meals
+31bb73d12e5e592c	蔬果杯+薯條+熱狗	1	1 份	430	23.6	37.6	20.5	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/kid-s-meals
+a54ccb4000ea8fe4	蔬果杯+蘿蔔糕+雞塊	1	1 份	430	22.6	53.8	13.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/kid-s-meals
+c60587cd4f405b18	蔬果杯+蘿蔔糕+熱狗	1	1 份	430	22.6	53.8	13.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/kid-s-meals
+4008932ff8f51095	招牌炒泡麵經典組合	1	1 份	515	20.6	74.7	14.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/noodles
+36bfff5e0d8795f3	黑胡椒鐵板麵經典組合	1	1 份	515	20.6	74.7	14.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/noodles
+afe13d2222028d50	蘑菇鐵板麵經典組合	1	1 份	515	20.6	74.7	14.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/noodles
+ab44c3358f128476	沙茶鐵板麵經典組合	1	1 份	515	20.6	74.7	14.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/noodles
+5127f5ed3f99de22	招牌炒泡麵	1	1 份	515	20.6	74.7	14.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/noodles
+c629ea8c3f0271d1	椒麻炒泡麵	1	1 份	515	20.6	74.7	14.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/noodles
+7cd449be20e67e0e	黑胡椒鐵板麵	1	1 份	515	20.6	74.7	14.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/noodles
+32eb4eef3637ab1e	蘑菇鐵板麵	1	1 份	515	20.6	74.7	14.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/noodles
+587fe0a587c5be3a	沙茶鐵板麵	1	1 份	515	20.6	74.7	14.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/noodles
+224c3955cd075b9c	蕃茄塔香菲力雞義大利麵	1	1 份	625	25.0	90.6	18.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/pasta-risotto
+a5a95361b6175437	辣味蕃茄菲力雞燉飯	1	1 份	625	32.8	78.1	20.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/pasta-risotto
+016d39c49c1341b4	粉紅醬菲力雞義大利麵	1	1 份	625	25.0	90.6	18.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/pasta-risotto
+655bcb6501e23425	奶香培根義大利麵	1	1 份	625	25.0	90.6	18.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/pasta-risotto
+304c335e6b2041d3	拿坡里蕃茄德腸乳酪義大利麵	1	1 份	625	25.0	90.6	18.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/pasta-risotto
+9c23b59017d4d345	奶香培根鮪魚燉飯	1	1 份	625	32.8	78.1	20.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/pasta-risotto
+b7348fb3fca8773a	奶香鮪魚義大利麵	1	1 份	625	25.0	90.6	18.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/pasta-risotto
+256a41bc760cb7e5	蕃茄塔香菲力雞燉飯	1	1 份	625	32.8	78.1	20.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/pasta-risotto
+9b22398275697fdc	辣味蕃茄菲力雞義大利麵	1	1 份	625	25.0	90.6	18.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/pasta-risotto
+a64d3f5566ea7345	塔香腿排鐵板麵	0	1 份	485	19.4	70.3	14.0	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/seasonal-picks
+98d07c606335db94	椒麻里肌豬排鍋燒麵	0	1 份	485	19.4	70.3	14.0	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/seasonal-picks
+93c8f35c3ce181cc	椒麻鮮蔬鍋燒麵	0	1 份	485	19.4	70.3	14.0	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/seasonal-picks
+de4036e630a0829a	巧達玉米濃湯	0	1 份	485	32.7	34.0	24.2	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/seasonal-picks
+ecb23f17725f6a3e	100%真蜂蜜檸檬	0	1 份	485	24.2	50.9	20.5	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/seasonal-picks
+baf6545b78c2b010	100%真蜂蜜薯餅蛋餅​	0	1 份	485	24.2	50.9	20.5	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/seasonal-picks
+91f201b4563bf021	100%真蜂蜜培根蛋餅​	0	1 份	485	24.2	50.9	20.5	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/seasonal-picks
+414476a89e339269	100%真蜂蜜紅茶	0	1 份	485	9.7	95.8	7.0	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/seasonal-picks
+b9d9a43f4bde0038	100%真蜂蜜火腿蛋餅​	0	1 份	485	24.2	50.9	20.5	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/seasonal-picks
+92731fee915808a2	九層塔鹹酥雞	0	1 份	485	26.7	42.4	23.2	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/seasonal-picks
+3b2516996b8d966a	卡啦雞腿鮮蔬堡	2	1 份	270	13.5	28.3	11.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/sian-shu-bao-rou
+5ddd351b694728ff	嫩脆雞胸鮮蔬堡	2	1 份	270	13.5	28.3	11.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/sian-shu-bao-rou
+c62e2bf22920b46a	牛肉起士鮮蔬堡	2	1 份	270	13.5	28.3	11.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/sian-shu-bao-rou
+9bbcbc059822d385	麥香雞鮮蔬堡	2	1 份	270	13.5	28.3	11.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/sian-shu-bao-rou
+034dc2fdf08e3234	香煎豬鮮蔬堡	2	1 份	270	13.5	28.3	11.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/sian-shu-bao-rou
+2242645326df5759	里肌豬排鮮蔬堡	2	1 份	270	13.5	28.3	11.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/sian-shu-bao-rou
+f1885374bc8603d5	香煎菲力雞鮮蔬堡	2	1 份	270	13.5	28.3	11.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/sian-shu-bao-rou
+1494c181bd40fd8d	阿拉斯加鱈魚鮮蔬堡	2	1 份	270	13.5	28.3	11.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/sian-shu-bao-rou
+4312290484b47797	蜜汁嫩雞腿鮮蔬堡	2	1 份	270	13.5	28.3	11.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/sian-shu-bao-rou
+3148eda178330814	經典牛肉起士鮮蔬堡	2	1 份	270	13.5	28.3	11.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/sian-shu-bao-rou
+85682ef72fc2af0d	QB經典雙薯	2	1 份	170	7.2	18.7	7.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/snacks
+fd971f34fd85caed	荷包蛋	2	1 份	90	3.8	9.9	3.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/snacks
+90a4683dc4725d3d	薯餅	2	1 份	170	7.2	18.7	7.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/snacks
+c7c0a9676b199c19	熱狗	2	1 份	110	4.7	12.1	4.8	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/snacks
+d5e843d8b34fbe0e	煎餃	2	1 份	170	7.2	18.7	7.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/snacks
+e4956a3c5bca264b	德式香腸	2	1 份	170	7.2	18.7	7.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/snacks
+43858c8adeae6823	經典香蔥脆薯	2	1 份	170	9.3	14.9	8.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/snacks
+82accca5ef7dba5b	雞米花	2	1 份	170	7.2	18.7	7.4	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/snacks
+176f0a809aeb153e	燒肉乳酪蛋吐司	0	1 份	330	16.5	34.6	13.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/toast
+e0d88a9220a032e2	麥香雞吐司	0	1 份	330	16.5	34.6	13.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/toast
+cc2ceac7f7ebba69	鮪魚吐司	0	1 份	330	16.5	34.6	13.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/toast
+7131907e7c5ae190	經典火腿蛋吐司	0	1 份	330	16.5	34.6	13.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/toast
+fdf554891e6df378	薯餅起士吐司	0	1 份	330	16.5	34.6	13.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/toast
+44e0ac93aa34940d	培根蛋吐司	0	1 份	330	16.5	34.6	13.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/toast
+e40d03aa29c4f714	嫩脆雞胸吐司	0	1 份	330	54.5	5.8	9.9	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/toast
+e4e1eed39d650bce	香煎豬總匯	0	1 份	405	20.2	42.5	17.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/toast
+cab83608a899b509	里肌豬排總匯	0	1 份	405	20.2	42.5	17.1	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/toast
+4e8024032bb1a8b6	起士三饗脆皮披薩	1	1 份	460	15.0	65.5	15.3	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/tsuei-pi-pi-sa
+30143f1427d49511	蜜汁照燒雞腿脆皮披薩	1	1 份	460	15.0	65.5	15.3	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/tsuei-pi-pi-sa
+ad67405e130d0333	咖哩菲力雞脆皮披薩	1	1 份	460	15.0	65.5	15.3	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/tsuei-pi-pi-sa
+d3902839bb5efb8f	炭烤牛肉脆皮披薩	1	1 份	460	15.0	65.5	15.3	2	Q Burger	官網菜單 · 同類餐點份量估算	https://www.qburger.com.tw/meals/tsuei-pi-pi-sa
+f2e35c342156b1c1	威爾遜嫩煎 腿排蛋包飯	1	1 份	913	47.9	114.1	29.4	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+fa0d8dad3eb91986	唐揚雞 咖哩湯醬麵	1	1 份	776	31.0	112.5	22.4	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+92fbfc9d93f5445e	西式紅酒牛肉飯	1	1 份	761	40.0	95.1	24.5	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+02f18e77d2b0d3aa	咖哩唐揚雞 蛋包飯	1	1 份	745	39.1	93.1	24.0	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+f2f728d328d3239d	巧達義式餃	1	1 份	590	31.0	73.8	19.0	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+e1b2663a4a923ed1	奶油培根 義大利麵	1	1 份	589	23.6	85.4	17.0	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+18a4fa8f318f8fdc	青醬雞肉 義大利麵	1	1 份	480	19.2	69.6	13.9	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+906bfe734e1e926e	青醬蘑菇 義大利麵	1	1 份	430	17.2	62.3	12.4	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+749db9c645db3013	起司雙重奏 握蛋捲餅	0	1 份	622	31.1	65.3	26.3	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+4bb42a28248271d4	卡滋雞腿湯種	0	1 份	607	30.4	63.7	25.6	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+0e838154ccfcf79f	培根握蛋捲餅	0	1 份	600	30.0	63.0	25.3	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+b23678b36a4acc03	燻雞握蛋捲餅	0	1 份	528	26.4	55.4	22.3	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+02d48b5e1c4512f4	德腸握蛋捲餅	0	1 份	521	26.1	54.7	22.0	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+c4c3f90d83091ac3	豬里肌握蛋捲餅	0	1 份	504	25.2	52.9	21.3	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+8a96673122f1136c	港式豬肉 滿分蛋堡	0	1 份	488	24.4	51.2	20.6	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+2e26fcbd1aa52ec5	超厚豬肉 起司滿分堡	0	1 份	485	24.2	50.9	20.5	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+9183db8fd6fc3b18	蕈菇握蛋捲餅	0	1 份	479	24.0	50.3	20.2	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+d124cd45c571b03f	香蒜丹麥堡	0	1 份	424	21.2	44.5	17.9	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+70f58154c00890f1	手工蔥抓蛋餅	0	1 份	422	21.1	44.3	17.8	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+e3658c66ba56d367	檸檬雞堡	0	1 份	366	18.3	38.4	15.5	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+195c364d877a5897	時蔬雙蛋 豆皮蛋餅	2	1 份	336	16.8	35.3	14.2	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+5a8f502d4140f7d8	黑胡椒豬里肌 豆皮蛋餅	2	1 份	334	16.7	35.1	14.1	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+65824fc1e510ff16	嫩煎腿排	2	1 份	369	18.4	38.7	15.6	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+e8e6814146813392	法國吐司	2	1 份	311	15.6	32.7	13.1	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+2d70a92098252f3a	美式鬆餅	2	1 份	302	0.0	75.5	0.0	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+9eca4758183eb647	香檸雞柳條(3條)	2	1 份	284	46.9	5.0	8.5	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+6a0cfad7ad5460a7	唐揚雞塊	2	1 份	281	14.1	29.5	11.9	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+513903f0b9ed8248	椒麻雞塊(5塊)	2	1 份	270	13.5	28.3	11.4	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+81b6a2666bd240d1	薯餅蛋塔	2	1 份	268	13.4	28.1	11.3	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+760c14678143fe10	四角薯餅	2	1 份	254	12.7	26.7	10.7	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+3729eb15226a7131	燻雞沙拉	2	1 份	207	14.5	18.6	8.3	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+3bc0cf7eae65e005	地瓜沙拉	2	1 份	168	11.8	15.1	6.7	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+c0c4937a6bfc9d17	嫩雞沙拉	2	1 份	161	11.3	14.5	6.4	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+51f5700d6d9284d2	巧達濃湯	2	1 份	152	10.3	10.6	7.6	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+73d41277e2a43a30	酥炸杏鮑菇	2	1 份	140	7.7	12.2	6.7	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+d042d18d9d219576	菜脯蛋	2	1 份	75	3.8	7.9	3.2	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+8bcce55ff6d8c309	鮮檸冬瓜茶	3	1 杯	352	17.6	37.0	14.9	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+3fadd6d19aad1550	熱帶水果茶	3	1 杯	257	12.9	27.0	10.9	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+b49a3cc9395ffcc3	奶茶 (XL)	3	1 杯	219	4.4	43.3	3.2	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+d945d0fb6e0551ee	可可牛奶	3	1 杯	206	4.1	40.7	3.0	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+2d65e898272b8a71	黑糖方Q撞奶	3	1 杯	175	8.8	18.4	7.4	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+af57ea5630f94001	錫蘭紅茶 (XL)	3	1 杯	158	3.2	31.2	2.3	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+ef28ecbb3c0892f2	拿鐵咖啡	3	1 杯	104	2.1	20.5	1.5	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+500cde9ce54fe104	美式咖啡	3	1 杯	13	0.0	3.2	0.0	2	麥味登	公開熱量轉錄 · 三大營養素估算	https://dailydietitian.com.tw/%E9%BA%A5%E5%91%B3%E7%99%BB%E6%97%A9%E9%A4%90%E7%86%B1%E9%87%8F%E6%8E%92%E8%A1%8C%E6%A6%9C/
+7426e7ab4839c06b	極品花雕醉雞腿餐盒	1	1 盒	545.0	29.0	67.9	17.5	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+d64f3528a05e1b82	香酥素肉排餐盒	1	1 盒	547.0	20.0	73.9	19.0	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+c95fd2edcc6d925d	美國CH板腱牛排餐盒	1	1 盒	518.0	33.0	61.1	15.7	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+9b949043a061dacd	超值美國CH牛雞雙拼餐盒	1	1 盒	596.0	46.0	65.2	16.8	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+67a14a9dfacacf35	西西里嫩雞腿餐盒	1	1 盒	545.0	29.0	67.9	17.5	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+6114b06541871b11	日式炸豬排餐盒	1	1 盒	595.0	26.0	77.7	20.0	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+fee949609a2a61e8	塔香杏鮑菇餐盒	1	1 盒	446.0	18.0	59.2	15.3	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+e952c59bb01cdb97	花雕醉雞腿沙拉	10	1 份	380.0	25.0	35.0	15.6	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+a11dad53f7e93910	原味雞胸沙拉	10	1 份	350.0	32.0	27.8	12.3	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+8ccf958e4006d8f6	芝麻板豆腐沙拉	10	1 份	365.0	24.0	33.6	14.9	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+c48ba1e1778dc899	蒜辣雞胸沙拉	10	1 份	355.0	32.0	28.4	12.6	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+17ba871bb7fcf435	羅勒雞胸沙拉	10	1 份	340.0	32.0	26.5	11.8	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+37836cc2202c5311	塔香杏鮑菇沙拉	10	1 份	233.0	11.0	23.6	10.5	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+022cf8ac34cf4cbb	美國CH板腱牛排沙拉	10	1 份	353.0	29.0	29.6	13.2	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+5a87587ef5387994	超值美國CH牛雞雙拼沙拉	10	1 份	431.0	43.0	32.4	14.4	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+85a46916ce40d5d4	銷魂雞腿沙拉	10	1 份	344.0	24.0	31.0	13.8	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+9c0f9d9048d61c20	西西里嫩雞腿沙拉	10	1 份	590.0	40.0	53.7	23.9	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+a241e757e1daad86	雞胸超值雙拼沙拉	10	1 份	441.0	48.0	31.1	13.8	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+d92d128593acee6d	薄鹽雞胸起司套餐	1	1 份	408.0	30.0	37.8	15.2	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+5065c1f2a6939da0	蒸烤牛肉起司套餐	1	1 份	505.0	28.0	51.6	20.7	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+abeba5e8b42a600e	黃金卡啦雞腿套餐	1	1 份	426.0	28.0	41.2	16.6	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+2d0c6e727c36bf5b	塔塔羅勒雞胸起司套餐	1	1 份	396.0	30.0	36.2	14.6	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+c19f3fb0be9b369d	胡麻蒜辣雞胸起司套餐	1	1 份	373.0	30.0	33.2	13.4	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+df6e7f807fa45aee	晧克花牛起司套餐	1	1 份	674.0	35.0	70.1	28.2	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+ae736fc6bf1f1ce1	雙層牛肉鮮蔬套餐	1	1 份	713.0	36.0	74.7	30.0	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+e0cd7ff0de04d262	職人香酥豬排套餐	1	1 份	369.0	23.0	36.4	14.6	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+0f80586eff489405	招牌素肉起司套餐	1	1 份	459.0	21.0	49.2	19.8	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+796c4c544d0c3af8	美國CH板腱牛排套餐	1	1 份	480	24.0	50.4	20.3	4	浩克	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+32a392f5e41dcefa	西西里雞腿套餐	1	1 份	316.0	22.0	29.9	12.0	4	浩克	菜單熱量及蛋白質 · 碳水／脂肪估算	https://www.ubereats.com/tw/store/%E6%B5%A9%E5%85%8B%E5%81%A5%E8%BA%AB%E6%97%A9%E9%A4%90%E5%AE%B5%E5%A4%9C/r5550w64SG2sPtwCUi531Q
+6c93d0a3103dae2b	高麗菜水餃	11	10 顆	440	16.5	53.9	17.6	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+0c75a22ec827773b	韭菜水餃	11	10 顆	440	16.5	53.9	17.6	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+8714938d8065ad55	虱目魚水餃	11	10 顆	440	16.5	53.9	17.6	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+30d0d880ff7eecde	蝦仁水餃	11	10 顆	440	16.5	53.9	17.6	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+abfd16769167b6ba	招牌酸辣湯餃	11	1 碗	390	14.6	47.8	15.6	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+059f996c94e2cec9	玉米水餃	11	10 顆	440	16.5	53.9	17.6	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+212228155fb54b73	麻醬麵	9	1 碗	450	18.0	65.2	13.0	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+79a8d2369e2d939b	招牌乾麵	9	1 碗	450	18.0	65.2	13.0	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+0a103b9519b1e721	牛肉拉麵	9	1 碗	630	25.2	91.3	18.2	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+99e8912a60bfa8a4	溫州大雲吞麵	9	1 碗	450	18.0	65.2	13.0	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+297ab87172ef12ac	酸辣麵	9	1 碗	450	18.0	65.2	13.0	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+a54b2b0a0d506065	榨菜肉絲麵	9	1 碗	450	18.0	65.2	13.0	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+841ac0db8b789a1b	招牌湯麵	9	1 碗	450	18.0	65.2	13.0	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+61a14824d1f25be5	牛肉湯麵	9	1 碗	420	16.8	60.9	12.1	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+d8cdd09e18cde5ef	川味擔擔麵	9	1 碗	450	18.0	65.2	13.0	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+5050226cbb719840	特色黑芝麻麻醬麵	9	1 碗	450	18.0	65.2	13.0	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+012deefd376a3803	菩提素麻醬麵	9	1 碗	450	18.0	65.2	13.0	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+b4e86b0390973351	菩提素黑芝麻麻醬麵	9	1 碗	450	18.0	65.2	13.0	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+8284515705875586	川香銷魂麻辣拌麵	9	1 碗	450	18.0	65.2	13.0	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+d02319646540cdad	京醬肉絲麵	9	1 碗	450	18.0	65.2	13.0	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+3ebc80da310ff7dc	藥膳排骨麵	9	1 碗	450	18.0	65.2	13.0	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+8e12ee8eef2be37e	香酥蔥油餅	2	1 份	235	10.0	25.9	10.2	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+2452fd311020785a	招牌蘿蔔糕	2	3 片	235	10.0	25.9	10.2	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+1d274cdebbf4e8c9	牛肉捲餅	2	1 份	235	10.0	25.9	10.2	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+180eb51dc850185e	蔥花蛋捲餅	2	1 份	235	10.0	25.9	10.2	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+ec452046b30b0aca	黃金地瓜餡餅	2	2 顆	235	10.0	25.9	10.2	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+250a55ae4cf3a835	醬香豬肉捲	2	1 份	235	10.0	25.9	10.2	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+8e6bc83319d67be8	小籠湯包	12	8 顆	352	13.2	43.1	14.1	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+a4a20f5ada66e686	翡翠雞蛋蒸餃	12	7 顆	308	11.5	37.7	12.3	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+5accb3a15269d169	港式鳳爪	12	1 份	352	13.2	43.1	14.1	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+340d0b0b015082e4	綜合燒賣	12	6 顆	264	9.9	32.3	10.6	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+13eb3b07caa6af6d	經典酸辣湯	13	1 碗	135	9.1	9.5	6.8	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+239c87f6df0fc466	青菜豆腐湯	13	1 碗	135	9.1	9.5	6.8	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+e16ff0d2c1cde23d	蛋花湯	13	1 碗	135	9.1	9.5	6.8	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+e72ffe3a74001f8a	四神豬肚湯	13	1 碗	135	9.1	9.5	6.8	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+609372f11d5bab4f	溫州大雲吞湯	13	1 碗	135	9.1	9.5	6.8	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+5bdff888fad4de38	元盅魚丸湯	13	1 碗	135	9.1	9.5	6.8	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+5210fd96275cb8a9	榨菜肉絲湯	13	1 碗	135	9.1	9.5	6.8	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+108cdc3345157d45	元盅牛肉湯	13	1 碗	135	9.1	9.5	6.8	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+c9d26920c6b9d174	藥膳排骨湯	13	1 碗	135	9.1	9.5	6.8	7	五花馬淡水中山門市	門市菜單 · 同類餐點份量估算	https://www.ubereats.com/tw/store/%E4%BA%94%E8%8A%B1%E9%A6%AC%E6%B0%B4%E9%A4%83%E9%A4%A8-%E6%B7%A1%E6%B0%B4%E4%B8%AD%E5%B1%B1%E9%96%80%E5%B8%82/V6Nu4wgyRiGQGnCZR_9bkw
+fd0edf6f6eb17ebc	烤蛋白餐盒	8	1 盒（391 g）	438	28.2	57.5	10.6	3	全家	官方營養標示	https://foodsafety.family.com.tw/Web_FFD_2022/product/0904370	健康志向 健康志向餐盒
+e3e49b5aafab5945	海陸雙拼肉肉餐盒	8	1 盒（357 g）	471	31.1	71	7.1	3	全家	官方營養標示	https://foodsafety.family.com.tw/Web_FFD_2022/product/1582830	健康志向 健康志向餐盒
+374865df1d5f1028	輕藜蔬活腿丁餐盒	8	1 盒（307 g）	347	19.6	55.3	7.4	3	全家	官方營養標示	https://foodsafety.family.com.tw/Web_FFD_2022/product/1591863	健康志向 健康志向餐盒
+e96f73c80e15d329	嫩烤香料雞胸排蔬滿盒	8	1 盒（346 g）	266	28	18.3	9	3	全家	官方營養標示	https://foodsafety.family.com.tw/Web_FFD_2022/product/1119863	健康志向 健康志向餐盒
