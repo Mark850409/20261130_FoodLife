@@ -13,6 +13,8 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.InputFilter;
 import android.text.InputType;
@@ -20,6 +22,7 @@ import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -28,6 +31,7 @@ import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
+import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -47,6 +51,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -94,12 +99,24 @@ public final class MainActivity extends Activity {
     private int reportPreset = Report.SEVEN;
     private Report.Range reportRange;
     private Report.Range pendingExport;
-    private boolean exporting;
+    private static final class ExportStatus {
+        boolean running;
+        String message = "";
+        Runnable changed;
+    }
+
+    private ExportStatus exportStatus;
+    private Button exportButton;
+    private LoadingStatus exportProgress;
+    private TextView exportFeedback;
     private String search = "";
     private LinearLayout foodResults;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        Object retained = getLastNonConfigurationInstance();
+        exportStatus = retained instanceof ExportStatus ? (ExportStatus) retained : new ExportStatus();
+        exportStatus.changed = this::updateExportUi;
         try {
             data = new FoodData(this);
         } catch (JSONException invalid) {
@@ -178,7 +195,19 @@ public final class MainActivity extends Activity {
         show();
     }
 
+    @Override public Object onRetainNonConfigurationInstance() {
+        return exportStatus;
+    }
+
+    @Override protected void onDestroy() {
+        if (exportStatus != null) exportStatus.changed = null;
+        super.onDestroy();
+    }
+
     private void show() {
+        exportButton = null;
+        exportProgress = null;
+        exportFeedback = null;
         LinearLayout root = column();
         root.setBackgroundColor(PAPER);
         root.setFocusableInTouchMode(true);
@@ -245,10 +274,16 @@ public final class MainActivity extends Activity {
     private void report(LinearLayout page) {
         LinearLayout headingRow = row();
         headingRow.addView(heading("統計報表", 27), new LinearLayout.LayoutParams(0, -2, 1));
-        Button export = button("匯出 Excel", MINT, FOREST);
-        export.setOnClickListener(view -> chooseReportFile());
-        headingRow.addView(export);
+        exportButton = button("匯出 Excel", MINT, FOREST);
+        exportButton.setOnClickListener(view -> chooseReportFile());
+        headingRow.addView(exportButton);
         add(page, headingRow, 3);
+        exportProgress = new LoadingStatus(this, "正在匯出 Excel 報表…", FOREST);
+        exportFeedback = label("", 14, MUTED, false);
+        exportFeedback.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        add(page, exportProgress, 7);
+        add(page, exportFeedback, 7);
+        updateExportUi();
         LinearLayout shortcuts = row();
         for (int i = 0; i < REPORT_PRESETS.length; i++) {
             int preset = i;
@@ -306,8 +341,16 @@ public final class MainActivity extends Activity {
         add(page, reportDistribution(report), 13);
     }
 
+    private void updateExportUi() {
+        if (exportButton == null) return;
+        exportButton.setEnabled(!exportStatus.running && pendingExport == null);
+        exportProgress.setVisibility(exportStatus.running ? View.VISIBLE : View.GONE);
+        exportFeedback.setText(exportStatus.message);
+        exportFeedback.setVisibility(exportStatus.message.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
     private void chooseReportFile() {
-        if (exporting || pendingExport != null) {
+        if (exportStatus.running || pendingExport != null) {
             toast("正在處理前一次報表匯出。");
             return;
         }
@@ -316,22 +359,33 @@ public final class MainActivity extends Activity {
         Intent picker = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType(ReportWorkbook.MIME).putExtra(Intent.EXTRA_TITLE, filename);
         pendingExport = range;
+        exportStatus.message = "";
+        updateExportUi();
         try {
             startActivityForResult(picker, EXPORT_REPORT_REQUEST);
         } catch (ActivityNotFoundException | SecurityException unavailable) {
             pendingExport = null;
-            toast("無法開啟檔案儲存工具。");
+            exportStatus.message = "無法開啟檔案儲存工具。";
+            updateExportUi();
         }
     }
 
     private void exportReport(Uri destination, Report.Range range) {
-        Report snapshot = new Report(range, data.entries(), data.caloriesGoal());
+        ExportStatus status = exportStatus;
+        status.running = true;
+        status.message = "";
+        updateExportUi();
+        JSONArray entries = new JSONArray();
+        JSONArray source = data.entries();
+        for (int i = 0; i < source.length(); i++) entries.put(source.opt(i));
+        int goal = data.caloriesGoal();
         Context app = getApplicationContext();
-        exporting = true;
+        Handler main = new Handler(Looper.getMainLooper());
         new Thread(() -> {
             File temporary = null;
             boolean success = false;
             try {
+                Report snapshot = new Report(range, entries, goal);
                 temporary = File.createTempFile("foodlife-report-", ".xlsx", app.getCacheDir());
                 ReportWorkbook.write(new FileOutputStream(temporary), snapshot);
                 try (FileInputStream input = new FileInputStream(temporary);
@@ -344,13 +398,15 @@ public final class MainActivity extends Activity {
                     }
                 }
                 success = true;
-            } catch (IOException | SecurityException failure) {
+            } catch (IOException | RuntimeException failure) {
                 android.util.Log.w("FoodLife", "Could not export the meal report", failure);
             } finally {
                 if (temporary != null) temporary.delete();
                 String message = success ? "Excel 報表已儲存" : "無法儲存 Excel，請重新選擇儲存位置。";
-                runOnUiThread(() -> {
-                    exporting = false;
+                main.post(() -> {
+                    status.running = false;
+                    status.message = message;
+                    if (status.changed != null) status.changed.run();
                     Toast.makeText(app, message, Toast.LENGTH_SHORT).show();
                 });
             }
@@ -743,35 +799,48 @@ public final class MainActivity extends Activity {
             pendingExport = null;
             if (result == RESULT_OK && intent != null && intent.getData() != null && range != null && data != null) {
                 exportReport(intent.getData(), range);
+            } else {
+                updateExportUi();
             }
             return;
         }
         if (request != PHOTO_MEAL_REQUEST || result != RESULT_OK || intent == null || data == null) {
             return;
         }
-        ArrayList<String> codes = intent.getStringArrayListExtra("codes");
-        double[] grams = intent.getDoubleArrayExtra("grams");
         int meal = intent.getIntExtra("meal", -1);
-        if (codes == null || grams == null || codes.isEmpty() || codes.size() != grams.length
-                || meal < 0 || meal >= FoodData.MEALS.length) {
-            return;
-        }
-        List<FoodData.Food> ingredients = new ArrayList<>();
-        java.util.Map<String, Ingredients.Item> reference = Ingredients.load(this);
-        for (int i = 0; i < grams.length; i++) {
-            Ingredients.Item item = reference.get(codes.get(i));
-            if (item == null || !Double.isFinite(grams[i]) || grams[i] <= 0 || grams[i] > 10000) {
-                return;
-            }
-            ingredients.add(item.food);
-        }
+        if (meal < 0 || meal >= FoodData.MEALS.length) return;
         LocalDate recordedDate;
         try {
             recordedDate = LocalDate.parse(intent.getStringExtra("date"));
         } catch (java.time.DateTimeException | NullPointerException invalid) {
             return;
         }
-        data.addPhotoEntries(recordedDate.toString(), meal, ingredients, grams);
+        String wholeMealId = intent.getStringExtra("wholeMealId");
+        if (wholeMealId != null) {
+            double count = intent.getDoubleExtra("wholeMealCount", 0);
+            if (!Double.isFinite(count) || count < 0.01 || count > 100) return;
+            FoodData.Food wholeMeal = null;
+            for (FoodData.Food food : foods) {
+                if (food.channel != FoodData.INGREDIENTS && food.id.equals(wholeMealId)) {
+                    wholeMeal = food;
+                    break;
+                }
+            }
+            if (wholeMeal == null) return;
+            data.addEntry(recordedDate.toString(), meal, wholeMeal, count);
+        } else {
+            ArrayList<String> codes = intent.getStringArrayListExtra("codes");
+            double[] grams = intent.getDoubleArrayExtra("grams");
+            if (codes == null || grams == null || codes.isEmpty() || codes.size() != grams.length) return;
+            List<FoodData.Food> ingredients = new ArrayList<>();
+            java.util.Map<String, Ingredients.Item> reference = Ingredients.load(this);
+            for (int i = 0; i < grams.length; i++) {
+                Ingredients.Item item = reference.get(codes.get(i));
+                if (item == null || !Double.isFinite(grams[i]) || grams[i] <= 0 || grams[i] > 10000) return;
+                ingredients.add(item.food);
+            }
+            data.addPhotoEntries(recordedDate.toString(), meal, ingredients, grams);
+        }
         journalDate = recordedDate;
         defaultMeal = meal;
         open(0);
@@ -1144,6 +1213,9 @@ public final class MainActivity extends Activity {
         double weightGoal = data.weightGoal();
         EditText kg = input("未設定", weightGoal > 0 ? number(weightGoal, false) : "", true, 8);
         appendField(goals, "每日熱量目標（大卡）", calories);
+        Button calculator = button("每日熱量計算器", MINT, FOREST);
+        calculator.setOnClickListener(view -> calorieCalculator(calories));
+        add(goals, calculator, 8);
         appendField(goals, "體重目標（kg）", kg);
         Button save = button("儲存目標", FOREST, Color.WHITE);
         save.setOnClickListener(view -> {
@@ -1168,16 +1240,213 @@ public final class MainActivity extends Activity {
         photoAi.addView(heading("拍照 AI", 19));
         TextView status = label(photoAiStatus(), 14, MUTED, false);
         add(photoAi, status, 5);
-        Button configure = button("設定 Gemini API 金鑰", MINT, FOREST);
+        Button configure = button("設定辨識服務", MINT, FOREST);
         configure.setOnClickListener(view -> PhotoAiSettings.edit(this, () -> status.setText(photoAiStatus())));
         add(photoAi, configure, 10);
         add(page, photoAi, 13);
         add(page, label("飲食、收藏與體重紀錄只儲存在這支手機。解除安裝會移除紀錄。", 14, MUTED, false), 15);
     }
 
+    private void calorieCalculator(EditText caloriesGoal) {
+        hideKeyboard();
+        LinearLayout content = form();
+        add(content, label("輸入身體資料，即可估算成人每日熱量消耗。", 14, MUTED, false), 3);
+
+        Spinner sex = spinner(new String[]{"請選擇", "男性", "女性"});
+        appendField(content, "公式使用的性別", sex);
+        String recordedWeight = latestWeightForCalculator();
+        EditText weight = input("例如 82.3", recordedWeight, true, 8);
+        appendField(content, "體重（kg）", weight);
+        if (!recordedWeight.isEmpty()) {
+            add(content, label("已帶入最新體重紀錄，可直接修改。", 13, MUTED, false), 4);
+        }
+        EditText height = input("例如 171", "", true, 7);
+        appendField(content, "身高（cm）", height);
+        EditText age = input("18 歲以上", "", true, 3);
+        age.setInputType(InputType.TYPE_CLASS_NUMBER);
+        appendField(content, "年齡（歲）", age);
+
+        Spinner method = spinner(new String[]{"活動係數", "分項加總"});
+        appendField(content, "每日總消耗的估算方式", method);
+
+        LinearLayout activityFields = column();
+        Spinner activity = spinner(new String[]{"久坐（1.2）", "輕度活動（1.375）", "中度活動（1.55）",
+                "高度活動（1.725）", "極高度活動（1.9）"});
+        appendField(activityFields, "活動程度", activity);
+        String[] descriptions = {"多數時間坐著，幾乎不運動。", "每週運動約 1–3 天。", "每週運動約 3–5 天。",
+                "每週高強度運動約 6–7 天。", "體力勞動或大量運動訓練。"};
+        TextView activityDescription = label("", 13, MUTED, false);
+        add(activityFields, activityDescription, 4);
+        add(content, activityFields, 0);
+
+        LinearLayout componentFields = column();
+        EditText neat = input("例如 300", "", true, 7);
+        EditText eat = input("例如 200", "", true, 7);
+        EditText tef = input("例如 200", "", true, 7);
+        appendField(componentFields, "NEAT · 日常活動（kcal／天）", neat);
+        appendField(componentFields, "EAT · 運動（kcal／天）", eat);
+        appendField(componentFields, "TEF · 食物消化與吸收（kcal／天）", tef);
+        add(content, componentFields, 0);
+
+        TextView deficitLabel = label("", 15, INK, true);
+        add(content, deficitLabel, 16);
+        SeekBar deficit = new SeekBar(this);
+        deficit.setId(View.generateViewId());
+        deficitLabel.setLabelFor(deficit.getId());
+        deficit.setMax(750);
+        add(content, deficit, 4);
+        add(content, label("範圍 0–750 kcal／天", 13, MUTED, false), 0);
+
+        TextView hint = label("", 14, MUTED, false);
+        add(content, hint, 12);
+        LinearLayout results = panel(MINT, LINE);
+        results.addView(heading("每日熱量估算", 18));
+        TextView tdeeValue = label("", 15, INK, true);
+        ProgressBar tdeeBar = calorieBar(0xff4c7594);
+        TextView targetValue = label("", 18, FOREST, true);
+        ProgressBar targetBar = calorieBar(FOREST);
+        TextView bmrValue = label("", 15, INK, true);
+        ProgressBar bmrBar = calorieBar(MUTED);
+        add(results, tdeeValue, 10);
+        add(results, tdeeBar, 4);
+        add(results, targetValue, 10);
+        add(results, targetBar, 4);
+        add(results, bmrValue, 10);
+        add(results, bmrBar, 4);
+        add(content, results, 12);
+
+        Button formulas = button("查看計算公式", MINT, FOREST);
+        add(content, formulas, 12);
+        TextView formulaText = label(
+                "Mifflin–St Jeor 靜息代謝估算\n"
+                        + "BMR = 10 × 體重（kg）＋ 6.25 × 身高（cm）－ 5 × 年齡\n"
+                        + "男性再加 5，女性再減 161。\n\n"
+                        + "活動係數法：TDEE = BMR × 活動係數\n"
+                        + "分項加總法：TDEE = BMR ＋ NEAT ＋ EAT ＋ TEF\n\n"
+                        + "每日目標攝取量 = TDEE － 熱量赤字",
+                14, MUTED, false);
+        formulaText.setVisibility(View.GONE);
+        add(content, formulaText, 6);
+        formulas.setOnClickListener(view -> {
+            boolean expanded = formulaText.getVisibility() == View.VISIBLE;
+            formulaText.setVisibility(expanded ? View.GONE : View.VISIBLE);
+            formulas.setText(expanded ? "查看計算公式" : "收合計算公式");
+        });
+
+        AlertDialog calculator = dialog("每日熱量計算器", content, "帶入熱量目標");
+        Button apply = calculator.getButton(AlertDialog.BUTTON_POSITIVE);
+        Runnable update = () -> {
+            boolean byComponents = method.getSelectedItemPosition() == 1;
+            activityFields.setVisibility(byComponents ? View.GONE : View.VISIBLE);
+            componentFields.setVisibility(byComponents ? View.VISIBLE : View.GONE);
+            int activityIndex = Math.max(0, activity.getSelectedItemPosition());
+            activityDescription.setText(descriptions[activityIndex]);
+            int kcalDeficit = deficit.getProgress();
+            deficitLabel.setText("每日熱量赤字 · " + number(kcalDeficit) + " kcal");
+
+            Double kg = readNumber(weight, 1, 1000, false);
+            Double cm = readNumber(height, 1, 300, false);
+            Double years = readNumber(age, 18, 120, false);
+            int formulaSex = sex.getSelectedItemPosition();
+            Double daily = byComponents ? readNumber(neat, 0, 100000, false) : Double.valueOf(0);
+            Double exercise = byComponents ? readNumber(eat, 0, 100000, false) : Double.valueOf(0);
+            Double digestion = byComponents ? readNumber(tef, 0, 100000, false) : Double.valueOf(0);
+
+            EnergyEstimate estimate = null;
+            String message = "";
+            if (formulaSex < 1 || kg == null || cm == null || years == null || years != Math.floor(years)) {
+                message = "請選擇性別並輸入體重、身高與年齡（18–120 歲）。";
+            } else if (daily == null || exercise == null || digestion == null) {
+                message = "請填寫三項每日消耗估計值。若某項沒有消耗，請填 0。";
+            } else {
+                double bmr = EnergyEstimate.bmr(kg, cm, years.intValue(), formulaSex == 1);
+                if (bmr > 0) {
+                    estimate = byComponents
+                            ? EnergyEstimate.byComponents(bmr, daily, exercise, digestion, kcalDeficit)
+                            : EnergyEstimate.byActivity(bmr, activityIndex, kcalDeficit);
+                    if (estimate.target <= 0 || estimate.target > 100000) {
+                        message = "目前的估算值超出熱量目標可儲存的範圍，請調整輸入。";
+                    }
+                } else {
+                    message = "請確認身體資料，以算出有效的基礎代謝率。";
+                }
+            }
+
+            hint.setText(message);
+            hint.setVisibility(message.isEmpty() ? View.GONE : View.VISIBLE);
+            results.setVisibility(estimate == null ? View.GONE : View.VISIBLE);
+            apply.setEnabled(estimate != null && message.isEmpty());
+            apply.setOnClickListener(null);
+            if (estimate != null) {
+                tdeeValue.setText("每日總消耗 TDEE · " + number(estimate.tdee) + " kcal");
+                targetValue.setText("每日目標攝取量 · " + number(estimate.target) + " kcal");
+                bmrValue.setText("基礎代謝率 BMR · " + number(estimate.bmr) + " kcal");
+                tdeeBar.setProgress(1000);
+                targetBar.setProgress(calorieBarProgress(estimate.target, estimate.tdee));
+                bmrBar.setProgress(calorieBarProgress(estimate.bmr, estimate.tdee));
+                int target = estimate.target;
+                if (message.isEmpty()) {
+                    apply.setOnClickListener(view -> {
+                        caloriesGoal.setText(String.valueOf(target));
+                        calculator.dismiss();
+                        toast("已帶入熱量，請按「儲存目標」");
+                    });
+                }
+            }
+        };
+        watch(weight, update);
+        watch(height, update);
+        watch(age, update);
+        watch(neat, update);
+        watch(eat, update);
+        watch(tef, update);
+        AdapterView.OnItemSelectedListener selection = new AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                update.run();
+            }
+            @Override public void onNothingSelected(AdapterView<?> parent) {}
+        };
+        sex.setOnItemSelectedListener(selection);
+        method.setOnItemSelectedListener(selection);
+        activity.setOnItemSelectedListener(selection);
+        deficit.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                update.run();
+            }
+            @Override public void onStartTrackingTouch(SeekBar bar) {}
+            @Override public void onStopTrackingTouch(SeekBar bar) {}
+        });
+        update.run();
+    }
+
+    private String latestWeightForCalculator() {
+        JSONObject weights = data.weights();
+        String latest = "";
+        for (Iterator<String> dates = weights.keys(); dates.hasNext();) {
+            String date = dates.next();
+            if (date.compareTo(latest) > 0 && weights.optDouble(date, 0) > 0) {
+                latest = date;
+            }
+        }
+        return latest.isEmpty() ? "" : number(weights.optDouble(latest), false);
+    }
+
+    private ProgressBar calorieBar(int color) {
+        ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(1000);
+        bar.setProgressTintList(ColorStateList.valueOf(color));
+        bar.setProgressBackgroundTintList(ColorStateList.valueOf(LINE));
+        bar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        return bar;
+    }
+
+    private static int calorieBarProgress(int value, int tdee) {
+        return tdee > 0 ? Math.max(0, (int) Math.round(1000.0 * value / tdee)) : 0;
+    }
+
     private String photoAiStatus() {
-        return PhotoAiSettings.isConfigured(this) ? "Gemini 金鑰已儲存。離線辨識也可使用。"
-                : "目前可使用免金鑰的離線辨識。設定金鑰後可使用雲端拆解。";
+        return PhotoAiSettings.isConfigured(this) ? "辨識服務已設定，可用照片辨識食材。"
+                : "離線辨識可直接使用。設定辨識服務後，可辨識整張餐點照片。";
     }
 
     private interface DateAction {
