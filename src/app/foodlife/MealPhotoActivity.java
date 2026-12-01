@@ -9,6 +9,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Matrix;
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.media.ExifInterface;
@@ -37,12 +38,15 @@ import java.io.InputStream;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 public final class MealPhotoActivity extends Activity {
     private static final int CAMERA = 501;
@@ -67,6 +71,9 @@ public final class MealPhotoActivity extends Activity {
     private final ExecutorService cloudWorker = Executors.newSingleThreadExecutor();
     private final List<Portion> portions = new ArrayList<>();
     private Map<String, Ingredients.Item> ingredients;
+    private List<FoodData.Food> mealCatalog = Collections.emptyList();
+    private FoodData.Food wholeMeal;
+    private String wholeMealPortions = "1";
     private Uri pending;
     private Uri current;
     private Bitmap image;
@@ -81,6 +88,10 @@ public final class MealPhotoActivity extends Activity {
     private EditText dishName;
     private Button cloud;
     private boolean cloudBusy;
+    private Future<?> localTask;
+    private Button cameraButton;
+    private Button galleryButton;
+    private LoadingStatus recognitionProgress;
     private LinearLayout selected;
     private TextView totals;
     private TextView macros;
@@ -91,6 +102,12 @@ public final class MealPhotoActivity extends Activity {
         day = getIntent().getStringExtra("date");
         int meal = getIntent().getIntExtra("meal", 0);
         ingredients = Ingredients.load(this);
+        try {
+            mealCatalog = new FoodData(this).foods();
+            mealCatalog.removeIf(food -> food.channel == FoodData.INGREDIENTS);
+        } catch (org.json.JSONException invalid) {
+            // The bundled per-gram ingredient flow remains available.
+        }
         if (state != null) {
             meal = state.getInt("meal", meal);
             String uri = state.getString("image");
@@ -98,6 +115,16 @@ public final class MealPhotoActivity extends Activity {
             uri = state.getString("pending");
             pending = uri == null ? null : Uri.parse(uri);
             region = state.getInt("region");
+            String wholeMealId = state.getString("wholeMealId");
+            if (wholeMealId != null) {
+                for (FoodData.Food food : mealCatalog) {
+                    if (food.id.equals(wholeMealId)) {
+                        wholeMeal = food;
+                        wholeMealPortions = state.getString("wholeMealPortions", "1");
+                        break;
+                    }
+                }
+            }
             ArrayList<String> ids = state.getStringArrayList("ids");
             ArrayList<String> amounts = state.getStringArrayList("amounts");
             if (ids != null && amounts != null) {
@@ -132,8 +159,8 @@ public final class MealPhotoActivity extends Activity {
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
         LinearLayout choose = row();
-        addAction(choose, "拍攝照片", FOREST, Color.WHITE, () -> openImage(true));
-        addAction(choose, "從相簿選取", MINT, FOREST, () -> openImage(false));
+        cameraButton = addAction(choose, "拍攝照片", FOREST, Color.WHITE, () -> openImage(true));
+        galleryButton = addAction(choose, "從相簿選取", MINT, FOREST, () -> openImage(false));
         body.addView(choose);
         preview = new ImageView(this);
         preview.setContentDescription("餐點照片");
@@ -147,7 +174,7 @@ public final class MealPhotoActivity extends Activity {
         dishName.setHint("指定菜名（選填），例如 榨菜肉絲麵");
         dishName.setVisibility(View.GONE);
         add(body, dishName, 5);
-        cloud = button("LiteLLM 拆解食材", FOREST, Color.WHITE);
+        cloud = button("辨識餐點", FOREST, Color.WHITE);
         cloud.setVisibility(View.GONE);
         cloud.setOnClickListener(view -> confirmCloud());
         add(body, cloud, 6);
@@ -166,6 +193,9 @@ public final class MealPhotoActivity extends Activity {
         Button manual = button("＋ 搜尋營養資料", MINT, FOREST);
         manual.setOnClickListener(view -> chooseIngredient());
         add(body, manual, 9);
+        Button mealSearch = button("搜尋整份餐點", MINT, FOREST);
+        mealSearch.setOnClickListener(view -> chooseWholeMeal(dishName.getText().toString().trim()));
+        add(body, mealSearch, 6);
         add(body, text("要加入的餐別", 14, INK, true), 11);
         meals = new Spinner(this);
         ArrayAdapter<String> options = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, FoodData.MEALS);
@@ -178,6 +208,10 @@ public final class MealPhotoActivity extends Activity {
         LinearLayout footer = column();
         footer.setPadding(dp(15), dp(8), dp(15), dp(9));
         footer.setBackgroundColor(DARK);
+        recognitionProgress = new LoadingStatus(this, "正在辨識餐點，請稍候…", CITRUS);
+        recognitionProgress.setPadding(0, dp(4), 0, dp(7));
+        recognitionProgress.setVisibility(View.GONE);
+        footer.addView(recognitionProgress);
         totals = text("", 19, Color.WHITE, true);
         macros = text("", 13, CITRUS, false);
         footer.addView(totals);
@@ -228,6 +262,10 @@ public final class MealPhotoActivity extends Activity {
         if (!supplied.equals(current)) {
             clean(current);
             dishName.setText("");
+            if (wholeMeal != null) {
+                wholeMeal = null;
+                renderPortions();
+            }
         }
         current = supplied;
         loadImage(supplied, 0);
@@ -241,8 +279,9 @@ public final class MealPhotoActivity extends Activity {
         regions.removeAllViews();
         preview.setImageDrawable(null);
         preview.setVisibility(View.GONE);
-        showCandidateMessage("正在處理照片…");
-        worker.execute(() -> {
+        showLocalProgress("正在讀取照片…");
+        if (localTask != null) localTask.cancel(false);
+        localTask = worker.submit(() -> {
             try {
                 Bitmap decoded = readImage(uri);
                 runOnUiThread(() -> {
@@ -325,8 +364,9 @@ public final class MealPhotoActivity extends Activity {
         }
         int token = ++sequence;
         Bitmap photo = image;
-        showCandidateMessage("正在辨識" + REGIONS[selection] + "…");
-        worker.execute(() -> {
+        showLocalProgress("正在離線辨識 · " + REGIONS[selection] + "…");
+        if (localTask != null) localTask.cancel(false);
+        localTask = worker.submit(() -> {
             if (Thread.currentThread().isInterrupted()) return;
             try {
                 List<PhotoClassifier.Candidate> found = new PhotoClassifier(this).scan(photo, selection);
@@ -341,6 +381,11 @@ public final class MealPhotoActivity extends Activity {
                 });
             }
         });
+    }
+
+    private void showLocalProgress(String message) {
+        candidates.removeAllViews();
+        add(candidates, new LoadingStatus(this, message, FOREST), 7);
     }
 
     private void showCandidateMessage(String message) {
@@ -369,7 +414,10 @@ public final class MealPhotoActivity extends Activity {
         dishName.setVisibility(cloud.getVisibility());
         dishName.setEnabled(!cloudBusy);
         cloud.setEnabled(!cloudBusy);
-        cloud.setText(cloudBusy ? "LiteLLM 辨識中…" : "LiteLLM 拆解食材");
+        cameraButton.setEnabled(!cloudBusy);
+        galleryButton.setEnabled(!cloudBusy);
+        recognitionProgress.setVisibility(cloudBusy ? View.VISIBLE : View.GONE);
+        cloud.setText(cloudBusy ? "正在辨識餐點…" : "辨識餐點");
     }
 
     private void confirmCloud() {
@@ -381,8 +429,8 @@ public final class MealPhotoActivity extends Activity {
         }
         String correction = dishName.getText().toString().trim();
         String upload = correction.isEmpty() ? "這張照片" : "這張照片和指定菜名「" + correction + "」";
-        new AlertDialog.Builder(this).setTitle("送出照片給 LiteLLM？")
-                .setMessage("將送出" + upload + "到你設定的 LiteLLM 伺服器，辨識食材及估算份量。")
+        new AlertDialog.Builder(this).setTitle("送出照片進行辨識？")
+                .setMessage("將送出" + upload + "到你設定的辨識服務，用來辨識食材和估算份量。")
                 .setNegativeButton("取消", null)
                 .setPositiveButton("上傳並辨識", (dialog, which) -> startCloud(photo, correction)).show();
     }
@@ -394,7 +442,7 @@ public final class MealPhotoActivity extends Activity {
         ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE))
                 .hideSoftInputFromWindow(dishName.getWindowToken(), 0);
         updateCloudButton();
-        showCloudMessage("LiteLLM 正在檢查照片中的食材…");
+        cloudResults.removeAllViews();
         cloudWorker.execute(() -> {
             PhotoAiSettings.Config config;
             try {
@@ -404,7 +452,7 @@ public final class MealPhotoActivity extends Activity {
                 return;
             }
             if (config == null) {
-                finishCloud(photo, null, "請先設定 LiteLLM 伺服器和金鑰。");
+                finishCloud(photo, null, "請先設定辨識服務的網址和 API 金鑰。");
                 return;
             }
             try {
@@ -412,9 +460,9 @@ public final class MealPhotoActivity extends Activity {
             } catch (MealPhotoAi.ServiceError error) {
                 finishCloud(photo, null, error.displayMessage());
             } catch (java.net.SocketTimeoutException error) {
-                finishCloud(photo, null, "等待 LiteLLM 回應逾時，請稍後重試。");
+                finishCloud(photo, null, "餐點辨識逾時，請稍後重試。");
             } catch (IOException error) {
-                finishCloud(photo, null, "無法連上 LiteLLM，請確認伺服器網址和網路，或使用離線辨識。");
+                finishCloud(photo, null, "無法連上辨識服務。請確認伺服器網址和網路，也可以使用離線辨識。");
             } catch (org.json.JSONException | RuntimeException error) {
                 finishCloud(photo, null, "這次沒有取得可用的辨識結果，請換個角度重拍或手動搜尋。");
             }
@@ -428,7 +476,7 @@ public final class MealPhotoActivity extends Activity {
             updateCloudButton();
             if (photo != image) return;
             if (error != null) showCloudMessage(error);
-            else if (found.ingredients.isEmpty()) {
+            else if (found.ingredients.isEmpty() && found.mealName.isEmpty()) {
                 showCloudMessage("目前看不清足以辨識的食材。可選原始照片，或近拍餐點與配料。");
             }
             else displayCloud(found);
@@ -466,7 +514,18 @@ public final class MealPhotoActivity extends Activity {
         TextView previewTotal = text("", 15, FOREST, true);
         add(overview, previewTotal, 7);
         add(overview, text("份量依照片估算。請核對食材及份量。", 13, MUTED, false), 4);
+        List<FoodData.Food> nearbyMeals = findWholeMeals(analysis.mealName);
+        Button whole = button("用整份餐點估算", FOREST, Color.WHITE);
+        if (!nearbyMeals.isEmpty()) {
+            add(overview, text("整餐候選 · " + nearbyMeals.get(0).name, 14, INK, false), 7);
+        }
+        whole.setOnClickListener(view -> chooseWholeMeal(analysis.mealName));
+        add(overview, whole, 8);
         add(cloudResults, overview, 5);
+        if (analysis.ingredients.isEmpty()) {
+            previewTotal.setText("可用整份餐點估算，或在下方搜尋食材。");
+            return;
+        }
         add(cloudResults, text("食材明細", 16, INK, true), 9);
         add(cloudResults, text("勾選要採用的食材。加入後可改克數或移除。", 13, MUTED, false), 3);
         List<CheckBox> choices = new ArrayList<>();
@@ -507,9 +566,9 @@ public final class MealPhotoActivity extends Activity {
             }
             add(cloudResults, detail, 5);
         }
-        if (needsMatch) add(overview, text("待配對的食材可手動選擇資料，試算只加總已配對且勾選的食材。", 13, MUTED, false), 4);
+        if (needsMatch) add(overview, text("待配對的食材可手動選擇資料，食材試算只加總已配對且勾選的項目。", 13, MUTED, false), 4);
         if (matches.isEmpty()) {
-            previewTotal.setText("請先配對食材，才能計算營養。");
+            previewTotal.setText("可用整份餐點估算，或在下方逐項配對食材。");
             return;
         }
         Runnable refreshPreview = () -> {
@@ -540,11 +599,130 @@ public final class MealPhotoActivity extends Activity {
                 added = true;
             }
             if (added) {
+                wholeMeal = null;
                 refreshPreview.run();
                 renderPortions();
             } else toast("請先勾選要加入的食材");
         });
         add(cloudResults, apply, 6);
+    }
+
+    private List<FoodData.Food> findWholeMeals(String text) {
+        String query = mealSearchName(text);
+        List<FoodData.Food> matches = new ArrayList<>();
+        if (query.isEmpty()) return matches;
+        String[] terms = FoodData.Food.searchTerms(text);
+        Map<FoodData.Food, Integer> ranks = new HashMap<>();
+        for (FoodData.Food food : mealCatalog) {
+            int rank = mealSearchRank(food, query, terms);
+            if (rank != Integer.MAX_VALUE) {
+                matches.add(food);
+                ranks.put(food, rank);
+            }
+        }
+        matches.sort(Comparator.comparingInt(ranks::get));
+        return matches;
+    }
+
+    private static int mealSearchRank(FoodData.Food food, String query, String[] terms) {
+        String name = mealSearchName(food.name);
+        if (name.equals(query)) return 0;
+        if (name.contains(query)) return 1 + name.length() - query.length();
+        // Models and menus can list the sauce and main ingredient in different orders.
+        if (query.length() >= 3) {
+            StringBuilder remaining = new StringBuilder(name);
+            for (int i = 0; i < query.length(); i++) {
+                int position = remaining.indexOf(String.valueOf(query.charAt(i)));
+                if (position < 0) break;
+                remaining.deleteCharAt(position);
+                if (i == query.length() - 1) return 100 + remaining.length();
+            }
+        }
+        return food.matches(terms) ? 200 + name.length() : Integer.MAX_VALUE;
+    }
+
+    private static String mealSearchName(String text) {
+        return Ingredients.normalizeName(text).replace("咖喱", "咖哩").replaceAll("[^\\p{L}\\p{N}]", "");
+    }
+
+    private void chooseWholeMeal(String initial) {
+        LinearLayout form = column();
+        form.setPadding(dp(17), dp(4), dp(17), dp(8));
+        add(form, text("以資料庫的一份餐點為基準，可調整吃了幾份。", 14, MUTED, false), 3);
+        EditText query = new EditText(this);
+        query.setSingleLine();
+        query.setHint("例如 咖哩豬排飯");
+        query.setFilters(new InputFilter[] {new InputFilter.LengthFilter(80)});
+        add(form, query, 5);
+        LinearLayout matches = column();
+        ScrollView results = new ScrollView(this);
+        results.addView(matches);
+        form.addView(results, new LinearLayout.LayoutParams(-1, dp(265)));
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle("搜尋整份餐點")
+                .setView(form).setNegativeButton("取消", null).show();
+        Runnable refresh = () -> {
+            matches.removeAllViews();
+            String term = query.getText().toString().trim();
+            List<FoodData.Food> options = findWholeMeals(term);
+            if (options.isEmpty()) {
+                add(matches, text(term.isEmpty() ? "輸入菜名或關鍵字。" : "找不到相近餐點，試試較短的關鍵字。",
+                        14, MUTED, false), 5);
+                return;
+            }
+            for (int i = 0; i < Math.min(24, options.size()); i++) {
+                FoodData.Food food = options.get(i);
+                String title = food.brand.isEmpty() ? food.name : food.name + " · " + food.brand;
+                Button pick = button(title + "\n" + food.serving + " · " + format(food.nutrients.calories) + " 大卡",
+                        WHITE, FOREST);
+                pick.setOnClickListener(view -> {
+                    if (wholeMeal == null || !wholeMeal.id.equals(food.id)) wholeMealPortions = "1";
+                    wholeMeal = food;
+                    dialog.dismiss();
+                    renderPortions();
+                    selected.post(() -> selected.requestRectangleOnScreen(
+                            new Rect(0, 0, selected.getWidth(), Math.min(selected.getHeight(), dp(220))), true));
+                });
+                add(matches, pick, 4);
+            }
+            if (options.size() > 24) add(matches, text("請縮小搜尋範圍，查看更多相符結果。", 13, MUTED, false), 5);
+        };
+        query.setText(initial);
+        query.setSelection(query.length());
+        change(query, refresh);
+        refresh.run();
+    }
+
+    private void renderWholeMeal() {
+        LinearLayout card = column();
+        card.setPadding(dp(10), dp(8), dp(10), dp(8));
+        card.setBackground(round(MINT));
+        add(card, text("整餐估算 · " + wholeMeal.name, 16, INK, true), 0);
+        add(card, text(wholeMeal.serving + " · " + wholeMeal.sourceNote, 13, MUTED, false), 4);
+        LinearLayout count = row();
+        count.addView(text("食用份數", 15, INK, true), new LinearLayout.LayoutParams(0, -2, 1));
+        EditText amount = new EditText(this);
+        amount.setSingleLine(true);
+        amount.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        amount.setText(wholeMealPortions);
+        amount.setContentDescription("食用份數");
+        count.addView(amount, new LinearLayout.LayoutParams(dp(75), dp(48)));
+        add(card, count, 0);
+        change(amount, () -> {
+            wholeMealPortions = amount.getText().toString();
+            updateTotal();
+        });
+        Button split = button("改用逐項食材", WHITE, FOREST);
+        split.setOnClickListener(view -> {
+            wholeMeal = null;
+            renderPortions();
+        });
+        add(card, split, 5);
+        add(selected, card, 3);
+    }
+
+    private static double servingCount(String text) {
+        double count = grams(text);
+        return count >= 0.01 && count <= 100 ? count : 0;
     }
 
     private void chooseIngredient() {
@@ -600,12 +778,18 @@ public final class MealPhotoActivity extends Activity {
     }
 
     private void addPortion(String id, double amount) {
+        wholeMeal = null;
         portions.add(new Portion(id, format(amount)));
         renderPortions();
     }
 
     private void renderPortions() {
         selected.removeAllViews();
+        if (wholeMeal != null) {
+            renderWholeMeal();
+            updateTotal();
+            return;
+        }
         if (portions.isEmpty()) {
             add(selected, text("目前尚未選擇食物。", 14, MUTED, false), 4);
         }
@@ -659,27 +843,42 @@ public final class MealPhotoActivity extends Activity {
     private void updateTotal() {
         FoodData.Nutrients total = new FoodData.Nutrients(0, 0, 0, 0);
         boolean invalid = false;
-        for (Portion entry : portions) {
-            double amount = grams(entry.grams);
-            if (amount <= 0) invalid = true;
-            else total = total.plus(ingredients.get(entry.id).food.nutrients.times(amount / 100));
+        String label = "合計 ";
+        if (wholeMeal != null) {
+            double count = servingCount(wholeMealPortions);
+            invalid = count == 0;
+            total = wholeMeal.nutrients.times(count);
+            label = "整餐估算 ";
+        } else {
+            for (Portion entry : portions) {
+                double amount = grams(entry.grams);
+                if (amount <= 0) invalid = true;
+                else total = total.plus(ingredients.get(entry.id).food.nutrients.times(amount / 100));
+            }
         }
-        totals.setText(invalid ? "請確認每項食物的份量" : "合計 " + format(total.calories) + " 大卡");
+        String error = wholeMeal == null ? "請確認每項食物的份量" : "請輸入 0.01 到 100 份";
+        totals.setText(invalid ? error : label + format(total.calories) + " 大卡");
         macros.setText("蛋白質 " + format(total.protein) + " g  ·  碳水 " + format(total.carbs) + " g  ·  脂肪 " + format(total.fat) + " g");
-        save.setEnabled(!portions.isEmpty() && !invalid);
+        save.setEnabled((wholeMeal != null || !portions.isEmpty()) && !invalid);
         save.setAlpha(save.isEnabled() ? 1 : 0.5f);
     }
 
     private void submit() {
         if (!save.isEnabled()) return;
+        Intent result = new Intent().putExtra("meal", meals.getSelectedItemPosition()).putExtra("date", day);
+        if (wholeMeal != null) {
+            result.putExtra("wholeMealId", wholeMeal.id).putExtra("wholeMealCount", servingCount(wholeMealPortions));
+            setResult(RESULT_OK, result);
+            finish();
+            return;
+        }
         ArrayList<String> codes = new ArrayList<>();
         double[] values = new double[portions.size()];
         for (int i = 0; i < values.length; i++) {
             codes.add(portions.get(i).id);
             values[i] = grams(portions.get(i).grams);
         }
-        Intent result = new Intent().putStringArrayListExtra("codes", codes).putExtra("grams", values)
-                .putExtra("meal", meals.getSelectedItemPosition()).putExtra("date", day);
+        result.putStringArrayListExtra("codes", codes).putExtra("grams", values);
         setResult(RESULT_OK, result);
         finish();
     }
@@ -691,6 +890,10 @@ public final class MealPhotoActivity extends Activity {
         state.putString("dishName", dishName.getText().toString());
         state.putInt("region", region);
         state.putInt("meal", meals.getSelectedItemPosition());
+        if (wholeMeal != null) {
+            state.putString("wholeMealId", wholeMeal.id);
+            state.putString("wholeMealPortions", wholeMealPortions);
+        }
         ArrayList<String> ids = new ArrayList<>();
         ArrayList<String> amounts = new ArrayList<>();
         for (Portion row : portions) {
@@ -732,12 +935,13 @@ public final class MealPhotoActivity extends Activity {
         return new DecimalFormat("0.##", DecimalFormatSymbols.getInstance(Locale.TAIWAN)).format(value);
     }
 
-    private void addAction(LinearLayout row, String name, int color, int ink, Runnable action) {
+    private Button addAction(LinearLayout row, String name, int color, int ink, Runnable action) {
         Button button = button(name, color, ink);
         button.setOnClickListener(view -> action.run());
         LinearLayout.LayoutParams space = new LinearLayout.LayoutParams(0, -2, 1);
         space.setMarginEnd(dp(4));
         row.addView(button, space);
+        return button;
     }
 
     private void change(EditText input, Runnable updated) {

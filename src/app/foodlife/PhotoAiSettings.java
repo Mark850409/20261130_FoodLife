@@ -54,13 +54,9 @@ final class PhotoAiSettings {
         return context.getSharedPreferences("photo_ai_litellm", Context.MODE_PRIVATE);
     }
 
-    static String configuredModel(Context context) {
-        SharedPreferences prefs = preferences(context);
-        return prefs.contains("ciphertext") ? prefs.getString("model", "") : "";
-    }
-
     static boolean isConfigured(Context context) {
-        return !configuredModel(context).isEmpty();
+        SharedPreferences prefs = preferences(context);
+        return prefs.contains("ciphertext") && !prefs.getString("model", "").isEmpty();
     }
 
     static URI completionEndpoint(String base) {
@@ -143,22 +139,22 @@ final class PhotoAiSettings {
         int padding = Math.round(23 * activity.getResources().getDisplayMetrics().density);
         form.setPadding(padding, padding / 3, padding, padding / 2);
         TextView info = new TextView(activity);
-        info.setText("確認送出後，照片會交給你設定的 LiteLLM 伺服器。離線辨識可直接使用。");
+        info.setText("確認送出後，照片會交給你設定的辨識服務。離線辨識可直接使用。");
         form.addView(info);
 
-        EditText base = field(form, "LiteLLM 伺服器網址", "https://你的伺服器",
+        EditText base = field(form, "伺服器網址", "https://你的伺服器",
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         base.setText(previousBase);
         EditText model = field(form, "模型名稱", DEFAULT_MODEL, InputType.TYPE_CLASS_TEXT);
         model.setText(prefs.getString("model", DEFAULT_MODEL));
-        EditText input = field(form, "LiteLLM API 金鑰", configured ? "留空可保留已儲存的金鑰" : "貼上 LiteLLM 金鑰",
+        EditText input = field(form, "API 金鑰", configured ? "留空可保留已儲存的金鑰" : "貼上 API 金鑰",
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         input.setImportantForAutofill(EditText.IMPORTANT_FOR_AUTOFILL_NO);
         input.setSaveEnabled(false);
 
         ScrollView scroll = new ScrollView(activity);
         scroll.addView(form);
-        AlertDialog.Builder builder = new AlertDialog.Builder(activity).setTitle("拍照 AI · LiteLLM")
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity).setTitle("拍照辨識設定")
                 .setView(scroll).setNegativeButton("取消", null).setPositiveButton("儲存設定", null);
         if (configured) builder.setNeutralButton("清除設定", null);
         AlertDialog dialog = builder.create();
@@ -175,12 +171,12 @@ final class PhotoAiSettings {
             }
             String name = normalize(model.getText());
             if (!MODEL.matcher(name).matches()) {
-                model.setError("請輸入 LiteLLM 的模型名稱");
+                model.setError("請輸入辨識服務的模型名稱");
                 return;
             }
             String value = normalize(input.getText());
             if (value.isEmpty() && (!configured || !endpoint.equals(completionEndpoint(previousBase)))) {
-                input.setError("請輸入這個伺服器的 LiteLLM 金鑰");
+                input.setError("請輸入這個伺服器的 API 金鑰");
                 return;
             }
             if (!value.isEmpty() && !HEADER_VALUE.matcher(value).matches()) {
