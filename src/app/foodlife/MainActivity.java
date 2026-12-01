@@ -1174,7 +1174,7 @@ public final class MainActivity extends Activity {
         photoAi.addView(heading("拍照 AI", 19));
         TextView status = label(photoAiStatus(), 14, MUTED, false);
         add(photoAi, status, 5);
-        Button configure = button("設定 Gemini API 金鑰", MINT, FOREST);
+        Button configure = button("設定 LiteLLM 伺服器", MINT, FOREST);
         configure.setOnClickListener(view -> PhotoAiSettings.edit(this, () -> status.setText(photoAiStatus())));
         add(photoAi, configure, 10);
         add(page, photoAi, 13);
@@ -1379,8 +1379,9 @@ public final class MainActivity extends Activity {
     }
 
     private String photoAiStatus() {
-        return PhotoAiSettings.isConfigured(this) ? "Gemini 金鑰已儲存。離線辨識也可使用。"
-                : "目前可使用免金鑰的離線辨識。設定金鑰後可使用雲端拆解。";
+        String model = PhotoAiSettings.configuredModel(this);
+        return model.isEmpty() ? "離線辨識可直接使用。設定 LiteLLM 後，可送出照片請模型拆解。"
+                : "已設定 LiteLLM 模型：" + model;
     }
 
     private interface DateAction {
