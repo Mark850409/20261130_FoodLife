@@ -1,0 +1,25 @@
+name: Publish FoodLife 2.4.16
+on:
+  push:
+    branches: [foodlife/publish-2.4.16]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Publish the reviewed source version
+        run: |
+          cat > release-notes.md <<'NOTES'
+          ## FoodLife 2.4.16
+
+          - 重整找食物，支援品牌與類型篩選，新增 80 筆營養資料。
+          - 點心與水果在搜尋、日記、報表及 Excel 各自顯示。
+          - 整合日報圖片分享、AI 飲食助理與語音輸入，以及依食物庫搭配的三餐菜單。
+
+          此標籤對應 PR #2 的 2.4.16 原始碼。測試版 APK 已透過原有的 Google Drive 資料夾另行提供。
+          NOTES
+          gh release create v2.4.16 --repo Mark850409/20261130_FoodLife --target f28558dd4d9ce6fb1e6526c0e6463847f3fb8a90 --title 'FoodLife 2.4.16' --notes-file release-notes.md
