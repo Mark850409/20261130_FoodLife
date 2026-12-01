@@ -211,13 +211,13 @@ final class MealPhotoAi {
         }
 
         String displayMessage() {
-            return "LiteLLM（HTTP " + status + "）" + diagnose(status);
+            return "辨識服務（HTTP " + status + "）" + diagnose(status);
         }
 
         private static String diagnose(int status) {
             switch (status) {
                 case 400: return "無法處理這次的照片請求。";
-                case 401: return "未接受金鑰，請檢查 LiteLLM 的 API 金鑰。";
+                case 401: return "未接受金鑰，請檢查辨識服務的 API 金鑰。";
                 case 403: return "拒絕存取，請確認此金鑰可以使用選定的模型。";
                 case 404: return "找不到指定模型或 API，請檢查伺服器網址和模型名稱。";
                 case 413: return "照片請求過大，請改用較小的照片。";

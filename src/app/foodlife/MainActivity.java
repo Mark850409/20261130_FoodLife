@@ -13,6 +13,8 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.InputFilter;
 import android.text.InputType;
@@ -97,12 +99,24 @@ public final class MainActivity extends Activity {
     private int reportPreset = Report.SEVEN;
     private Report.Range reportRange;
     private Report.Range pendingExport;
-    private boolean exporting;
+    private static final class ExportStatus {
+        boolean running;
+        String message = "";
+        Runnable changed;
+    }
+
+    private ExportStatus exportStatus;
+    private Button exportButton;
+    private LoadingStatus exportProgress;
+    private TextView exportFeedback;
     private String search = "";
     private LinearLayout foodResults;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        Object retained = getLastNonConfigurationInstance();
+        exportStatus = retained instanceof ExportStatus ? (ExportStatus) retained : new ExportStatus();
+        exportStatus.changed = this::updateExportUi;
         try {
             data = new FoodData(this);
         } catch (JSONException invalid) {
@@ -181,7 +195,19 @@ public final class MainActivity extends Activity {
         show();
     }
 
+    @Override public Object onRetainNonConfigurationInstance() {
+        return exportStatus;
+    }
+
+    @Override protected void onDestroy() {
+        if (exportStatus != null) exportStatus.changed = null;
+        super.onDestroy();
+    }
+
     private void show() {
+        exportButton = null;
+        exportProgress = null;
+        exportFeedback = null;
         LinearLayout root = column();
         root.setBackgroundColor(PAPER);
         root.setFocusableInTouchMode(true);
@@ -248,10 +274,16 @@ public final class MainActivity extends Activity {
     private void report(LinearLayout page) {
         LinearLayout headingRow = row();
         headingRow.addView(heading("統計報表", 27), new LinearLayout.LayoutParams(0, -2, 1));
-        Button export = button("匯出 Excel", MINT, FOREST);
-        export.setOnClickListener(view -> chooseReportFile());
-        headingRow.addView(export);
+        exportButton = button("匯出 Excel", MINT, FOREST);
+        exportButton.setOnClickListener(view -> chooseReportFile());
+        headingRow.addView(exportButton);
         add(page, headingRow, 3);
+        exportProgress = new LoadingStatus(this, "正在匯出 Excel 報表…", FOREST);
+        exportFeedback = label("", 14, MUTED, false);
+        exportFeedback.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        add(page, exportProgress, 7);
+        add(page, exportFeedback, 7);
+        updateExportUi();
         LinearLayout shortcuts = row();
         for (int i = 0; i < REPORT_PRESETS.length; i++) {
             int preset = i;
@@ -309,8 +341,16 @@ public final class MainActivity extends Activity {
         add(page, reportDistribution(report), 13);
     }
 
+    private void updateExportUi() {
+        if (exportButton == null) return;
+        exportButton.setEnabled(!exportStatus.running && pendingExport == null);
+        exportProgress.setVisibility(exportStatus.running ? View.VISIBLE : View.GONE);
+        exportFeedback.setText(exportStatus.message);
+        exportFeedback.setVisibility(exportStatus.message.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
     private void chooseReportFile() {
-        if (exporting || pendingExport != null) {
+        if (exportStatus.running || pendingExport != null) {
             toast("正在處理前一次報表匯出。");
             return;
         }
@@ -319,22 +359,33 @@ public final class MainActivity extends Activity {
         Intent picker = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType(ReportWorkbook.MIME).putExtra(Intent.EXTRA_TITLE, filename);
         pendingExport = range;
+        exportStatus.message = "";
+        updateExportUi();
         try {
             startActivityForResult(picker, EXPORT_REPORT_REQUEST);
         } catch (ActivityNotFoundException | SecurityException unavailable) {
             pendingExport = null;
-            toast("無法開啟檔案儲存工具。");
+            exportStatus.message = "無法開啟檔案儲存工具。";
+            updateExportUi();
         }
     }
 
     private void exportReport(Uri destination, Report.Range range) {
-        Report snapshot = new Report(range, data.entries(), data.caloriesGoal());
+        ExportStatus status = exportStatus;
+        status.running = true;
+        status.message = "";
+        updateExportUi();
+        JSONArray entries = new JSONArray();
+        JSONArray source = data.entries();
+        for (int i = 0; i < source.length(); i++) entries.put(source.opt(i));
+        int goal = data.caloriesGoal();
         Context app = getApplicationContext();
-        exporting = true;
+        Handler main = new Handler(Looper.getMainLooper());
         new Thread(() -> {
             File temporary = null;
             boolean success = false;
             try {
+                Report snapshot = new Report(range, entries, goal);
                 temporary = File.createTempFile("foodlife-report-", ".xlsx", app.getCacheDir());
                 ReportWorkbook.write(new FileOutputStream(temporary), snapshot);
                 try (FileInputStream input = new FileInputStream(temporary);
@@ -347,13 +398,15 @@ public final class MainActivity extends Activity {
                     }
                 }
                 success = true;
-            } catch (IOException | SecurityException failure) {
+            } catch (IOException | RuntimeException failure) {
                 android.util.Log.w("FoodLife", "Could not export the meal report", failure);
             } finally {
                 if (temporary != null) temporary.delete();
                 String message = success ? "Excel 報表已儲存" : "無法儲存 Excel，請重新選擇儲存位置。";
-                runOnUiThread(() -> {
-                    exporting = false;
+                main.post(() -> {
+                    status.running = false;
+                    status.message = message;
+                    if (status.changed != null) status.changed.run();
                     Toast.makeText(app, message, Toast.LENGTH_SHORT).show();
                 });
             }
@@ -746,35 +799,48 @@ public final class MainActivity extends Activity {
             pendingExport = null;
             if (result == RESULT_OK && intent != null && intent.getData() != null && range != null && data != null) {
                 exportReport(intent.getData(), range);
+            } else {
+                updateExportUi();
             }
             return;
         }
         if (request != PHOTO_MEAL_REQUEST || result != RESULT_OK || intent == null || data == null) {
             return;
         }
-        ArrayList<String> codes = intent.getStringArrayListExtra("codes");
-        double[] grams = intent.getDoubleArrayExtra("grams");
         int meal = intent.getIntExtra("meal", -1);
-        if (codes == null || grams == null || codes.isEmpty() || codes.size() != grams.length
-                || meal < 0 || meal >= FoodData.MEALS.length) {
-            return;
-        }
-        List<FoodData.Food> ingredients = new ArrayList<>();
-        java.util.Map<String, Ingredients.Item> reference = Ingredients.load(this);
-        for (int i = 0; i < grams.length; i++) {
-            Ingredients.Item item = reference.get(codes.get(i));
-            if (item == null || !Double.isFinite(grams[i]) || grams[i] <= 0 || grams[i] > 10000) {
-                return;
-            }
-            ingredients.add(item.food);
-        }
+        if (meal < 0 || meal >= FoodData.MEALS.length) return;
         LocalDate recordedDate;
         try {
             recordedDate = LocalDate.parse(intent.getStringExtra("date"));
         } catch (java.time.DateTimeException | NullPointerException invalid) {
             return;
         }
-        data.addPhotoEntries(recordedDate.toString(), meal, ingredients, grams);
+        String wholeMealId = intent.getStringExtra("wholeMealId");
+        if (wholeMealId != null) {
+            double count = intent.getDoubleExtra("wholeMealCount", 0);
+            if (!Double.isFinite(count) || count < 0.01 || count > 100) return;
+            FoodData.Food wholeMeal = null;
+            for (FoodData.Food food : foods) {
+                if (food.channel != FoodData.INGREDIENTS && food.id.equals(wholeMealId)) {
+                    wholeMeal = food;
+                    break;
+                }
+            }
+            if (wholeMeal == null) return;
+            data.addEntry(recordedDate.toString(), meal, wholeMeal, count);
+        } else {
+            ArrayList<String> codes = intent.getStringArrayListExtra("codes");
+            double[] grams = intent.getDoubleArrayExtra("grams");
+            if (codes == null || grams == null || codes.isEmpty() || codes.size() != grams.length) return;
+            List<FoodData.Food> ingredients = new ArrayList<>();
+            java.util.Map<String, Ingredients.Item> reference = Ingredients.load(this);
+            for (int i = 0; i < grams.length; i++) {
+                Ingredients.Item item = reference.get(codes.get(i));
+                if (item == null || !Double.isFinite(grams[i]) || grams[i] <= 0 || grams[i] > 10000) return;
+                ingredients.add(item.food);
+            }
+            data.addPhotoEntries(recordedDate.toString(), meal, ingredients, grams);
+        }
         journalDate = recordedDate;
         defaultMeal = meal;
         open(0);
@@ -1174,7 +1240,7 @@ public final class MainActivity extends Activity {
         photoAi.addView(heading("拍照 AI", 19));
         TextView status = label(photoAiStatus(), 14, MUTED, false);
         add(photoAi, status, 5);
-        Button configure = button("設定 LiteLLM 伺服器", MINT, FOREST);
+        Button configure = button("設定辨識服務", MINT, FOREST);
         configure.setOnClickListener(view -> PhotoAiSettings.edit(this, () -> status.setText(photoAiStatus())));
         add(photoAi, configure, 10);
         add(page, photoAi, 13);
@@ -1379,9 +1445,8 @@ public final class MainActivity extends Activity {
     }
 
     private String photoAiStatus() {
-        String model = PhotoAiSettings.configuredModel(this);
-        return model.isEmpty() ? "離線辨識可直接使用。設定 LiteLLM 後，可送出照片請模型拆解。"
-                : "已設定 LiteLLM 模型：" + model;
+        return PhotoAiSettings.isConfigured(this) ? "辨識服務已設定，可用照片辨識食材。"
+                : "離線辨識可直接使用。設定辨識服務後，可辨識整張餐點照片。";
     }
 
     private interface DateAction {
