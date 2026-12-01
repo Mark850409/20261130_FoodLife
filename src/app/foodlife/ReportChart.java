@@ -16,7 +16,7 @@ final class ReportChart extends View {
     static final int DARK_BAR = 0xff143f33;
     static final int GOAL = 0xff925712;
     static final int MISSING = 0xffbccbc1;
-    static final int[] MEAL_COLORS = {0xff23745c, 0xff287a96, 0xff98511d, 0xff79528d};
+    static final int[] MEAL_COLORS = {0xff23745c, 0xff287a96, 0xff98511d, 0xff79528d, 0xff8a691d};
 
     interface Selection {
         void select(int index);

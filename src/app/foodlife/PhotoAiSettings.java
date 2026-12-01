@@ -131,6 +131,10 @@ final class PhotoAiSettings {
     }
 
     static void edit(Activity activity, Runnable updated) {
+        edit(activity, "AI 服務設定", "拍照辨識、飲食助理與菜單規劃會使用這組設定。", updated);
+    }
+
+    static void edit(Activity activity, String title, String description, Runnable updated) {
         SharedPreferences prefs = preferences(activity);
         boolean configured = isConfigured(activity);
         String previousBase = prefs.getString("base", DEFAULT_BASE);
@@ -139,7 +143,7 @@ final class PhotoAiSettings {
         int padding = Math.round(23 * activity.getResources().getDisplayMetrics().density);
         form.setPadding(padding, padding / 3, padding, padding / 2);
         TextView info = new TextView(activity);
-        info.setText("確認送出後，照片會交給你設定的辨識服務。離線辨識可直接使用。");
+        info.setText(description);
         form.addView(info);
 
         EditText base = field(form, "伺服器網址", "https://你的伺服器",
@@ -154,7 +158,7 @@ final class PhotoAiSettings {
 
         ScrollView scroll = new ScrollView(activity);
         scroll.addView(form);
-        AlertDialog.Builder builder = new AlertDialog.Builder(activity).setTitle("拍照辨識設定")
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity).setTitle(title)
                 .setView(scroll).setNegativeButton("取消", null).setPositiveButton("儲存設定", null);
         if (configured) builder.setNeutralButton("清除設定", null);
         AlertDialog dialog = builder.create();

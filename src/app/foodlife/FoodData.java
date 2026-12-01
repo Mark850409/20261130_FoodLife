@@ -16,9 +16,11 @@ import java.util.List;
 import java.util.Locale;
 
 final class FoodData {
-    static final String[] MEALS = {"早餐", "午餐", "晚餐", "點心"};
-    static final String[] GROUPS = {"早餐主食", "飯麵便當", "小吃配菜", "飲品", "自訂食物", "點心水果", "飯糰壽司", "三明治", "鮮食便當", "麵食", "沙拉輕食", "水餃", "港點", "湯品", "食材"};
-    static final String[] CHANNELS = {"全部", "台灣外食", "連鎖早餐", "超商", "浩克健康餐盒", "已收藏", "自訂", "淡水五花馬", "食材資料"};
+    static final String CUSTOM_SOURCE = "自訂營養資料";
+    static final String AI_ESTIMATE_SOURCE = "AI 營養估算";
+    static final String[] MEALS = {"早餐", "午餐", "晚餐", "點心", "水果"};
+    static final String[] GROUPS = {"早餐主食", "飯麵便當", "小吃配菜", "飲品", "自訂食物", "點心", "飯糰壽司", "三明治", "鮮食便當", "麵食", "沙拉輕食", "水餃", "港點", "湯品", "食材", "水果", "熱炒", "漢堡與主餐"};
+    static final String[] CHANNELS = {"全部", "台灣外食", "連鎖早餐", "超商", "浩克健康餐盒", "已收藏", "自訂", "淡水五花馬", "食材資料", "連鎖飲料店", "夜市小吃", "速食店", "快炒店", "便當店", "點心", "水果"};
     static final int ALL = 0;
     static final int TAIWAN = 1;
     static final int BREAKFAST = 2;
@@ -28,6 +30,21 @@ final class FoodData {
     static final int CUSTOM = 6;
     static final int DUMPLINGS = 7;
     static final int INGREDIENTS = 8;
+    static final int DRINK_SHOPS = 9;
+    static final int NIGHT_MARKET = 10;
+    static final int FAST_FOOD = 11;
+    static final int STIR_FRY = 12;
+    static final int BENTO = 13;
+    static final int SNACKS = 14;
+    static final int FRUIT = 15;
+
+    static final int SNACK_MEAL = 3;
+    static final int FRUIT_MEAL = 4;
+    static final int SEARCH_RANKS = 7;
+    static final int SNACK_GROUP = 5;
+    static final int FRUIT_GROUP = 15;
+    static final int STIR_FRY_GROUP = 16;
+    static final int FAST_FOOD_MAIN_GROUP = 17;
 
     private static final String[] STARTER_FOODS = {
         "egg-pancake|原味蛋餅|0|1 份（約 105 g）|280|9|30|14",
@@ -59,7 +76,7 @@ final class FoodData {
         "hash-brown|炸薯餅|2|1 片（約 60 g）|155|2|17|9",
         "greens|燙青菜|2|1 盤（約 150 g）|95|3|8|5.7",
         "corn-soup|玉米濃湯|2|1 碗（約 250 mL）|185|5|25|7",
-        "banana|香蕉|5|1 根（可食部約 110 g）|100|1.2|24|0.3",
+        "banana|香蕉|15|1 根（可食部約 110 g）|100|1.2|24|0.3",
         "soy-unsweetened|無糖豆漿|3|1 杯（350 mL）|115|10.5|6|5.4",
         "soy-sweetened|有糖豆漿|3|1 杯（350 mL）|190|10|24|6",
         "milk-tea|早餐店奶茶|3|1 杯（350 mL）|210|2|35|7",
@@ -112,7 +129,7 @@ final class FoodData {
 
         Food(String id, String name, String serving, int group, Nutrients nutrients) {
             this(id, name, serving, group, nutrients, group == 4 ? CUSTOM : TAIWAN, "",
-                    group == 4 ? "自訂營養資料" : "一般份量估算", "");
+                    group == 4 ? CUSTOM_SOURCE : "一般份量估算", "");
         }
 
         Food(String id, String name, String serving, int group, Nutrients nutrients,
@@ -150,19 +167,36 @@ final class FoodData {
             return true;
         }
 
+        int searchRank(String query, boolean favorite) {
+            String key = searchable(query);
+            String title = searchable(name);
+            if (title.equals(key)) return 0;
+            if (title.startsWith(key)) return 1;
+            if (title.contains(key)) return 2;
+            String nameAndBrand = title + " " + searchable(brand);
+            boolean matchedNameOrBrand = true;
+            for (String term : searchTerms(query)) {
+                if (!nameAndBrand.contains(term)) matchedNameOrBrand = false;
+            }
+            if (matchedNameOrBrand) return 3;
+            return favorite ? 4 : channel == INGREDIENTS ? 6 : 5;
+        }
+
         private static String searchable(String value) {
-            return value.toLowerCase(Locale.ROOT).replace("臺", "台").replace("飯團", "飯糰")
+            return java.text.Normalizer.normalize(value, java.text.Normalizer.Form.NFKC).toLowerCase(Locale.ROOT)
+                    .replace("臺", "台").replace("飯團", "飯糰").replace("鷄", "雞")
+                    .replace("五十嵐", "50嵐").replace("鹹酥雞", "鹽酥雞").replace("熱炒", "快炒")
                     .replace("晧", "浩").replace("皓克", "浩克");
         }
 
         static Food custom(JSONObject row) {
             return new Food(row.optString("id"), row.optString("name"), row.optString("serving"),
-                    4, Nutrients.from(row));
+                    4, Nutrients.from(row), CUSTOM, "", row.optString("sourceNote", CUSTOM_SOURCE), "");
         }
     }
 
     private final SharedPreferences preferences;
-    private final JSONObject state;
+    private JSONObject state;
     private final List<Food> catalog;
 
     FoodData(Context context) throws JSONException {
@@ -172,6 +206,10 @@ final class FoodData {
         for (Ingredients.Item item : Ingredients.load(context).values()) {
             catalog.add(item.food);
         }
+    }
+
+    void refresh() throws JSONException {
+        state = new JSONObject(preferences.getString("state", "{}"));
     }
 
     List<Food> foods() {
@@ -187,7 +225,11 @@ final class FoodData {
         List<Food> foods = new ArrayList<>();
         for (String definition : STARTER_FOODS) {
             String[] columns = definition.split("\\|");
-            foods.add(new Food(columns[0], columns[1], columns[3], Integer.parseInt(columns[2]), nutrients(columns)));
+            String name = columns[1];
+            int group = Integer.parseInt(columns[2]);
+            int channel = group == FRUIT_GROUP ? FRUIT : name.endsWith("便當") ? BENTO : TAIWAN;
+            foods.add(new Food(columns[0], name, columns[3], group, nutrients(columns),
+                    channel, "", "一般份量估算", ""));
         }
         int id = context.getResources().getIdentifier("food_catalog", "raw", context.getPackageName());
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(
@@ -264,6 +306,7 @@ final class FoodData {
         write(record, "id", food.id);
         write(record, "name", food.name);
         write(record, "serving", food.serving);
+        write(record, "sourceNote", food.sourceNote);
         JSONArray foods = custom();
         foods.put(record);
         write(state, "custom", foods);
@@ -272,6 +315,28 @@ final class FoodData {
 
     JSONArray entries() {
         return array("entries");
+    }
+
+    static final class DiaryDraft {
+        final java.time.LocalDate date;
+        final int meal;
+        final Food food;
+        final double portions;
+
+        DiaryDraft(java.time.LocalDate date, int meal, Food food, double portions) {
+            this.date = date;
+            this.meal = meal;
+            this.food = food;
+            this.portions = portions;
+        }
+    }
+
+    void addDiaryEntries(List<DiaryDraft> drafts) {
+        if (drafts.isEmpty()) return;
+        JSONArray entries = entries();
+        for (DiaryDraft draft : drafts) entries.put(entry(draft.date.toString(), draft.meal, draft.food, draft.portions));
+        write(state, "entries", entries);
+        persist();
     }
 
     void addEntry(String date, int meal, Food food, double portions) {

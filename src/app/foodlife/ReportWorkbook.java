@@ -20,8 +20,7 @@ final class ReportWorkbook {
     private static final String PACKAGE_RELS = "http://schemas.openxmlformats.org/package/2006/relationships";
     private static final String CONTENT_TYPES = "http://schemas.openxmlformats.org/package/2006/content-types";
     private static final String BOOK_PART = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
-    private static final String[] SUMMARY_HEADERS = {"日期", "早餐餐點", "早餐熱量（大卡）", "午餐餐點", "午餐熱量（大卡）",
-            "晚餐餐點", "晚餐熱量（大卡）", "點心", "點心熱量（大卡）", "全日熱量（大卡）"};
+    private static final String[] SUMMARY_HEADERS = summaryHeaders();
     private static final String[] DETAIL_HEADERS = {"日期", "餐別", "餐點／食材", "品牌", "食用份量", "熱量（大卡）"};
     private static final LocalDate EXCEL_EPOCH = LocalDate.of(1899, 12, 31);
     private static final LocalDate EXCEL_LEAP_BUG = LocalDate.of(1900, 3, 1);
@@ -111,8 +110,27 @@ final class ReportWorkbook {
         return alignment == null ? xf + "/>" : xf + " applyAlignment=\"1\"><alignment " + alignment + "/></xf>";
     }
 
+    private static String[] summaryHeaders() {
+        String[] headers = new String[FoodData.MEALS.length * 2 + 2];
+        headers[0] = "日期";
+        for (int meal = 0; meal < FoodData.MEALS.length; meal++) {
+            String name = FoodData.MEALS[meal];
+            headers[1 + meal * 2] = meal < FoodData.SNACK_MEAL ? name + "餐點" : name;
+            headers[2 + meal * 2] = name + "熱量（大卡）";
+        }
+        headers[headers.length - 1] = "全日熱量（大卡）";
+        return headers;
+    }
+
     private void summary() throws IOException {
-        sheet("xl/worksheets/sheet1.xml", SUMMARY_HEADERS, new int[]{14, 33, 15, 33, 15, 33, 15, 29, 15, 16});
+        int[] widths = new int[SUMMARY_HEADERS.length];
+        widths[0] = 14;
+        for (int meal = 0; meal < FoodData.MEALS.length; meal++) {
+            widths[1 + meal * 2] = meal < FoodData.SNACK_MEAL ? 33 : 29;
+            widths[2 + meal * 2] = 15;
+        }
+        widths[widths.length - 1] = 16;
+        sheet("xl/worksheets/sheet1.xml", SUMMARY_HEADERS, widths);
         int row = 1;
         for (Report.Day day : report.days) {
             StringBuilder[] names = new StringBuilder[FoodData.MEALS.length];

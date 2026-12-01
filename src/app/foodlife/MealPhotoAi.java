@@ -30,17 +30,36 @@ final class MealPhotoAi {
             + "相同食材合併，不要同時列整道菜與組成。grams 估可食熟重（克）；煮熟的麵用瀝湯重量，湯和油分開。"
             + "name 用繁體中文通用名，databaseName 優先用台灣食藥署單一食材名，例如白吐司用土司。"
             + "分列烹調油時，煎蛋用荷包蛋(不加油)，避免重算。summary 用一句話說明可見線索和不確定之處。"
-            + "只填餐點與份量，營養由 App 計算。沒有可辨識食物時，ingredients 留空陣列，mealName 和 category 留空。";
+            + "每次填寫 mealEstimate 供 App 備用。估一人一份可食餐點的 kcal、蛋白質、碳水和脂肪（克）。"
+            + "serving 寫可核對的份量，例如 1 片（約 120 g）。多人合照的多盒食物只估一份，別把全部算成一人份。"
+            + "沒有食物或無法合理估算時，mealEstimate 的 serving 留空、營養數值填 0。無食物時也清空菜名和食材。";
 
     enum Identification { VISUAL_MATCH, UNCERTAIN, USER_PROVIDED }
+
+    static final class MealEstimate {
+        final String serving;
+        final FoodData.Nutrients nutrients;
+
+        MealEstimate(String serving, FoodData.Nutrients nutrients) {
+            this.serving = serving;
+            this.nutrients = nutrients;
+        }
+    }
 
     static final class Analysis {
         final String mealName;
         final String summary;
         final List<Suggestion> ingredients;
         final Identification identification;
+        final MealEstimate mealEstimate;
 
         Analysis(String mealName, String summary, List<Suggestion> ingredients, Identification identification) {
+            this(mealName, summary, ingredients, identification, null);
+        }
+
+        Analysis(String mealName, String summary, List<Suggestion> ingredients, Identification identification,
+                 MealEstimate mealEstimate) {
+            this.mealEstimate = mealEstimate;
             this.mealName = mealName;
             this.summary = summary;
             this.ingredients = ingredients;
@@ -101,7 +120,16 @@ final class MealPhotoAi {
         JSONObject row = new JSONObject().put("type", "object").put("properties", fields)
                 .put("additionalProperties", false)
                 .put("required", new JSONArray().put("name").put("databaseName").put("grams").put("inferred").put("basis"));
+        JSONObject estimateFields = new JSONObject().put("serving", new JSONObject().put("type", "string"));
+        JSONArray estimateRequired = new JSONArray().put("serving");
+        for (String key : new String[] {"kcal", "protein", "carbs", "fat"}) {
+            estimateFields.put(key, new JSONObject().put("type", "number"));
+            estimateRequired.put(key);
+        }
+        JSONObject mealEstimate = new JSONObject().put("type", "object").put("properties", estimateFields)
+                .put("required", estimateRequired).put("additionalProperties", false);
         JSONObject properties = new JSONObject()
+                .put("mealEstimate", mealEstimate)
                 .put("mealName", new JSONObject().put("type", "string"))
                 .put("category", new JSONObject().put("type", "string"))
                 .put("dishIdentified", new JSONObject().put("type", "boolean"))
@@ -110,7 +138,7 @@ final class MealPhotoAi {
         JSONObject schema = new JSONObject().put("type", "object").put("properties", properties)
                 .put("additionalProperties", false)
                 .put("required", new JSONArray().put("mealName").put("category").put("dishIdentified")
-                        .put("summary").put("ingredients"));
+                        .put("summary").put("ingredients").put("mealEstimate"));
         JSONObject format = new JSONObject().put("type", "json_schema")
                 .put("json_schema", new JSONObject().put("name", "meal_analysis").put("strict", true).put("schema", schema));
         return new JSONObject().put("model", model).put("temperature", 0).put("max_tokens", 1800)
@@ -123,7 +151,7 @@ final class MealPhotoAi {
         Analysis analysis = recognize(requestBody(photo, dishName, config.model), config, ingredients,
                 uri -> (HttpsURLConnection) uri.toURL().openConnection());
         return dishName.isEmpty() ? analysis
-                : new Analysis(dishName, analysis.summary, analysis.ingredients, Identification.USER_PROVIDED);
+                : new Analysis(dishName, analysis.summary, analysis.ingredients, Identification.USER_PROVIDED, analysis.mealEstimate);
     }
 
     interface ConnectionFactory {
@@ -132,6 +160,11 @@ final class MealPhotoAi {
 
     static Analysis recognize(byte[] body, PhotoAiSettings.Config config, Map<String, Ingredients.Item> ingredients,
                               ConnectionFactory connections) throws IOException, JSONException {
+        return parseResponse(requestJson(body, config, connections), ingredients);
+    }
+
+    static String requestJson(byte[] body, PhotoAiSettings.Config config, ConnectionFactory connections)
+            throws IOException {
         HttpsURLConnection connection = connections.open(config.endpoint);
         connection.setInstanceFollowRedirects(false);
         connection.setConnectTimeout(12000);
@@ -149,7 +182,7 @@ final class MealPhotoAi {
             int status = connection.getResponseCode();
             if (status != 200) throw new ServiceError(status);
             try (InputStream input = connection.getInputStream()) {
-                return parseResponse(readBody(input), ingredients);
+                return readBody(input);
             }
         } finally {
             connection.disconnect();
@@ -167,11 +200,15 @@ final class MealPhotoAi {
         return new String(response.toByteArray(), StandardCharsets.UTF_8);
     }
 
-    static Analysis parseResponse(String response, Map<String, Ingredients.Item> ingredients)
-            throws JSONException {
+    static String completedContent(String response) throws JSONException {
         JSONObject choice = new JSONObject(response).getJSONArray("choices").getJSONObject(0);
         if (!"stop".equals(choice.optString("finish_reason"))) throw new JSONException("Incomplete response");
-        JSONObject answer = new JSONObject(choice.getJSONObject("message").getString("content"));
+        return choice.getJSONObject("message").getString("content");
+    }
+
+    static Analysis parseResponse(String response, Map<String, Ingredients.Item> ingredients)
+            throws JSONException {
+        JSONObject answer = new JSONObject(completedContent(response));
         JSONArray rows = answer.getJSONArray("ingredients");
         if (rows.length() > MAX_ITEMS) throw new JSONException("Too many items");
         List<Suggestion> result = new ArrayList<>();
@@ -189,10 +226,28 @@ final class MealPhotoAi {
         }
         String name = shortText(answer, "mealName", 60);
         String summary = shortText(answer, "summary", 240);
+        MealEstimate estimate = parseMealEstimate(answer.optJSONObject("mealEstimate"));
         if (answer.optBoolean("dishIdentified") && !name.isEmpty() && !summary.isEmpty()) {
-            return new Analysis(name, summary, result, Identification.VISUAL_MATCH);
+            return new Analysis(name, summary, result, Identification.VISUAL_MATCH, estimate);
         }
-        return new Analysis(shortText(answer, "category", 40), summary, result, Identification.UNCERTAIN);
+        return new Analysis(shortText(answer, "category", 40), summary, result, Identification.UNCERTAIN, estimate);
+    }
+
+    private static MealEstimate parseMealEstimate(JSONObject estimate) {
+        if (estimate == null) return null;
+        String serving = shortText(estimate, "serving", 70);
+        double kcal = estimate.optDouble("kcal");
+        double protein = estimate.optDouble("protein");
+        double carbs = estimate.optDouble("carbs");
+        double fat = estimate.optDouble("fat");
+        if (serving.isEmpty() || !validEstimate(kcal, 5000) || kcal < 1
+                || !validEstimate(protein, 1000) || !validEstimate(carbs, 1500) || !validEstimate(fat, 600)
+                || protein + carbs + fat == 0) return null;
+        return new MealEstimate(serving, new FoodData.Nutrients(kcal, protein, carbs, fat));
+    }
+
+    private static boolean validEstimate(double amount, double max) {
+        return Double.isFinite(amount) && amount >= 0 && amount <= max;
     }
 
     private static String shortText(JSONObject source, String key, int limit) {
@@ -212,6 +267,14 @@ final class MealPhotoAi {
 
         String displayMessage() {
             return "辨識服務（HTTP " + status + "）" + diagnose(status);
+        }
+
+        String displayMenuMessage() {
+            String explanation;
+            if (status == 400 || status == 413) explanation = "無法處理這次的菜單請求。";
+            else if (status == 401) explanation = "未接受金鑰，請檢查 AI 服務的 API 金鑰。";
+            else explanation = diagnose(status);
+            return "AI 服務（HTTP " + status + "）" + explanation;
         }
 
         private static String diagnose(int status) {

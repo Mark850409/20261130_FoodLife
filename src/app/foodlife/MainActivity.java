@@ -27,7 +27,6 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
@@ -57,7 +56,6 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.Locale;
-import java.util.UUID;
 
 public final class MainActivity extends Activity {
     private static final int PAPER = 0xfff4f7f1;
@@ -79,8 +77,14 @@ public final class MainActivity extends Activity {
     private static final int FOOD_PAGE_SIZE = 20;
     private static final int FAMILY_HEALTH_BOXES = -2;
     private static final int PHOTO_MEAL_REQUEST = 410;
+    private static final int CHAT_MEAL_REQUEST = 412;
     private static final int EXPORT_REPORT_REQUEST = 411;
-    private static final int[] FOOD_CHANNEL_ORDER = {0, 1, 2, 3, 4, 7, 8, 5, 6};
+    private static final int[] FOOD_CHANNEL_ORDER = {FoodData.ALL, FoodData.DRINK_SHOPS, FoodData.NIGHT_MARKET,
+            FoodData.FAST_FOOD, FoodData.STIR_FRY, FoodData.BENTO, FoodData.SNACKS, FoodData.FRUIT, FoodData.TAIWAN,
+            FoodData.BREAKFAST, FoodData.CONVENIENCE, FoodData.HULK, FoodData.DUMPLINGS, FoodData.INGREDIENTS,
+            FoodData.FAVORITES, FoodData.CUSTOM};
+    private static final int[] FOOD_SHORTCUTS = {FoodData.DRINK_SHOPS, FoodData.NIGHT_MARKET, FoodData.FAST_FOOD,
+            FoodData.STIR_FRY, FoodData.BENTO, FoodData.SNACKS, FoodData.FRUIT, FoodData.FAVORITES, FoodData.CUSTOM};
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("M/d（EEE）", Locale.TAIWAN);
     private static final DateTimeFormatter FULL_DATE = DateTimeFormatter.ofPattern("yyyy/M/d（EEE）", Locale.TAIWAN);
 
@@ -92,12 +96,21 @@ public final class MainActivity extends Activity {
     private int foodGroup = -1;
     private String foodBrand = "";
     private int visibleFoodCount = FOOD_PAGE_SIZE;
-    private final Button[] channelButtons = new Button[FoodData.CHANNELS.length];
+    private Button foodCategory;
+    private EditText foodQuery;
+    private LinearLayout foodShortcuts;
+    private boolean mealFromJournal;
     private LinearLayout foodFacets;
     private LocalDate journalDate;
     private LocalDate lastToday;
     private int reportPreset = Report.SEVEN;
     private Report.Range reportRange;
+    private boolean showingDailyReport = true;
+    private LocalDate dailyReportDate;
+    private boolean dailyReportDetails;
+    private boolean sharingDailyReport;
+    private Button shareReportButton;
+    private LoadingStatus shareReportProgress;
     private Report.Range pendingExport;
     private static final class ExportStatus {
         boolean running;
@@ -127,14 +140,19 @@ public final class MainActivity extends Activity {
         lastToday = LocalDate.now();
         journalDate = lastToday;
         reportRange = Report.Range.current(reportPreset, lastToday);
+        dailyReportDate = lastToday;
         if (state != null) {
             tab = state.getInt("tab");
             defaultMeal = state.getInt("meal");
             foodChannel = state.getInt("foodChannel", FoodData.ALL);
+            mealFromJournal = state.getBoolean("mealFromJournal");
             foodGroup = state.getInt("foodGroup", -1);
             foodBrand = state.getString("foodBrand", "");
             search = state.getString("search", "");
             journalDate = LocalDate.parse(state.getString("date", journalDate.toString()));
+            showingDailyReport = state.getBoolean("showingDailyReport", true);
+            dailyReportDetails = state.getBoolean("dailyReportDetails");
+            dailyReportDate = LocalDate.parse(state.getString("dailyReportDate", dailyReportDate.toString()));
             if (state.containsKey("reportStart")) {
                 reportPreset = state.getInt("reportPreset", Report.SEVEN);
                 reportRange = new Report.Range(LocalDate.parse(state.getString("reportStart")),
@@ -159,6 +177,7 @@ public final class MainActivity extends Activity {
                     reportRange = Report.Range.current(reportPreset, today);
                 }
             }
+            if (lastToday.equals(dailyReportDate)) dailyReportDate = today;
             lastToday = today;
             if (wasToday) {
                 journalDate = today;
@@ -175,11 +194,15 @@ public final class MainActivity extends Activity {
             state.putInt("tab", tab);
             state.putInt("meal", defaultMeal);
             state.putInt("foodChannel", foodChannel);
+            state.putBoolean("mealFromJournal", mealFromJournal);
             state.putInt("foodGroup", foodGroup);
             state.putString("foodBrand", foodBrand);
             state.putString("search", search);
             state.putString("date", journalDate.toString());
             state.putInt("reportPreset", reportPreset);
+            state.putBoolean("showingDailyReport", showingDailyReport);
+            state.putBoolean("dailyReportDetails", dailyReportDetails);
+            state.putString("dailyReportDate", dailyReportDate.toString());
             state.putString("reportStart", reportRange.start.toString());
             state.putString("reportEnd", reportRange.end.toString());
             if (pendingExport != null) {
@@ -208,6 +231,8 @@ public final class MainActivity extends Activity {
         exportButton = null;
         exportProgress = null;
         exportFeedback = null;
+        shareReportButton = null;
+        shareReportProgress = null;
         LinearLayout root = column();
         root.setBackgroundColor(PAPER);
         root.setFocusableInTouchMode(true);
@@ -252,7 +277,10 @@ public final class MainActivity extends Activity {
             int destination = i;
             Button button = button(TABS[i], i == tab ? MINT : WHITE, i == tab ? FOREST : MUTED);
             button.setSelected(i == tab);
-            button.setOnClickListener(view -> open(destination));
+            button.setOnClickListener(view -> {
+                if (destination == 1) mealFromJournal = false;
+                open(destination);
+            });
             nav.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
         }
         root.addView(nav);
@@ -272,6 +300,192 @@ public final class MainActivity extends Activity {
     }
 
     private void report(LinearLayout page) {
+        LinearLayout views = row();
+        Button daily = foodChip("日報表", showingDailyReport, () -> {
+            showingDailyReport = true;
+            show();
+        });
+        Button trends = foodChip("區間報表", !showingDailyReport, () -> {
+            showingDailyReport = false;
+            show();
+        });
+        views.addView(daily, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams trendSlot = new LinearLayout.LayoutParams(0, -2, 1);
+        trendSlot.setMarginStart(dp(6));
+        views.addView(trends, trendSlot);
+        add(page, views, 3);
+        if (showingDailyReport) dailyReport(page);
+        else rangeReport(page);
+    }
+
+    private void dailyReport(LinearLayout page) {
+        LinearLayout dates = row();
+        Button previous = button("‹", MINT, FOREST);
+        previous.setContentDescription("上一天");
+        previous.setOnClickListener(view -> showDailyReport(dailyReportDate.minusDays(1)));
+        dates.addView(previous, new LinearLayout.LayoutParams(dp(44), -2));
+        Button date = button(dailyReportDate.format(FULL_DATE), WHITE, INK);
+        date.setContentDescription("選擇日報日期，" + dailyReportDate.format(FULL_DATE));
+        date.setOnClickListener(view -> chooseDate(dailyReportDate, this::showDailyReport));
+        dates.addView(date, new LinearLayout.LayoutParams(0, -2, 1));
+        Button next = button("›", MINT, FOREST);
+        next.setContentDescription("下一天");
+        next.setOnClickListener(view -> showDailyReport(dailyReportDate.plusDays(1)));
+        dates.addView(next, new LinearLayout.LayoutParams(dp(44), -2));
+        add(page, dates, 6);
+
+        Report snapshot = new Report(new Report.Range(dailyReportDate, dailyReportDate), data.entries(), data.caloriesGoal());
+        Report.Day day = snapshot.days[0];
+        double weight = data.weights().optDouble(dailyReportDate.toString(), 0);
+        add(page, dailyReportCard(day, snapshot.goal, weight, dailyReportDetails), 7);
+
+        LinearLayout actions = row();
+        Button details = button(dailyReportDetails ? "收合明細" : "查看明細", MINT, FOREST);
+        details.setEnabled(day.recorded);
+        details.setOnClickListener(view -> {
+            dailyReportDetails = !dailyReportDetails;
+            show();
+        });
+        actions.addView(details, new LinearLayout.LayoutParams(0, -2, 1));
+        shareReportButton = button("分享日報圖片", FOREST, Color.WHITE);
+        shareReportButton.setOnClickListener(view -> shareDailyReport(day, snapshot.goal, weight));
+        LinearLayout.LayoutParams share = new LinearLayout.LayoutParams(0, -2, 1);
+        share.setMarginStart(dp(6));
+        actions.addView(shareReportButton, share);
+        add(page, actions, 7);
+        shareReportProgress = new LoadingStatus(this, "正在製作日報圖片…", FOREST);
+        add(page, shareReportProgress, 5);
+        updateDailyShareUi();
+        Button plan = button("AI 菜單規劃", MINT, FOREST);
+        plan.setOnClickListener(view -> startActivity(new Intent(this, MealPlanActivity.class)
+                .putExtra(MealPlanActivity.EXTRA_DATE, dailyReportDate.toString())
+                .putExtra(MealPlanActivity.EXTRA_GOAL, data.caloriesGoal())));
+        add(page, plan, 8);
+    }
+
+    private void showDailyReport(LocalDate date) {
+        dailyReportDate = date;
+        show();
+    }
+
+    private LinearLayout dailyReportCard(Report.Day day, int goal, double weight, boolean details) {
+        LinearLayout card = panel(WHITE, LINE);
+        LinearLayout heading = row();
+        heading.addView(label("飲食日報", 20, INK, true), new LinearLayout.LayoutParams(0, -2, 1));
+        heading.addView(label(day.date.format(FULL_DATE), 13, MUTED, false));
+        card.addView(heading);
+
+        FoodData.Nutrients total = new FoodData.Nutrients(0, 0, 0, 0);
+        List<List<JSONObject>> meals = new ArrayList<>();
+        for (int i = 0; i < FoodData.MEALS.length; i++) meals.add(new ArrayList<>());
+        for (JSONObject entry : day.entries) {
+            total = total.plus(FoodData.Nutrients.from(entry));
+            meals.get(entry.optInt("meal")).add(entry);
+        }
+
+        LinearLayout summary = panel(DARK, Color.TRANSPARENT);
+        summary.setPadding(dp(10), dp(8), dp(10), dp(8));
+        LinearLayout calorie = row();
+        calorie.addView(label(day.recorded ? number(total.calories) + " 大卡" : "尚無飲食紀錄", 24, Color.WHITE, true),
+                new LinearLayout.LayoutParams(0, -2, 1));
+        if (goal > 0) calorie.addView(label("目前目標 " + number(goal), 13, CITRUS, false));
+        summary.addView(calorie);
+        LinearLayout macros = row();
+        addMacro(macros, "蛋白質", total.protein);
+        addMacro(macros, "碳水", total.carbs);
+        addMacro(macros, "脂肪", total.fat);
+        add(summary, macros, 6);
+        add(card, summary, 7);
+
+        for (int i = 0; i < meals.size(); i++) {
+            List<JSONObject> rows = meals.get(i);
+            LinearLayout meal = column();
+            LinearLayout top = row();
+            top.addView(label(FoodData.MEALS[i], 14, INK, true), new LinearLayout.LayoutParams(0, -2, 1));
+            top.addView(label(rows.isEmpty() ? "未記錄" : number(day.meals[i]) + " 大卡", 13, MUTED, false));
+            meal.addView(top);
+            if (details) {
+                for (JSONObject entry : rows) {
+                    String quantity = entry.has("grams") ? number(entry.optDouble("grams", 0)) + " g"
+                            : number(entry.optDouble("portions", 1)) + " 份";
+                    add(meal, label(entry.optString("name") + " · " + quantity + " · "
+                            + number(entry.optDouble("kcal", 0)) + " 大卡", 13, MUTED, false), 2);
+                }
+            } else if (!rows.isEmpty()) {
+                List<String> names = new ArrayList<>();
+                for (int j = 0; j < Math.min(3, rows.size()); j++) names.add(rows.get(j).optString("name"));
+                String remaining = rows.size() > 3 ? "　另 " + (rows.size() - 3) + " 項" : "";
+                TextView items = label(String.join("、", names) + remaining, 13, MUTED, false);
+                items.setMaxLines(2);
+                items.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                add(meal, items, 1);
+            }
+            add(card, meal, 6);
+        }
+        if (Double.isFinite(weight) && weight > 0) {
+            add(card, label("當日體重 " + number(weight) + " kg", 13, FOREST, true), 7);
+        }
+        return card;
+    }
+
+    private void updateDailyShareUi() {
+        if (shareReportButton == null) return;
+        shareReportButton.setEnabled(!sharingDailyReport);
+        shareReportProgress.setVisibility(sharingDailyReport ? View.VISIBLE : View.GONE);
+    }
+
+    private void shareDailyReport(Report.Day day, int goal, double weight) {
+        if (sharingDailyReport) return;
+        LinearLayout image = column();
+        image.setBackgroundColor(PAPER);
+        image.setPadding(dp(14), dp(14), dp(14), dp(14));
+        image.addView(dailyReportCard(day, goal, weight, false), new LinearLayout.LayoutParams(-1, -2));
+        int width = dp(360);
+        image.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        image.layout(0, 0, width, image.getMeasuredHeight());
+        float scale = Math.min(2f, 1080f / width);
+        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(Math.round(width * scale),
+                Math.round(image.getHeight() * scale), android.graphics.Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas canvas = new android.graphics.Canvas(bitmap);
+        canvas.scale(scale, scale);
+        image.draw(canvas);
+
+        sharingDailyReport = true;
+        updateDailyShareUi();
+        Context app = getApplicationContext();
+        new Thread(() -> {
+            Uri report = null;
+            try {
+                report = DailyReportShareProvider.save(app, day.date, bitmap);
+            } catch (IOException | RuntimeException error) {
+                android.util.Log.w("FoodLife", "Could not create the daily report image", error);
+            } finally {
+                bitmap.recycle();
+            }
+            Uri attachment = report;
+            runOnUiThread(() -> {
+                if (isDestroyed() || isFinishing()) return;
+                sharingDailyReport = false;
+                updateDailyShareUi();
+                if (attachment == null) {
+                    toast("無法製作日報圖片，請再試一次。");
+                    return;
+                }
+                Intent send = new Intent(Intent.ACTION_SEND).setType("image/png")
+                        .putExtra(Intent.EXTRA_STREAM, attachment)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                send.setClipData(android.content.ClipData.newRawUri("FoodLife 日報", attachment));
+                try {
+                    startActivity(Intent.createChooser(send, "分享飲食日報"));
+                } catch (ActivityNotFoundException unavailable) {
+                    toast("這台裝置無法開啟分享選單。");
+                }
+            });
+        }, "foodlife-daily-image").start();
+    }
+
+    private void rangeReport(LinearLayout page) {
         LinearLayout headingRow = row();
         headingRow.addView(heading("統計報表", 27), new LinearLayout.LayoutParams(0, -2, 1));
         exportButton = button("匯出 Excel", MINT, FOREST);
@@ -520,6 +734,12 @@ public final class MainActivity extends Activity {
         add(trend, navigation, 3);
         detail.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         add(trend, detail, 8);
+        Button daily = button("查看這一天的日報", MINT, FOREST);
+        daily.setOnClickListener(view -> {
+            showingDailyReport = true;
+            showDailyReport(report.days[selected[0]].date);
+        });
+        add(trend, daily, 7);
         updateReportDetail(report, initial, date, detail, previous, next);
         return trend;
     }
@@ -535,9 +755,11 @@ public final class MainActivity extends Activity {
             detail.setText("此日未記錄飲食");
             return;
         }
-        detail.setText("合計 " + number(day.total) + " 大卡\n"
-                + "早餐 " + number(day.meals[0]) + " · 午餐 " + number(day.meals[1])
-                + " · 晚餐 " + number(day.meals[2]) + " · 點心 " + number(day.meals[3]) + " 大卡");
+        List<String> meals = new ArrayList<>();
+        for (int meal = 0; meal < FoodData.MEALS.length; meal++) {
+            meals.add(FoodData.MEALS[meal] + " " + number(day.meals[meal]));
+        }
+        detail.setText("合計 " + number(day.total) + " 大卡\n" + String.join(" · ", meals) + " 大卡");
     }
 
     private View reportDistribution(Report report) {
@@ -605,6 +827,13 @@ public final class MainActivity extends Activity {
         });
         date.addView(next, new LinearLayout.LayoutParams(dp(45), -2));
         add(page, date, 0);
+        Button assistant = button("AI 飲食助理", MINT, FOREST);
+        assistant.setOnClickListener(view -> {
+            hideKeyboard();
+            Intent request = new Intent(this, MealChatActivity.class).putExtra("date", journalDate.toString());
+            startActivityForResult(request, CHAT_MEAL_REQUEST);
+        });
+        add(page, assistant, 5);
 
         JSONArray entries = data.entries();
         FoodData.Nutrients total = new FoodData.Nutrients(0, 0, 0, 0);
@@ -627,6 +856,12 @@ public final class MainActivity extends Activity {
             addFood.setContentDescription("新增" + FoodData.MEALS[meal]);
             addFood.setOnClickListener(view -> {
                 defaultMeal = meal;
+                mealFromJournal = true;
+                search = "";
+                foodGroup = -1;
+                foodBrand = "";
+                foodChannel = meal == FoodData.FRUIT_MEAL ? FoodData.FRUIT
+                        : meal == FoodData.SNACK_MEAL ? FoodData.SNACKS : FoodData.ALL;
                 open(1);
             });
             header.addView(addFood);
@@ -722,59 +957,114 @@ public final class MainActivity extends Activity {
     }
 
     private void findFood(LinearLayout page) {
-        LinearLayout header = row();
-        header.addView(heading("找食物", 27), new LinearLayout.LayoutParams(0, -2, 1));
-        Button custom = button("＋ 自訂食物", FOREST, Color.WHITE);
-        custom.setOnClickListener(view -> customFoodDialog());
-        header.addView(custom);
-        add(page, header, 2);
+        add(page, heading("找食物", 27), 2);
+        LinearLayout searchBox = row();
+        searchBox.setBackground(shape(WHITE, 15, LINE));
+        searchBox.setPadding(dp(10), 0, dp(4), 0);
+        foodQuery = input("搜尋食物或店家，例如 50嵐、雞腿便當", search, false, 100);
+        foodQuery.setContentDescription("搜尋食物");
+        foodQuery.setTextSize(16);
+        foodQuery.setSelectAllOnFocus(false);
+        foodQuery.setBackgroundColor(Color.TRANSPARENT);
+        foodQuery.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        foodQuery.setOnEditorActionListener((view, action, event) -> {
+            if (action != android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) return false;
+            hideKeyboard();
+            return true;
+        });
+        searchBox.addView(foodQuery, new LinearLayout.LayoutParams(0, dp(52), 1));
+        Button clear = button("×", WHITE, FOREST);
+        clear.setContentDescription("清除搜尋");
+        clear.setOnClickListener(view -> foodQuery.setText(""));
+        clear.setVisibility(search.isEmpty() ? View.INVISIBLE : View.VISIBLE);
+        searchBox.addView(clear, new LinearLayout.LayoutParams(dp(48), -2));
+        add(page, searchBox, 7);
+
+        LinearLayout filters = row();
+        foodCategory = foodChip("", true, this::chooseFoodCategory);
+        filters.addView(foodCategory, new LinearLayout.LayoutParams(-2, -2));
+        foodFacets = row();
+        filters.addView(foodFacets, new LinearLayout.LayoutParams(0, -2, 1));
+        add(page, filters, 7);
+
+        foodShortcuts = column();
+        add(foodShortcuts, label("依分類瀏覽", 15, INK, true), 2);
+        for (int i = 0; i < FOOD_SHORTCUTS.length; i += 3) {
+            LinearLayout shortcuts = row();
+            for (int j = i; j < i + 3; j++) {
+                int channel = FOOD_SHORTCUTS[j];
+                Button chip = foodChip(FoodData.CHANNELS[channel], false, () -> selectFoodChannel(channel));
+                addFoodControl(shortcuts, chip);
+            }
+            add(foodShortcuts, shortcuts, 3);
+        }
+        add(page, foodShortcuts, 4);
+
+        LinearLayout actions = row();
         Button photo = button("拍照估營養", MINT, FOREST);
         photo.setOnClickListener(view -> {
             hideKeyboard();
             Intent request = new Intent(this, MealPhotoActivity.class);
-            request.putExtra("meal", defaultMeal);
+            request.putExtra("meal", preferredMealForChannel());
             request.putExtra("date", journalDate.toString());
             startActivityForResult(request, PHOTO_MEAL_REQUEST);
         });
-        add(page, photo, 6);
-        EditText query = input("搜尋餐點或品牌，例如 711 飯糰", search, false, 100);
-        query.setContentDescription("搜尋食物");
-        add(page, query, 10);
+        addFoodControl(actions, photo);
+        Button custom = button("＋ 自訂食物", MINT, FOREST);
+        custom.setOnClickListener(view -> customFoodDialog());
+        addFoodControl(actions, custom);
+        add(page, actions, 8);
 
-        LinearLayout browse = column();
-        LinearLayout options = row();
-        for (int i = 0; i < FOOD_CHANNEL_ORDER.length; i++) {
-            int channel = FOOD_CHANNEL_ORDER[i];
-            Button chip = foodChip(FoodData.CHANNELS[channel], channel == foodChannel, () -> {
-                if (foodChannel != channel) {
-                    foodChannel = channel;
-                    foodGroup = -1;
-                    foodBrand = "";
-                    visibleFoodCount = FOOD_PAGE_SIZE;
-                    renderFoodFilters();
-                }
-            });
-            channelButtons[channel] = chip;
-            LinearLayout.LayoutParams slot = new LinearLayout.LayoutParams(0, -2, 1);
-            slot.setMarginEnd(dp(4));
-            options.addView(chip, slot);
-            if ((i + 1) % 3 == 0 || i + 1 == FOOD_CHANNEL_ORDER.length) {
-                add(browse, options, 4);
-                options = row();
-            }
-        }
-        add(page, browse, 7);
-        foodFacets = column();
-        add(page, foodFacets, 5);
         foodResults = column();
-        add(page, foodResults, 7);
+        add(page, foodResults, 9);
         visibleFoodCount = FOOD_PAGE_SIZE;
         renderFoodFilters();
-        watch(query, () -> {
-            search = query.getText().toString();
+        watch(foodQuery, () -> {
+            search = foodQuery.getText().toString();
+            clear.setVisibility(search.isEmpty() ? View.INVISIBLE : View.VISIBLE);
             visibleFoodCount = FOOD_PAGE_SIZE;
             renderFoods();
         });
+    }
+
+    private void addFoodControl(LinearLayout row, Button button) {
+        LinearLayout.LayoutParams slot = new LinearLayout.LayoutParams(0, -2, 1);
+        if (row.getChildCount() > 0) slot.setMarginStart(dp(5));
+        row.addView(button, slot);
+    }
+
+    private int preferredMealForChannel() {
+        if (!mealFromJournal && foodChannel == FoodData.FRUIT) return FoodData.FRUIT_MEAL;
+        if (!mealFromJournal && foodChannel == FoodData.SNACKS) return FoodData.SNACK_MEAL;
+        return defaultMeal;
+    }
+
+    private void chooseFoodCategory() {
+        String[] names = new String[FOOD_CHANNEL_ORDER.length];
+        int selected = 0;
+        for (int i = 0; i < names.length; i++) {
+            int channel = FOOD_CHANNEL_ORDER[i];
+            names[i] = FoodData.CHANNELS[channel];
+            if (channel == foodChannel) selected = i;
+        }
+        chooseFoodFilter("食物分類", names, selected, i -> selectFoodChannel(FOOD_CHANNEL_ORDER[i]));
+    }
+
+    private void selectFoodChannel(int channel) {
+        foodChannel = channel;
+        foodGroup = -1;
+        foodBrand = "";
+        visibleFoodCount = FOOD_PAGE_SIZE;
+        renderFoodFilters();
+    }
+
+    private void chooseFoodFilter(String title, String[] names, int selection, java.util.function.IntConsumer select) {
+        hideKeyboard();
+        new AlertDialog.Builder(this).setTitle(title).setNegativeButton("取消", null)
+                .setSingleChoiceItems(names, selection, (dialog, which) -> {
+                    select.accept(which);
+                    dialog.dismiss();
+                }).show();
     }
 
     private Button foodChip(String title, boolean active, Runnable action) {
@@ -804,7 +1094,29 @@ public final class MainActivity extends Activity {
             }
             return;
         }
-        if (request != PHOTO_MEAL_REQUEST || result != RESULT_OK || intent == null || data == null) {
+        if (request == CHAT_MEAL_REQUEST) {
+            if (result == RESULT_OK && intent != null && data != null) {
+                try {
+                    data.refresh();
+                    foods = data.foods();
+                    journalDate = LocalDate.parse(intent.getStringExtra("date"));
+                    open(0);
+                } catch (JSONException | java.time.DateTimeException | NullPointerException invalid) {
+                    toast("無法重新讀取飲食日記。");
+                }
+            }
+            return;
+        }
+        if (request != PHOTO_MEAL_REQUEST || data == null) return;
+        try {
+            data.refresh();
+            foods = data.foods();
+        } catch (JSONException invalid) {
+            toast("無法重新讀取食物資料。");
+            return;
+        }
+        if (result != RESULT_OK || intent == null) {
+            if (tab == 1) show();
             return;
         }
         int meal = intent.getIntExtra("meal", -1);
@@ -847,117 +1159,93 @@ public final class MainActivity extends Activity {
         toast("已加入" + FoodData.MEALS[meal]);
     }
 
+    private boolean inFoodChannel(FoodData.Food food) {
+        if (foodChannel == FoodData.ALL) return true;
+        if (foodChannel == FoodData.FAVORITES) return data.favorite(food);
+        if (foodChannel == FoodData.SNACKS) return food.group == FoodData.SNACK_GROUP;
+        if (foodChannel == FoodData.FRUIT) return food.group == FoodData.FRUIT_GROUP;
+        return foodChannel == food.channel;
+    }
+
     private void renderFoodFilters() {
-        for (int i = 0; i < channelButtons.length; i++) {
-            styleFoodChip(channelButtons[i], i == foodChannel);
-        }
+        foodCategory.setText((foodChannel == FoodData.ALL ? "所有分類" : FoodData.CHANNELS[foodChannel]) + " ▾");
+        foodCategory.setContentDescription("食物分類，" + FoodData.CHANNELS[foodChannel]);
         foodFacets.removeAllViews();
+        Set<String> brands = new LinkedHashSet<>();
+        Set<Integer> groups = new TreeSet<>();
         if (foodChannel != FoodData.ALL && foodChannel != FoodData.FAVORITES && foodChannel != FoodData.CUSTOM) {
-            Set<String> brands = new LinkedHashSet<>();
-            Set<Integer> groups = new TreeSet<>();
             for (FoodData.Food food : foods) {
-                if (food.channel == foodChannel) {
-                    if (!food.brand.isEmpty()) {
-                        brands.add(food.brand);
-                    }
-                    if (foodBrand.isEmpty() || food.brand.equals(foodBrand)) {
-                        groups.add(food.group);
-                    }
+                if (inFoodChannel(food)) {
+                    brands.add(food.brand);
+                    if (foodBrand.isEmpty() || food.brand.equals(foodBrand)) groups.add(food.group);
                 }
             }
-            if (brands.size() > 1) {
-                LinearLayout brandRow = row();
-                addFilterChip(brandRow, "所有品牌", foodBrand.isEmpty(), () -> selectFoodBrand(""));
-                for (String brand : brands) {
-                    addFilterChip(brandRow, brand, foodBrand.equals(brand), () -> selectFoodBrand(brand));
-                }
-                addFoodFacet(brandRow);
+        }
+        if (brands.size() > 1) {
+            List<String> choices = new ArrayList<>(brands);
+            choices.remove("");
+            choices.sort(java.text.Collator.getInstance(Locale.TAIWAN));
+            choices.add(0, "");
+            String[] labels = choices.toArray(new String[0]);
+            labels[0] = "所有店家";
+            Button brand = foodChip((foodBrand.isEmpty() ? "店家" : foodBrand) + " ▾", !foodBrand.isEmpty(),
+                    () -> chooseFoodFilter("店家", labels, choices.indexOf(foodBrand), i -> {
+                        foodBrand = choices.get(i);
+                        foodGroup = -1;
+                        visibleFoodCount = FOOD_PAGE_SIZE;
+                        renderFoodFilters();
+                    }));
+            addFoodControl(foodFacets, brand);
+        }
+        if (groups.size() > 1 || foodBrand.equals("全家")) {
+            List<Integer> choices = new ArrayList<>(groups);
+            choices.add(0, -1);
+            if (foodBrand.equals("全家")) choices.add(1, FAMILY_HEALTH_BOXES);
+            String[] labels = new String[choices.size()];
+            for (int i = 0; i < labels.length; i++) {
+                int group = choices.get(i);
+                labels[i] = group == -1 ? "所有類型"
+                        : group == FAMILY_HEALTH_BOXES ? "健康志向" : FoodData.GROUPS[group];
             }
-            if (groups.size() > 1) {
-                List<Integer> choices = new ArrayList<>(groups);
-                if (foodChannel == FoodData.CONVENIENCE) {
-                    choices.sort((first, second) -> Integer.compare(
-                            first >= 6 ? first - 6 : first + 10, second >= 6 ? second - 6 : second + 10));
-                }
-                choices.add(0, -1);
-                if (foodBrand.equals("全家")) {
-                    choices.add(1, FAMILY_HEALTH_BOXES);
-                }
-                LinearLayout groupRow = row();
-                for (int i = 0; i < choices.size(); i++) {
-                    int group = choices.get(i);
-                    String title = group == -1 ? "所有類型"
-                            : group == FAMILY_HEALTH_BOXES ? "健康志向" : FoodData.GROUPS[group];
-                    Button chip = foodChip(title, foodGroup == group, () -> selectFoodGroup(group));
-                    LinearLayout.LayoutParams slot = new LinearLayout.LayoutParams(0, -2, 1);
-                    slot.setMarginEnd(dp(4));
-                    groupRow.addView(chip, slot);
-                    if ((i + 1) % 4 == 0 || i + 1 == choices.size()) {
-                        add(foodFacets, groupRow, 3);
-                        groupRow = row();
-                    }
-                }
-            }
+            int selected = Math.max(0, choices.indexOf(foodGroup));
+            Button type = foodChip((foodGroup == -1 ? "類型" : labels[selected]) + " ▾", foodGroup != -1,
+                    () -> chooseFoodFilter("食物類型", labels, selected, i -> {
+                        foodGroup = choices.get(i);
+                        visibleFoodCount = FOOD_PAGE_SIZE;
+                        renderFoodFilters();
+                    }));
+            addFoodControl(foodFacets, type);
         }
         renderFoods();
-    }
-
-    private void addFilterChip(LinearLayout row, String title, boolean active, Runnable action) {
-        LinearLayout.LayoutParams slot = new LinearLayout.LayoutParams(-2, -2);
-        slot.setMarginEnd(dp(5));
-        Button chip = foodChip(title, active, action);
-        chip.setPadding(dp(11), dp(4), dp(11), dp(4));
-        row.addView(chip, slot);
-    }
-
-    private void addFoodFacet(LinearLayout choices) {
-        HorizontalScrollView scroll = new HorizontalScrollView(this);
-        scroll.setHorizontalScrollBarEnabled(false);
-        scroll.addView(choices);
-        add(foodFacets, scroll, 3);
-        scroll.post(() -> {
-            for (int i = 0; i < choices.getChildCount(); i++) {
-                View choice = choices.getChildAt(i);
-                if (choice.isSelected()) {
-                    scroll.scrollTo(Math.max(0, choice.getRight() - scroll.getWidth()), 0);
-                    break;
-                }
-            }
-        });
-    }
-
-    private void selectFoodBrand(String brand) {
-        foodBrand = brand;
-        foodGroup = -1;
-        visibleFoodCount = FOOD_PAGE_SIZE;
-        renderFoodFilters();
-    }
-
-    private void selectFoodGroup(int group) {
-        foodGroup = group;
-        visibleFoodCount = FOOD_PAGE_SIZE;
-        renderFoodFilters();
     }
 
     private void renderFoods() {
         foodResults.removeAllViews();
         String query = search.trim();
         String[] terms = FoodData.Food.searchTerms(query);
+        foodShortcuts.setVisibility(query.isEmpty() && foodChannel == FoodData.ALL ? View.VISIBLE : View.GONE);
         List<FoodData.Food> matches = new ArrayList<>();
+        List<List<FoodData.Food>> ranked = new ArrayList<>();
+        if (!query.isEmpty()) for (int i = 0; i < FoodData.SEARCH_RANKS; i++) ranked.add(new ArrayList<>());
         for (FoodData.Food food : foods) {
-            boolean channelMatches = foodChannel == FoodData.ALL || foodChannel == food.channel
-                    || (foodChannel == FoodData.FAVORITES && data.favorite(food));
             boolean groupMatches = foodGroup == -1 || (foodGroup == FAMILY_HEALTH_BOXES
                     ? food.familyHealthBox : food.group == foodGroup);
-            if (channelMatches && (foodBrand.isEmpty() || food.brand.equals(foodBrand))
+            if (inFoodChannel(food) && (foodBrand.isEmpty() || food.brand.equals(foodBrand))
                     && groupMatches && food.matches(terms)) {
-                matches.add(food);
+                if (query.isEmpty()) matches.add(food);
+                else ranked.get(food.searchRank(query, data.favorite(food))).add(food);
             }
         }
+        for (List<FoodData.Food> rank : ranked) matches.addAll(rank);
         if (matches.isEmpty()) {
             String message = foodChannel == FoodData.FAVORITES && query.isEmpty() ? "尚未收藏食物。點食物旁的星號即可加入。"
                     : "找不到符合的食物。可以換個關鍵字，或加入自訂食物。";
-            add(foodResults, label(message, 15, MUTED, false), 13);
+            add(foodResults, label(message, 15, MUTED, false), 8);
+            if (foodChannel != FoodData.ALL) {
+                Button reset = button("在所有分類搜尋", MINT, FOREST);
+                reset.setOnClickListener(view -> selectFoodChannel(FoodData.ALL));
+                add(foodResults, reset, 7);
+            }
             return;
         }
 
@@ -1030,7 +1318,10 @@ public final class MainActivity extends Activity {
         LinearLayout form = form();
         form.addView(label("記錄至 " + journalDate.format(FULL_DATE), 15, MUTED, false));
         Spinner meal = spinner(FoodData.MEALS);
-        meal.setSelection(defaultMeal);
+        int suggested = preferredMealForChannel();
+        if (!mealFromJournal && food.group == FoodData.FRUIT_GROUP) suggested = FoodData.FRUIT_MEAL;
+        if (!mealFromJournal && food.group == FoodData.SNACK_GROUP) suggested = FoodData.SNACK_MEAL;
+        meal.setSelection(suggested);
         appendField(form, "餐別", meal);
         EditText amount = input("例如 0.5", "1", true, 8);
         appendField(form, "食用份數｜1 份 = " + food.serving, amount);
@@ -1070,43 +1361,14 @@ public final class MainActivity extends Activity {
 
     private void customFoodDialog() {
         hideKeyboard();
-        LinearLayout form = form();
-        EditText name = input("例如 我的豆漿", "", false, 70);
-        EditText serving = input("例如 1 杯（300 mL）", "", false, 70);
-        appendField(form, "食物名稱", name);
-        appendField(form, "一份的內容", serving);
-        String[] labels = {"熱量（大卡）", "蛋白質（g）", "碳水化合物（g）", "脂肪（g）"};
-        EditText[] amounts = new EditText[labels.length];
-        for (int i = 0; i < labels.length; i++) {
-            amounts[i] = input("依營養標示輸入每份數值", "", true, 9);
-            appendField(form, labels[i], amounts[i]);
-        }
-
-        AlertDialog dialog = dialog("新增自訂食物", form, "儲存食物");
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
-            if (!required(name) || !required(serving)) {
-                return;
-            }
-            double[] values = new double[amounts.length];
-            for (int i = 0; i < values.length; i++) {
-                Double value = readNumber(amounts[i], 0, i == 0 ? 100000 : 10000, false);
-                if (value == null) {
-                    amounts[i].setError("請輸入有效的非負數值");
-                    amounts[i].requestFocus();
-                    return;
-                }
-                values[i] = value;
-            }
-            FoodData.Nutrients nutrients = new FoodData.Nutrients(values[0], values[1], values[2], values[3]);
-            FoodData.Food food = new FoodData.Food(UUID.randomUUID().toString(), value(name),
-                    value(serving), 4, nutrients);
+        CustomFoodDialog.show(this, "", "儲存食物", food -> {
+            data.refresh();
             data.saveCustomFood(food);
             foods = data.foods();
             foodChannel = FoodData.CUSTOM;
             foodGroup = -1;
             foodBrand = "";
             search = "";
-            dialog.dismiss();
             open(1);
             toast("已儲存自訂食物");
         });
@@ -1237,10 +1499,10 @@ public final class MainActivity extends Activity {
         add(goals, save, 16);
         add(page, goals, 13);
         LinearLayout photoAi = panel(WHITE, LINE);
-        photoAi.addView(heading("拍照 AI", 19));
+        photoAi.addView(heading("AI 服務", 19));
         TextView status = label(photoAiStatus(), 14, MUTED, false);
         add(photoAi, status, 5);
-        Button configure = button("設定辨識服務", MINT, FOREST);
+        Button configure = button("設定 AI 服務", MINT, FOREST);
         configure.setOnClickListener(view -> PhotoAiSettings.edit(this, () -> status.setText(photoAiStatus())));
         add(photoAi, configure, 10);
         add(page, photoAi, 13);
@@ -1445,8 +1707,8 @@ public final class MainActivity extends Activity {
     }
 
     private String photoAiStatus() {
-        return PhotoAiSettings.isConfigured(this) ? "辨識服務已設定，可用照片辨識食材。"
-                : "離線辨識可直接使用。設定辨識服務後，可辨識整張餐點照片。";
+        return PhotoAiSettings.isConfigured(this) ? "可用於拍照辨識、飲食助理與菜單規劃。"
+                : "設定後可使用整餐拍照辨識、飲食助理與菜單規劃。";
     }
 
     private interface DateAction {
@@ -1520,15 +1782,6 @@ public final class MainActivity extends Activity {
 
     private static String value(EditText field) {
         return field.getText().toString().trim();
-    }
-
-    private static boolean required(EditText field) {
-        if (value(field).isEmpty()) {
-            field.setError("此欄必填");
-            field.requestFocus();
-            return false;
-        }
-        return true;
     }
 
     private static Double readNumber(EditText input, double minimum, double maximum, boolean optional) {
