@@ -1,13 +1,26 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.foodlife.android"
-    android:versionCode="13" android:versionName="2.4.2">
+    android:versionCode="28" android:versionName="2.4.16">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <queries>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+    </queries>
     <application android:allowBackup="false" android:enableOnBackInvokedCallback="false"
         android:usesCleartextTraffic="false"
         android:extractNativeLibs="true" android:label="食刻健康 FoodLife" android:icon="@drawable/foodlife" android:theme="@style/FoodLifeTheme">
         <provider android:name="app.foodlife.MealPhotoProvider"
             android:authorities="app.foodlife.android.meal-photo"
             android:exported="false" android:grantUriPermissions="true" />
+        <provider android:name="app.foodlife.DailyReportShareProvider"
+            android:authorities="app.foodlife.android.daily-report"
+            android:exported="false" android:grantUriPermissions="true" />
+        <activity android:name="app.foodlife.MealPlanActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name="app.foodlife.MealChatActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name="app.foodlife.MealPhotoActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name="app.foodlife.MainActivity" android:exported="true"

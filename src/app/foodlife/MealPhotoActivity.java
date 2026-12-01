@@ -71,6 +71,8 @@ public final class MealPhotoActivity extends Activity {
     private final ExecutorService cloudWorker = Executors.newSingleThreadExecutor();
     private final List<Portion> portions = new ArrayList<>();
     private Map<String, Ingredients.Item> ingredients;
+    private FoodData foodData;
+    private MealPhotoAi.Analysis lastAnalysis;
     private List<FoodData.Food> mealCatalog = Collections.emptyList();
     private FoodData.Food wholeMeal;
     private String wholeMealPortions = "1";
@@ -103,8 +105,8 @@ public final class MealPhotoActivity extends Activity {
         int meal = getIntent().getIntExtra("meal", 0);
         ingredients = Ingredients.load(this);
         try {
-            mealCatalog = new FoodData(this).foods();
-            mealCatalog.removeIf(food -> food.channel == FoodData.INGREDIENTS);
+            foodData = new FoodData(this);
+            reloadMealCatalog();
         } catch (org.json.JSONException invalid) {
             // The bundled per-gram ingredient flow remains available.
         }
@@ -194,7 +196,10 @@ public final class MealPhotoActivity extends Activity {
         manual.setOnClickListener(view -> chooseIngredient());
         add(body, manual, 9);
         Button mealSearch = button("搜尋整份餐點", MINT, FOREST);
-        mealSearch.setOnClickListener(view -> chooseWholeMeal(dishName.getText().toString().trim()));
+        mealSearch.setOnClickListener(view -> {
+            String query = dishName.getText().toString().trim();
+            chooseWholeMeal(query.isEmpty() && lastAnalysis != null ? lastAnalysis.mealName : query);
+        });
         add(body, mealSearch, 6);
         add(body, text("要加入的餐別", 14, INK, true), 11);
         meals = new Spinner(this);
@@ -274,6 +279,7 @@ public final class MealPhotoActivity extends Activity {
     private void loadImage(Uri uri, int selection) {
         int token = ++sequence;
         image = null;
+        lastAnalysis = null;
         updateCloudButton();
         cloudResults.removeAllViews();
         regions.removeAllViews();
@@ -424,7 +430,8 @@ public final class MealPhotoActivity extends Activity {
         Bitmap photo = image;
         if (photo == null || cloudBusy) return;
         if (!PhotoAiSettings.isConfigured(this)) {
-            PhotoAiSettings.edit(this, () -> {});
+            PhotoAiSettings.edit(this, "AI 服務設定",
+                    "確認送出後，照片會交給你設定的辨識服務。離線辨識可直接使用。", () -> {});
             return;
         }
         String correction = dishName.getText().toString().trim();
@@ -438,6 +445,7 @@ public final class MealPhotoActivity extends Activity {
     private void startCloud(Bitmap photo, String correction) {
         if (photo != image || cloudBusy) return;
         cloudBusy = true;
+        lastAnalysis = null;
         dishName.clearFocus();
         ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE))
                 .hideSoftInputFromWindow(dishName.getWindowToken(), 0);
@@ -490,6 +498,7 @@ public final class MealPhotoActivity extends Activity {
 
     private void displayCloud(MealPhotoAi.Analysis analysis) {
         cloudResults.removeAllViews();
+        lastAnalysis = analysis;
         LinearLayout overview = column();
         overview.setBackground(round(MINT));
         overview.setPadding(dp(12), dp(9), dp(12), dp(11));
@@ -514,10 +523,30 @@ public final class MealPhotoActivity extends Activity {
         TextView previewTotal = text("", 15, FOREST, true);
         add(overview, previewTotal, 7);
         add(overview, text("份量依照片估算。請核對食材及份量。", 13, MUTED, false), 4);
-        List<FoodData.Food> nearbyMeals = findWholeMeals(analysis.mealName);
+        List<FoodData.Food> nearbyMeals = findWholeMeals(analysis.mealName, false);
+        FoodData.Food matched = preferredMeal(analysis, nearbyMeals);
         Button whole = button("用整份餐點估算", FOREST, Color.WHITE);
-        if (!nearbyMeals.isEmpty()) {
-            add(overview, text("整餐候選 · " + nearbyMeals.get(0).name, 14, INK, false), 7);
+        if (matched != null) {
+            add(overview, text("已找到營養參考 · " + matched.name, 14, INK, true), 7);
+            add(overview, text(matched.serving + " · " + nutritionText(matched.nutrients), 13, MUTED, false), 3);
+            if (wholeMeal == null && portions.isEmpty()) {
+                wholeMeal = matched;
+                wholeMealPortions = "1";
+                renderPortions();
+            }
+        } else {
+            if (!nearbyMeals.isEmpty()) {
+                add(overview, text("整餐候選 · " + nearbyMeals.get(0).name, 14, INK, false), 7);
+            }
+            if (analysis.mealEstimate != null && !analysis.mealName.isEmpty()) {
+                add(overview, text("AI 整餐估算 · " + analysis.mealEstimate.serving, 14, INK, true), 7);
+                add(overview, text(nutritionText(analysis.mealEstimate.nutrients), 13, MUTED, false), 3);
+                Button useEstimate = button("核對並選用估算", WHITE, FOREST);
+                useEstimate.setEnabled(foodData != null);
+                useEstimate.setOnClickListener(view -> createMealFromPhoto(
+                        analysis.mealName, analysis.mealEstimate, null));
+                add(overview, useEstimate, 4);
+            }
         }
         whole.setOnClickListener(view -> chooseWholeMeal(analysis.mealName));
         add(overview, whole, 8);
@@ -607,20 +636,48 @@ public final class MealPhotoActivity extends Activity {
         add(cloudResults, apply, 6);
     }
 
-    private List<FoodData.Food> findWholeMeals(String text) {
+    private static String nutritionText(FoodData.Nutrients facts) {
+        return format(facts.calories) + " 大卡 · 蛋白質 " + format(facts.protein) + " g · 碳水 "
+                + format(facts.carbs) + " g · 脂肪 " + format(facts.fat) + " g";
+    }
+
+    private static FoodData.Food preferredMeal(MealPhotoAi.Analysis analysis, List<FoodData.Food> candidates) {
+        if (analysis.identification == MealPhotoAi.Identification.UNCERTAIN) return null;
+        String query = mealSearchName(analysis.mealName);
+        if (query.isEmpty()) return null;
+        String[] terms = FoodData.Food.searchTerms(analysis.mealName);
+        FoodData.Food closeMatch = null;
+        for (FoodData.Food candidate : candidates) {
+            int rank = mealSearchRank(candidate, query, terms);
+            if (rank == 0) return candidate;
+            if (closeMatch == null && candidate.brand.isEmpty() && candidate.channel != FoodData.CUSTOM
+                    && query.length() >= 4 && mealSearchName(candidate.name).length() <= query.length() + 3
+                    && rank < 200) closeMatch = candidate;
+        }
+        return closeMatch;
+    }
+
+    private void reloadMealCatalog() {
+        mealCatalog = foodData.foods();
+        mealCatalog.removeIf(food -> food.channel == FoodData.INGREDIENTS);
+    }
+
+    private List<FoodData.Food> findWholeMeals(String text, boolean onlyCustom) {
         String query = mealSearchName(text);
         List<FoodData.Food> matches = new ArrayList<>();
-        if (query.isEmpty()) return matches;
+        if (query.isEmpty() && !onlyCustom) return matches;
         String[] terms = FoodData.Food.searchTerms(text);
         Map<FoodData.Food, Integer> ranks = new HashMap<>();
         for (FoodData.Food food : mealCatalog) {
-            int rank = mealSearchRank(food, query, terms);
+            if (onlyCustom && food.channel != FoodData.CUSTOM) continue;
+            int rank = query.isEmpty() ? 0 : mealSearchRank(food, query, terms);
             if (rank != Integer.MAX_VALUE) {
                 matches.add(food);
                 ranks.put(food, rank);
             }
         }
-        matches.sort(Comparator.comparingInt(ranks::get));
+        matches.sort(Comparator.comparing((FoodData.Food food) -> food.channel != FoodData.CUSTOM)
+                .thenComparingInt(ranks::get));
         return matches;
     }
 
@@ -654,34 +711,44 @@ public final class MealPhotoActivity extends Activity {
         query.setHint("例如 咖哩豬排飯");
         query.setFilters(new InputFilter[] {new InputFilter.LengthFilter(80)});
         add(form, query, 5);
+        CheckBox customOnly = new CheckBox(this);
+        customOnly.setText("我的自訂食物");
+        customOnly.setTextColor(INK);
+        add(form, customOnly, 2);
         LinearLayout matches = column();
         ScrollView results = new ScrollView(this);
         results.addView(matches);
-        form.addView(results, new LinearLayout.LayoutParams(-1, dp(265)));
+        form.addView(results, new LinearLayout.LayoutParams(-1, dp(220)));
         AlertDialog dialog = new AlertDialog.Builder(this).setTitle("搜尋整份餐點")
-                .setView(form).setNegativeButton("取消", null).show();
+                .setView(form).setNegativeButton("取消", null).setNeutralButton("新增自訂食物", null).show();
+        Button create = dialog.getButton(AlertDialog.BUTTON_NEUTRAL);
+        create.setEnabled(foodData != null);
+        create.setOnClickListener(view -> {
+            String term = query.getText().toString().trim();
+            String name = term.isEmpty() ? initial : term;
+            MealPhotoAi.MealEstimate estimate = lastAnalysis != null
+                    && mealSearchName(name).equals(mealSearchName(lastAnalysis.mealName))
+                    ? lastAnalysis.mealEstimate : null;
+            createMealFromPhoto(name, estimate, dialog);
+        });
         Runnable refresh = () -> {
             matches.removeAllViews();
             String term = query.getText().toString().trim();
-            List<FoodData.Food> options = findWholeMeals(term);
+            List<FoodData.Food> options = findWholeMeals(term, customOnly.isChecked());
             if (options.isEmpty()) {
-                add(matches, text(term.isEmpty() ? "輸入菜名或關鍵字。" : "找不到相近餐點，試試較短的關鍵字。",
-                        14, MUTED, false), 5);
+                String empty = customOnly.isChecked() ? "這裡沒有符合的自訂食物。可新增一筆。"
+                        : term.isEmpty() ? "輸入菜名或關鍵字，也可以查看自己的自訂食物。"
+                        : "找不到相近餐點。可改搜尋條件或新增自訂食物。";
+                add(matches, text(empty, 14, MUTED, false), 5);
                 return;
             }
             for (int i = 0; i < Math.min(24, options.size()); i++) {
                 FoodData.Food food = options.get(i);
-                String title = food.brand.isEmpty() ? food.name : food.name + " · " + food.brand;
+                String brand = food.channel == FoodData.CUSTOM ? "自訂" : food.brand;
+                String title = brand.isEmpty() ? food.name : food.name + " · " + brand;
                 Button pick = button(title + "\n" + food.serving + " · " + format(food.nutrients.calories) + " 大卡",
                         WHITE, FOREST);
-                pick.setOnClickListener(view -> {
-                    if (wholeMeal == null || !wholeMeal.id.equals(food.id)) wholeMealPortions = "1";
-                    wholeMeal = food;
-                    dialog.dismiss();
-                    renderPortions();
-                    selected.post(() -> selected.requestRectangleOnScreen(
-                            new Rect(0, 0, selected.getWidth(), Math.min(selected.getHeight(), dp(220))), true));
-                });
+                pick.setOnClickListener(view -> selectWholeMeal(food, dialog));
                 add(matches, pick, 4);
             }
             if (options.size() > 24) add(matches, text("請縮小搜尋範圍，查看更多相符結果。", 13, MUTED, false), 5);
@@ -689,7 +756,32 @@ public final class MealPhotoActivity extends Activity {
         query.setText(initial);
         query.setSelection(query.length());
         change(query, refresh);
+        String[] previousQuery = {initial};
+        customOnly.setOnCheckedChangeListener((view, checked) -> {
+            if (checked) previousQuery[0] = query.getText().toString();
+            query.setText(checked ? "" : previousQuery[0]);
+            query.setSelection(query.length());
+        });
         refresh.run();
+    }
+
+    private void createMealFromPhoto(String name, MealPhotoAi.MealEstimate estimate, AlertDialog picker) {
+        CustomFoodDialog.show(this, name, "儲存並選用", estimate, food -> {
+            foodData.refresh();
+            foodData.saveCustomFood(food);
+            reloadMealCatalog();
+            selectWholeMeal(food, picker);
+            toast("已儲存並選用自訂食物");
+        });
+    }
+
+    private void selectWholeMeal(FoodData.Food food, AlertDialog dialog) {
+        if (wholeMeal == null || !wholeMeal.id.equals(food.id)) wholeMealPortions = "1";
+        wholeMeal = food;
+        if (dialog != null) dialog.dismiss();
+        renderPortions();
+        selected.post(() -> selected.requestRectangleOnScreen(
+                new Rect(0, 0, selected.getWidth(), Math.min(selected.getHeight(), dp(220))), true));
     }
 
     private void renderWholeMeal() {
