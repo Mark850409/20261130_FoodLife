@@ -147,7 +147,7 @@ public final class MealPhotoActivity extends Activity {
         dishName.setHint("指定菜名（選填），例如 榨菜肉絲麵");
         dishName.setVisibility(View.GONE);
         add(body, dishName, 5);
-        cloud = button("雲端 AI 拆解食材", FOREST, Color.WHITE);
+        cloud = button("LiteLLM 拆解食材", FOREST, Color.WHITE);
         cloud.setVisibility(View.GONE);
         cloud.setOnClickListener(view -> confirmCloud());
         add(body, cloud, 6);
@@ -369,7 +369,7 @@ public final class MealPhotoActivity extends Activity {
         dishName.setVisibility(cloud.getVisibility());
         dishName.setEnabled(!cloudBusy);
         cloud.setEnabled(!cloudBusy);
-        cloud.setText(cloudBusy ? "雲端 AI 辨識中…" : "雲端 AI 拆解食材");
+        cloud.setText(cloudBusy ? "LiteLLM 辨識中…" : "LiteLLM 拆解食材");
     }
 
     private void confirmCloud() {
@@ -381,8 +381,8 @@ public final class MealPhotoActivity extends Activity {
         }
         String correction = dishName.getText().toString().trim();
         String upload = correction.isEmpty() ? "這張照片" : "這張照片和指定菜名「" + correction + "」";
-        new AlertDialog.Builder(this).setTitle("上傳照片給 Gemini？")
-                .setMessage("將送出" + upload + "供 Gemini 詳細辨識及估算份量。使用量計入你的 Google 專案額度，費用依方案而定。")
+        new AlertDialog.Builder(this).setTitle("送出照片給 LiteLLM？")
+                .setMessage("將送出" + upload + "到你設定的 LiteLLM 伺服器，辨識食材及估算份量。")
                 .setNegativeButton("取消", null)
                 .setPositiveButton("上傳並辨識", (dialog, which) -> startCloud(photo, correction)).show();
     }
@@ -394,27 +394,27 @@ public final class MealPhotoActivity extends Activity {
         ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE))
                 .hideSoftInputFromWindow(dishName.getWindowToken(), 0);
         updateCloudButton();
-        showCloudMessage("Gemini 正在檢查照片中的食材線索，可能需要一些時間…");
+        showCloudMessage("LiteLLM 正在檢查照片中的食材…");
         cloudWorker.execute(() -> {
-            String key;
+            PhotoAiSettings.Config config;
             try {
-                key = PhotoAiSettings.read(this);
+                config = PhotoAiSettings.read(this);
             } catch (java.security.GeneralSecurityException | IOException | RuntimeException error) {
                 finishCloud(photo, null, "無法讀取金鑰，請到拍照 AI 設定重新儲存。");
                 return;
             }
-            if (key == null) {
-                finishCloud(photo, null, "請先設定 Gemini API 金鑰。");
+            if (config == null) {
+                finishCloud(photo, null, "請先設定 LiteLLM 伺服器和金鑰。");
                 return;
             }
             try {
-                finishCloud(photo, MealPhotoAi.recognize(photo, correction, key, ingredients), null);
+                finishCloud(photo, MealPhotoAi.recognize(photo, correction, config, ingredients), null);
             } catch (MealPhotoAi.ServiceError error) {
                 finishCloud(photo, null, error.displayMessage());
             } catch (java.net.SocketTimeoutException error) {
-                finishCloud(photo, null, "等待 Gemini 回應逾時，請稍後重試。");
+                finishCloud(photo, null, "等待 LiteLLM 回應逾時，請稍後重試。");
             } catch (IOException error) {
-                finishCloud(photo, null, "無法完成雲端連線，請稍後重試或使用離線辨識。");
+                finishCloud(photo, null, "無法連上 LiteLLM，請確認伺服器網址和網路，或使用離線辨識。");
             } catch (org.json.JSONException | RuntimeException error) {
                 finishCloud(photo, null, "這次沒有取得可用的辨識結果，請換個角度重拍或手動搜尋。");
             }

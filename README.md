@@ -1,6 +1,6 @@
 # 食刻健康 FoodLife 2.4.2
 
-這是 FoodLife 原生 Android 專案的 2.4.2 版。支援 Android 8.0 以上。包含飲食日記、餐點搜尋與收藏、體重紀錄、折線報表、Excel 匯出，以及離線和 Gemini 雲端拍照辨識。
+這是 FoodLife 原生 Android 專案的 2.4.2 版。支援 Android 8.0 以上。包含飲食日記、餐點搜尋與收藏、體重紀錄、折線報表、Excel 匯出，以及離線和 LiteLLM 拍照辨識。
 
 ## 手機安裝
 
@@ -8,7 +8,7 @@
 
 [FoodLife Android 下載頁](https://chatgpt.com/space/page_6097f122cad8819195933c25a11efc97)
 
-離線辨識可直接使用。使用雲端辨識時，在 App 的「設定 → 拍照 AI」填入自己的 Gemini API 金鑰。每張照片會在確認上傳後送給 Gemini。
+離線辨識可直接使用。使用伺服器辨識時，在 App 的「設定 → 拍照 AI」填入 LiteLLM 的 HTTPS 網址、支援圖片與 JSON Schema 的模型名稱，以及有權使用該模型的 LiteLLM API 金鑰。每張照片會在確認後送到你設定的伺服器。
 
 ## 專案內容
 
@@ -30,7 +30,7 @@ bash build.sh
 
 腳本會建置 ARM64 與 ARM32 版本，輸出 `build/FoodLife-local.apk`。需要 x86_64 模擬器版本時，可執行 `FOODLIFE_ABIS=x86_64 bash build.sh`。
 
-本機建置使用腳本在 `build/` 產生的本機測試憑證，適合在測試手機或模擬器安裝。原有 FoodLife 的更新請使用下載頁提供的已簽署 APK。壓縮檔含 App 內建資料與模型，個人的飲食紀錄、Gemini 金鑰和原版簽署私鑰都留在原處。
+本機建置使用腳本在 `build/` 產生的本機測試憑證，適合在測試手機或模擬器安裝。原有 FoodLife 的更新請使用下載頁提供的已簽署 APK。壓縮檔含 App 內建資料與模型，個人的飲食紀錄、LiteLLM 金鑰和原版簽署私鑰都留在原處。
 
 ## 資料來源
 
