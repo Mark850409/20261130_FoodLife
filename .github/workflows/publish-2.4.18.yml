@@ -1,0 +1,53 @@
+name: Publish FoodLife 2.4.18
+on:
+  push:
+    branches: [foodlife/publish-2.4.18]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify the signed preview and publish the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=FoodLife-2.4.18-preview.apk
+          : > "$apk"
+          while IFS= read -r blob; do
+            gh api "repos/$GITHUB_REPOSITORY/git/blobs/$blob" --jq .content | base64 --decode >> "$apk"
+          done <<'FOODLIFE_APK_BLOBS'
+          35996bca45437bf99334242729851b5b8c1ddccc
+          1d8464f66b04136aca3528381b94c3a2a7a04f60
+          3d67b23245868ae80ca2104cef11f012dc01ba2d
+          1ec734096b9e6be04d48772f7645e66459d6ea7f
+          91289d170bcaead66b949bb8065a1a9e26b397ff
+          eadd76a592d0a04a38d0d2b2a5f3cd6c58c48e9e
+          93f1f792db50ca7599b90b1f4808ada13915262c
+          17438937b549eb1e3ae07c4a95f867fe4796ae93
+          a2baf9410b6fd928815344523160054335361c3a
+          247830844745bd367679cbfcbd37d86e046acaa6
+          630247c9c3c60b6100d3da6e2a1591a9611cf4c4
+          91688c68aa335d40dd32f3e20fee8570a3743acc
+          c04ef9567f8cd735e8d62e651c82f35e92587385
+          c20b634b0f1ae96a8c3f3a29d3d5153bd738144b
+          79eeb59688142a3db12e192d85482cb7cce5134d
+          206388d3e4225ce8b5146e1e12dd159160632aee
+          9c5e27b3d1b039ae6c26012802201a7a80684b4f
+          8f3830040961c347a0ce1395ec811e38607bffd0
+          FOODLIFE_APK_BLOBS
+          printf '%s  %s\n' 3b5ea9b00f48213be9dce3496e9e21123596699b4229d70f4996ccb2b36b91a3 "$apk" | sha256sum --check -
+          test "$(stat -c '%s' "$apk")" = 9221440
+          cat > release-notes.md <<'NOTES'
+          ## FoodLife 2.4.18
+
+          - 體重目標和紀錄整合到設定。
+          - AI 菜單只從底部頁籤進入，並與其他分頁共用導覽樣式。
+          - AI 飲食助理採用聊天氣泡、固定輸入區與可勾選的確認清單。
+
+          Assets 內含已簽署的 Android 測試版 APK，可覆蓋安裝同系列的 2.4.17 測試版。
+          NOTES
+          gh release create v2.4.18 "$apk" --repo "$GITHUB_REPOSITORY" --target ae9b9eb40bed56e21c969f5d751cca8963027b62 --title 'FoodLife 2.4.18' --notes-file release-notes.md
