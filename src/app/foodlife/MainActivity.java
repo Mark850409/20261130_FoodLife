@@ -70,14 +70,16 @@ public final class MainActivity extends Activity {
     private static final int RUST = 0xff9c392e;
     private static final int AMBER = 0xffffedc2;
     private static final int AMBER_INK = 0xff704a0a;
-    private static final String[] TABS = {"日記", "找食物", "體重", "設定", "報表"};
-    private static final int[] TAB_ORDER = {0, 1, 4, 2, 3};
+    static final int MENU_TAB = 2;
+    static final String[] TABS = {"日記", "找食物", "AI 菜單", "設定", "報表"};
+    static final int[] TAB_ORDER = {0, 1, MENU_TAB, 4, 3};
     private static final String[] REPORT_PRESETS = {"本週", "本月", "近 7 天", "近 30 天"};
     private static final DateTimeFormatter REPORT_DATE = DateTimeFormatter.ofPattern("yyyy/M/d", Locale.TAIWAN);
     private static final int FOOD_PAGE_SIZE = 20;
     private static final int FAMILY_HEALTH_BOXES = -2;
     private static final int PHOTO_MEAL_REQUEST = 410;
     private static final int CHAT_MEAL_REQUEST = 412;
+    private static final int MENU_TAB_REQUEST = 413;
     private static final int EXPORT_REPORT_REQUEST = 411;
     private static final int[] FOOD_CHANNEL_ORDER = {FoodData.ALL, FoodData.DRINK_SHOPS, FoodData.NIGHT_MARKET,
             FoodData.FAST_FOOD, FoodData.STIR_FRY, FoodData.BENTO, FoodData.SNACKS, FoodData.FRUIT, FoodData.TAIWAN,
@@ -124,6 +126,7 @@ public final class MainActivity extends Activity {
     private TextView exportFeedback;
     private String search = "";
     private LinearLayout foodResults;
+    private LinearLayout weightContent;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -143,6 +146,7 @@ public final class MainActivity extends Activity {
         dailyReportDate = lastToday;
         if (state != null) {
             tab = state.getInt("tab");
+            if (tab == MENU_TAB) tab = 3;
             defaultMeal = state.getInt("meal");
             foodChannel = state.getInt("foodChannel", FoodData.ALL);
             mealFromJournal = state.getBoolean("mealFromJournal");
@@ -214,8 +218,19 @@ public final class MainActivity extends Activity {
 
     private void open(int next) {
         hideKeyboard();
+        if (next == MENU_TAB) {
+            Intent menu = mealPlanIntent(journalDate).putExtra(MealPlanActivity.EXTRA_FROM_TAB, true);
+            startActivityForResult(menu, MENU_TAB_REQUEST);
+            return;
+        }
         tab = next;
         show();
+    }
+
+    private Intent mealPlanIntent(LocalDate date) {
+        return new Intent(this, MealPlanActivity.class)
+                .putExtra(MealPlanActivity.EXTRA_DATE, date.toString())
+                .putExtra(MealPlanActivity.EXTRA_GOAL, data.caloriesGoal());
     }
 
     @Override public Object onRetainNonConfigurationInstance() {
@@ -233,6 +248,7 @@ public final class MainActivity extends Activity {
         exportFeedback = null;
         shareReportButton = null;
         shareReportProgress = null;
+        weightContent = null;
         LinearLayout root = column();
         root.setBackgroundColor(PAPER);
         root.setFocusableInTouchMode(true);
@@ -288,8 +304,6 @@ public final class MainActivity extends Activity {
             journal(page);
         } else if (tab == 1) {
             findFood(page);
-        } else if (tab == 2) {
-            weight(page);
         } else if (tab == 4) {
             report(page);
         } else {
@@ -357,9 +371,7 @@ public final class MainActivity extends Activity {
         add(page, shareReportProgress, 5);
         updateDailyShareUi();
         Button plan = button("AI 菜單規劃", MINT, FOREST);
-        plan.setOnClickListener(view -> startActivity(new Intent(this, MealPlanActivity.class)
-                .putExtra(MealPlanActivity.EXTRA_DATE, dailyReportDate.toString())
-                .putExtra(MealPlanActivity.EXTRA_GOAL, data.caloriesGoal())));
+        plan.setOnClickListener(view -> startActivity(mealPlanIntent(dailyReportDate)));
         add(page, plan, 8);
     }
 
@@ -1094,6 +1106,16 @@ public final class MainActivity extends Activity {
             }
             return;
         }
+        if (request == MENU_TAB_REQUEST) {
+            if (result == RESULT_OK && intent != null) {
+                int destination = intent.getIntExtra(MealPlanActivity.EXTRA_DESTINATION, -1);
+                if (destination >= 0 && destination < TABS.length && destination != MENU_TAB) {
+                    if (destination == 1) mealFromJournal = false;
+                    open(destination);
+                }
+            }
+            return;
+        }
         if (request == CHAT_MEAL_REQUEST) {
             if (result == RESULT_OK && intent != null && data != null) {
                 try {
@@ -1374,9 +1396,12 @@ public final class MainActivity extends Activity {
         });
     }
 
-    private void weight(LinearLayout page) {
+    private void renderWeight() {
+        if (weightContent == null) return;
+        LinearLayout page = weightContent;
+        page.removeAllViews();
         LinearLayout title = row();
-        title.addView(heading("體重紀錄", 27), new LinearLayout.LayoutParams(0, -2, 1));
+        title.addView(heading("體重紀錄", 19), new LinearLayout.LayoutParams(0, -2, 1));
         Button enter = button("＋ 記體重", FOREST, Color.WHITE);
         enter.setOnClickListener(view -> weightDialog(LocalDate.now()));
         title.addView(enter);
@@ -1401,9 +1426,10 @@ public final class MainActivity extends Activity {
         add(summary, label(number(latest) + " kg", 34, Color.WHITE, true), 4);
         add(summary, label("較首次紀錄 " + signed(latest - start) + " kg", 15, CITRUS, false), 6);
         if (target > 0) {
-            String distance = latest <= target ? "已達體重目標 " + number(target) + " kg"
-                    : "距離目標 " + number(latest - target) + " kg（目標 " + number(target) + " kg）";
-            add(summary, label(distance, 15, CITRUS, false), 5);
+            double difference = latest - target;
+            String status = difference == 0 ? "已達目標 " + number(target) + " kg"
+                    : "較目標 " + signed(difference) + " kg（目標 " + number(target) + " kg）";
+            add(summary, label(status, 15, CITRUS, false), 5);
         }
         add(page, summary, 14);
 
@@ -1444,7 +1470,7 @@ public final class MainActivity extends Activity {
             }
             data.saveWeight(selected[0].toString(), weight);
             dialog.dismiss();
-            show();
+            renderWeight();
             toast("已儲存體重");
         });
         if (data.weights().has(inputDate.toString())) {
@@ -1454,7 +1480,7 @@ public final class MainActivity extends Activity {
                     .setPositiveButton("刪除", (confirmation, which) -> {
                         data.removeWeight(inputDate.toString());
                         dialog.dismiss();
-                        show();
+                        renderWeight();
                     }).show());
             add(form, remove, 7);
         }
@@ -1468,7 +1494,7 @@ public final class MainActivity extends Activity {
     private void settings(LinearLayout page) {
         add(page, heading("設定", 27), 3);
         LinearLayout goals = panel(WHITE, LINE);
-        goals.addView(heading("目標", 19));
+        goals.addView(heading("目標與體重", 21));
         add(goals, label("目標可留空，之後也能更改。", 14, MUTED, false), 5);
         EditText calories = input("未設定", data.caloriesGoal() > 0 ? String.valueOf(data.caloriesGoal()) : "", true, 6);
         calories.setInputType(InputType.TYPE_CLASS_NUMBER);
@@ -1494,9 +1520,19 @@ public final class MainActivity extends Activity {
             data.saveGoals(kcal.intValue(), weight);
             hideKeyboard();
             save.requestFocus();
+            renderWeight();
             toast("已儲存目標");
         });
         add(goals, save, 16);
+        View divider = new View(this);
+        divider.setBackgroundColor(LINE);
+        LinearLayout.LayoutParams spacing = new LinearLayout.LayoutParams(-1, dp(1));
+        spacing.topMargin = dp(17);
+        spacing.bottomMargin = dp(12);
+        goals.addView(divider, spacing);
+        weightContent = column();
+        goals.addView(weightContent);
+        renderWeight();
         add(page, goals, 13);
         LinearLayout photoAi = panel(WHITE, LINE);
         photoAi.addView(heading("AI 服務", 19));
