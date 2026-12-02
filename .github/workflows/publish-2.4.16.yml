@@ -1,25 +1,44 @@
-name: Publish FoodLife 2.4.16
+name: Attach signed FoodLife 2.4.16 preview
 on:
   push:
     branches: [foodlife/publish-2.4.16]
 permissions:
   contents: write
 jobs:
-  release:
+  upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Publish the reviewed source version
+      - name: Verify and attach the original signed APK
+        shell: bash
         run: |
-          cat > release-notes.md <<'NOTES'
-          ## FoodLife 2.4.16
-
-          - 重整找食物，支援品牌與類型篩選，新增 80 筆營養資料。
-          - 點心與水果在搜尋、日記、報表及 Excel 各自顯示。
-          - 整合日報圖片分享、AI 飲食助理與語音輸入，以及依食物庫搭配的三餐菜單。
-
-          此標籤對應 PR #2 的 2.4.16 原始碼。測試版 APK 已透過原有的 Google Drive 資料夾另行提供。
-          NOTES
-          gh release create v2.4.16 --repo Mark850409/20261130_FoodLife --target f28558dd4d9ce6fb1e6526c0e6463847f3fb8a90 --title 'FoodLife 2.4.16' --notes-file release-notes.md
+          set -euo pipefail
+          apk=FoodLife-2.4.16-preview.apk
+          : > "$apk"
+          while read -r blob; do
+            gh api "repos/$GITHUB_REPOSITORY/git/blobs/$blob" --jq .content | base64 --decode >> "$apk"
+          done <<'FOODLIFE_APK_BLOBS'
+          2d62b09c61ccb0d540153afdbc520b6d97531a89
+          0734456023345bf65235383c60e777f578cd5603
+          38ba6eca30f22ad37960ecae3778849448cf9492
+          748478b6786d2e79de18658cbd3bccbaf53d174f
+          11a7d16c1361c0e707f671dfc51a8d9c69f58fba
+          73bf49e792610382420d0dc9ee44a38693bb41e1
+          90a84e48903dc3efae78748f8eadfa894f7c6e99
+          b2b390e063c1184fd98965516f2ef1c94db28c7e
+          6821d8fa4e45c72fa19f7365d1832c8a1e93eaaf
+          3360ae69c5609c320403e9b54f963262bd01db96
+          8fcd72569cfc6c4f4ccd2d143cf15e725c11b52a
+          fe49ce91ded387d9d7ba355b51a69a7c99d539f5
+          f6dcf36b9147a782ce2ee80e5ac99c724eeaca61
+          c33759950bc9bf8aed2db538d5814e06807f195a
+          1cc76c5039d03385c7b4066f1c6f134e0694f036
+          3689715cdae4b5bbdba5a11a3f9ad4a85304cf6c
+          6c8637c8449ce5cc7932c02fca892c988efa7b4a
+          e85f48c06da9a209392b08d054cb3fad49b50e6f
+          FOODLIFE_APK_BLOBS
+          printf '%s  %s\n' d33efeacf1aab07156053144a53304c992eef69e947402d0f51aa2c3b9c2dcc2 "$apk" | sha256sum --check -
+          test "$(stat -c '%s' "$apk")" = 9217344
+          gh release upload v2.4.16 "$apk" --repo "$GITHUB_REPOSITORY"
