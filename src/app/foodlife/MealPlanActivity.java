@@ -39,6 +39,7 @@ import java.util.concurrent.Executors;
 public final class MealPlanActivity extends Activity {
     static final String EXTRA_DATE = "date";
     static final String EXTRA_GOAL = "goal";
+    static final String EXTRA_DESTINATION = "destination";
     static final String STORAGE = "meal_plan_reports";
     private static final int PAPER = 0xfff4f7f1, WHITE = 0xfffcfcf8, FOREST = 0xff175c49;
     private static final int INK = 0xff183229, MUTED = 0xff4d6259, MINT = 0xffe4eee6;
@@ -75,11 +76,16 @@ public final class MealPlanActivity extends Activity {
         page.setPadding(dp(16), dp(10), dp(16), dp(20));
         page.setFocusableInTouchMode(true);
         scroll.addView(page);
-        setContentView(scroll);
+        LinearLayout root = column();
+        root.setBackgroundColor(PAPER);
+        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        MainActivity.addNavigation(root, MainActivity.MENU_TAB, destination -> {
+            if (destination == MainActivity.MENU_TAB) return;
+            setResult(RESULT_OK, new Intent().putExtra(EXTRA_DESTINATION, destination));
+            finish();
+        });
+        setContentView(root);
 
-        Button back = button("‹ 返回", false);
-        back.setOnClickListener(view -> finish());
-        page.addView(back, new LinearLayout.LayoutParams(-2, -2));
         add(page, label("AI 菜單規劃", 25, INK, true), 5);
         add(page, label(date.format(DAY), 15, MUTED, false), 2);
 

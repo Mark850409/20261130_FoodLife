@@ -3,7 +3,11 @@ package app.foodlife;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -11,7 +15,11 @@ import android.speech.RecognitionListener;
 import android.speech.SpeechRecognizer;
 import android.speech.RecognizerIntent;
 import android.speech.tts.TextToSpeech;
+import android.text.Editable;
 import android.text.InputFilter;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.view.Gravity;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
@@ -30,6 +38,7 @@ import java.io.IOException;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -42,6 +51,8 @@ public final class MealChatActivity extends Activity {
     private static final int MIC_PERMISSION = 602;
     private static final Locale TRADITIONAL_CHINESE = Locale.TAIWAN;
     private static final int PAPER = 0xfff4f7f1, DARK = 0xff175c49, INK = 0xff183229, MINT = 0xffe4eee6;
+    private static final int WHITE = 0xfffcfcf8, MUTED = 0xff52665b, LINE = 0xffd8e4da;
+    private static final DateTimeFormatter DISPLAY_DATE = DateTimeFormatter.ofPattern("M/d（E）", TRADITIONAL_CHINESE);
 
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private JSONArray history = new JSONArray();
@@ -94,49 +105,84 @@ public final class MealChatActivity extends Activity {
             return;
         }
         LinearLayout root = column();
-        root.setPadding(dp(15), dp(8), dp(15), dp(8));
         root.setBackgroundColor(PAPER);
         root.setFocusableInTouchMode(true);
         LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.setPadding(dp(12), dp(8), dp(12), dp(8));
         Button back = button("‹ 返回");
         back.setOnClickListener(view -> finish());
-        top.addView(back);
-        TextView title = label("AI 飲食助理", 22, INK);
-        title.setPadding(dp(10), dp(8), 0, 0);
-        top.addView(title);
+        top.addView(back, new LinearLayout.LayoutParams(-2, dp(44)));
+        LinearLayout title = column();
+        title.setPadding(dp(10), 0, dp(4), 0);
+        title.addView(heading("AI 飲食助理", 20));
+        title.addView(label(journalDate.format(DISPLAY_DATE) + " 的日記", 12, MUTED));
+        top.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        read = button("朗讀回覆");
+        read.setTextSize(12);
+        read.setOnClickListener(view -> speakLatest());
+        top.addView(read, new LinearLayout.LayoutParams(-2, dp(44)));
         root.addView(top);
+        addDivider(root);
 
         scroll = new ScrollView(this);
-        conversation = column();
+        scroll.setClipToPadding(false);
         scroll.setFillViewport(true);
+        conversation = column();
+        conversation.setPadding(dp(16), dp(15), dp(16), dp(15));
         scroll.addView(conversation);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+
+        addDivider(root);
+        LinearLayout composer = column();
+        composer.setBackgroundColor(WHITE);
+        composer.setPadding(dp(14), dp(8), dp(14), dp(10));
         progress = new LoadingStatus(this, "正在整理飲食紀錄…", DARK);
-        root.addView(progress);
+        composer.addView(progress);
         confirm = button("確認加入日記");
-        confirm.setTextColor(Color.WHITE);
-        confirm.setBackgroundTintList(android.content.res.ColorStateList.valueOf(DARK));
-        root.addView(confirm, new LinearLayout.LayoutParams(-1, -2));
+        applyPrimaryStyle(confirm);
+        add(composer, confirm, 0);
 
         input = new EditText(this);
-        input.setHint("例如 早餐喝無糖豆漿 1 杯，午餐吃雞肉飯半碗");
+        input.setHint("輸入餐點、份量和餐別…");
         input.setContentDescription("輸入飲食訊息");
+        input.setTextColor(INK);
+        input.setHintTextColor(MUTED);
+        input.setTextSize(16);
+        input.setPadding(dp(13), dp(10), dp(13), dp(10));
+        input.setMinimumHeight(dp(48));
+        input.setBackground(surface(PAPER, LINE, 17));
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         input.setMaxLines(4);
         input.setFilters(new InputFilter[] {new InputFilter.LengthFilter(1600)});
         if (state != null) input.setText(state.getString("input", ""));
-        root.addView(input, new LinearLayout.LayoutParams(-1, -2));
+        add(composer, input, 5);
         voiceStatus = label("", 13, DARK);
         voiceStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        root.addView(voiceStatus);
+        add(composer, voiceStatus, 5);
         showVoiceStatus(state == null ? "" : state.getString("voiceStatus", ""));
 
         LinearLayout actions = new LinearLayout(this);
-        voice = action(actions, "語音輸入", this::openVoiceInput);
-        read = action(actions, "朗讀回覆", () -> speakLatest());
-        send = action(actions, "送出", () -> sendMessage());
-        send.setTextColor(Color.WHITE);
-        send.setBackgroundTintList(android.content.res.ColorStateList.valueOf(DARK));
-        root.addView(actions);
+        actions.setGravity(Gravity.CENTER_VERTICAL);
+        voice = button("語音輸入");
+        voice.setOnClickListener(view -> openVoiceInput());
+        actions.addView(voice, new LinearLayout.LayoutParams(-2, dp(44)));
+        actions.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+        send = button("送出");
+        send.setMinWidth(dp(82));
+        applyPrimaryStyle(send);
+        send.setOnClickListener(view -> sendMessage());
+        actions.addView(send, new LinearLayout.LayoutParams(-2, dp(44)));
+        add(composer, actions, 7);
+        root.addView(composer);
+
+        input.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence value, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence value, int start, int before, int count) {
+                updateInputControls();
+            }
+            @Override public void afterTextChanged(Editable value) {}
+        });
         setContentView(root);
         root.requestFocus();
         update();
@@ -215,14 +261,16 @@ public final class MealChatActivity extends Activity {
         conversation.removeAllViews();
         confirm.setVisibility(View.GONE);
         confirm.setOnClickListener(null);
-        addText("說出或輸入吃了什麼、餐別和份量。確認清單後會加入日記。", INK);
+        if (history.length() == 0 && pending.isEmpty() && sending.isEmpty() && savedDate == null) {
+            showWelcome();
+        }
         for (int i = 0; i < history.length(); i++) {
             JSONObject turn = history.optJSONObject(i);
             if (turn == null) continue;
             boolean user = "user".equals(turn.optString("role"));
-            addText((user ? "你 · " : "助理 · ") + turn.optString("content"), user ? DARK : INK);
+            addBubble(turn.optString("content"), user);
         }
-        if (!sending.isEmpty()) addText("你 · " + sending, DARK);
+        if (!sending.isEmpty()) addBubble(sending, true);
         if (!notice.isEmpty()) addText(notice, DARK);
         if (savedDate != null && pending.isEmpty() && sending.isEmpty()) {
             Button diary = button("查看已儲存的日記");
@@ -237,18 +285,20 @@ public final class MealChatActivity extends Activity {
             }
         }
         updateInputControls();
-        scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
+        scroll.post(() -> scroll.scrollTo(0, conversation.getHeight()));
     }
 
     private void updateInputControls() {
         boolean idle = sending.isEmpty();
         boolean voiceBusy = recognizer != null || systemVoicePending;
         progress.setVisibility(idle ? View.GONE : View.VISIBLE);
-        send.setEnabled(idle && !voiceBusy);
+        send.setEnabled(idle && !voiceBusy && !input.getText().toString().trim().isEmpty());
+        send.setAlpha(send.isEnabled() ? 1f : 0.46f);
         voice.setEnabled(idle && !systemVoicePending);
         voice.setText(recognizer == null ? "語音輸入" : "取消聆聽");
         input.setEnabled(idle && !voiceBusy);
-        read.setEnabled(idle && !voiceBusy && !latestReply.isEmpty());
+        read.setVisibility(latestReply.isEmpty() ? View.GONE : View.VISIBLE);
+        read.setEnabled(idle && !voiceBusy);
         if (confirm.getVisibility() == View.VISIBLE) confirm.setEnabled(idle && !voiceBusy);
     }
 
@@ -262,7 +312,9 @@ public final class MealChatActivity extends Activity {
         List<FoodData.DiaryDraft> drafts = new ArrayList<>();
         List<CheckBox> choices = new ArrayList<>();
         int skipped = answer.skipped;
-        if (!answer.items.isEmpty()) addText("待確認的飲食紀錄", DARK);
+        LinearLayout draftCard = column();
+        draftCard.setPadding(dp(13), dp(12), dp(13), dp(12));
+        draftCard.setBackground(surface(WHITE, LINE, 17));
         for (MealChatAi.Item item : answer.items) {
             FoodData.DiaryDraft draft = item.resolve(foods, ingredients);
             if (draft == null) {
@@ -271,16 +323,23 @@ public final class MealChatActivity extends Activity {
             }
             CheckBox check = new CheckBox(this);
             check.setTextColor(INK);
+            check.setTextSize(14);
+            check.setMinHeight(dp(56));
+            check.setButtonTintList(ColorStateList.valueOf(DARK));
+            check.setPadding(0, dp(4), 0, dp(4));
             check.setChecked(true);
-            check.setText(item.date + " · " + FoodData.MEALS[item.meal] + " · " + draft.food.name
-                    + "\n" + item.caption + " · "
+            check.setText(draft.food.name + " · " + FoodData.MEALS[item.meal]
+                    + "\n" + item.date + " · " + item.caption + " · "
                     + number(draft.food.nutrients.calories * draft.portions) + " 大卡 · " + draft.food.sourceNote);
-            conversation.addView(check);
+            if (draftCard.getChildCount() > 0) addDivider(draftCard);
+            draftCard.addView(check);
             drafts.add(draft);
             choices.add(check);
         }
         if (skipped > 0) addText("有 " + skipped + " 項未能整理，可補充品名、份量或餐別後重試。", INK);
         if (!drafts.isEmpty()) {
+            draftCard.addView(heading("確認飲食清單", 17), 0);
+            add(conversation, draftCard, 11);
             addText("尚未寫入日記。核對後請點下方「確認加入日記」。", INK);
             confirm.setVisibility(View.VISIBLE);
             confirm.setEnabled(sending.isEmpty());
@@ -533,11 +592,36 @@ public final class MealChatActivity extends Activity {
 
     private boolean closed() { return isDestroyed() || isFinishing(); }
 
-    private Button action(LinearLayout parent, String title, Runnable run) {
-        Button button = button(title);
-        button.setOnClickListener(view -> run.run());
-        parent.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
-        return button;
+    private void showWelcome() {
+        LinearLayout welcome = column();
+        welcome.setPadding(dp(16), dp(14), dp(16), dp(14));
+        welcome.setBackground(surface(WHITE, LINE, 18));
+        welcome.addView(heading("今天吃了什麼？", 22));
+        add(welcome, label("用語音或文字告訴我餐點和份量，我會整理成可確認的日記清單。", 14, MUTED), 6);
+        Button example = button("早餐喝了 1 杯無糖豆漿");
+        example.setOnClickListener(view -> {
+            input.setText(example.getText());
+            input.setSelection(input.length());
+            input.requestFocus();
+        });
+        add(welcome, example, 11);
+        add(conversation, welcome, 0);
+    }
+
+    private void addBubble(String message, boolean user) {
+        LinearLayout row = new LinearLayout(this);
+        TextView bubble = label(message, 16, user ? Color.WHITE : INK);
+        bubble.setContentDescription((user ? "你：" : "助理：") + message);
+        bubble.setPadding(dp(13), dp(10), dp(13), dp(10));
+        bubble.setLineSpacing(dp(2), 1f);
+        bubble.setBackground(surface(user ? DARK : WHITE, user ? Color.TRANSPARENT : LINE, 17));
+        View margin = new View(this);
+        LinearLayout.LayoutParams gap = new LinearLayout.LayoutParams(0, 1, 0.12f);
+        LinearLayout.LayoutParams content = new LinearLayout.LayoutParams(0, -2, 0.88f);
+        if (user) row.addView(margin, gap);
+        row.addView(bubble, content);
+        if (!user) row.addView(margin, gap);
+        add(conversation, row, 8);
     }
 
     private Button button(String title) {
@@ -545,7 +629,28 @@ public final class MealChatActivity extends Activity {
         button.setText(title);
         button.setAllCaps(false);
         button.setTextColor(DARK);
+        button.setTextSize(14);
+        button.setPadding(dp(12), 0, dp(12), 0);
+        button.setBackground(touch(MINT));
+        button.setStateListAnimator(null);
         return button;
+    }
+
+    private void applyPrimaryStyle(Button button) {
+        button.setTextColor(Color.WHITE);
+        button.setBackground(touch(DARK));
+    }
+
+    private RippleDrawable touch(int color) {
+        return new RippleDrawable(ColorStateList.valueOf(0x30000000), surface(color, Color.TRANSPARENT, 13), null);
+    }
+
+    private GradientDrawable surface(int fill, int stroke, int radius) {
+        GradientDrawable view = new GradientDrawable();
+        view.setColor(fill);
+        view.setCornerRadius(dp(radius));
+        if (stroke != Color.TRANSPARENT) view.setStroke(dp(1), stroke);
+        return view;
     }
 
     private LinearLayout column() {
@@ -562,11 +667,29 @@ public final class MealChatActivity extends Activity {
         return view;
     }
 
+    private TextView heading(String title, int size) {
+        TextView heading = label(title, size, INK);
+        heading.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        return heading;
+    }
+
     private void addText(String message, int color) {
-        TextView text = label(message, 15, color);
-        text.setPadding(dp(8), dp(7), dp(8), dp(7));
-        if (color == DARK) text.setBackgroundColor(MINT);
-        conversation.addView(text);
+        TextView text = label(message, 13, color == DARK ? DARK : MUTED);
+        text.setPadding(dp(10), dp(8), dp(10), dp(8));
+        text.setBackground(surface(MINT, Color.TRANSPARENT, 11));
+        add(conversation, text, 8);
+    }
+
+    private void addDivider(LinearLayout parent) {
+        View line = new View(this);
+        line.setBackgroundColor(LINE);
+        parent.addView(line, new LinearLayout.LayoutParams(-1, dp(1)));
+    }
+
+    private void add(LinearLayout parent, View child, int topMargin) {
+        LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(-1, -2);
+        layout.topMargin = dp(topMargin);
+        parent.addView(child, layout);
     }
 
     private int dp(int size) { return Math.round(size * getResources().getDisplayMetrics().density); }
