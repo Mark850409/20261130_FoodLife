@@ -56,6 +56,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.Locale;
+import java.util.function.IntConsumer;
 
 public final class MainActivity extends Activity {
     private static final int PAPER = 0xfff4f7f1;
@@ -71,8 +72,8 @@ public final class MainActivity extends Activity {
     private static final int AMBER = 0xffffedc2;
     private static final int AMBER_INK = 0xff704a0a;
     static final int MENU_TAB = 2;
-    static final String[] TABS = {"日記", "找食物", "AI 菜單", "設定", "報表"};
-    static final int[] TAB_ORDER = {0, 1, MENU_TAB, 4, 3};
+    private static final String[] TABS = {"日記", "找食物", "AI 菜單", "設定", "報表"};
+    private static final int[] TAB_ORDER = {0, 1, MENU_TAB, 4, 3};
     private static final String[] REPORT_PRESETS = {"本週", "本月", "近 7 天", "近 30 天"};
     private static final DateTimeFormatter REPORT_DATE = DateTimeFormatter.ofPattern("yyyy/M/d", Locale.TAIWAN);
     private static final int FOOD_PAGE_SIZE = 20;
@@ -219,18 +220,14 @@ public final class MainActivity extends Activity {
     private void open(int next) {
         hideKeyboard();
         if (next == MENU_TAB) {
-            Intent menu = mealPlanIntent(journalDate).putExtra(MealPlanActivity.EXTRA_FROM_TAB, true);
+            Intent menu = new Intent(this, MealPlanActivity.class)
+                    .putExtra(MealPlanActivity.EXTRA_DATE, journalDate.toString())
+                    .putExtra(MealPlanActivity.EXTRA_GOAL, data.caloriesGoal());
             startActivityForResult(menu, MENU_TAB_REQUEST);
             return;
         }
         tab = next;
         show();
-    }
-
-    private Intent mealPlanIntent(LocalDate date) {
-        return new Intent(this, MealPlanActivity.class)
-                .putExtra(MealPlanActivity.EXTRA_DATE, date.toString())
-                .putExtra(MealPlanActivity.EXTRA_GOAL, data.caloriesGoal());
     }
 
     @Override public Object onRetainNonConfigurationInstance() {
@@ -283,23 +280,10 @@ public final class MainActivity extends Activity {
         scroll.addView(outer);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
-        View topBorder = new View(this);
-        topBorder.setBackgroundColor(LINE);
-        root.addView(topBorder, new LinearLayout.LayoutParams(-1, dp(1)));
-        LinearLayout nav = row();
-        nav.setPadding(dp(8), dp(6), dp(8), dp(6));
-        nav.setBackgroundColor(WHITE);
-        for (int i : TAB_ORDER) {
-            int destination = i;
-            Button button = button(TABS[i], i == tab ? MINT : WHITE, i == tab ? FOREST : MUTED);
-            button.setSelected(i == tab);
-            button.setOnClickListener(view -> {
-                if (destination == 1) mealFromJournal = false;
-                open(destination);
-            });
-            nav.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
-        }
-        root.addView(nav);
+        addNavigation(root, tab, destination -> {
+            if (destination == 1) mealFromJournal = false;
+            open(destination);
+        });
         if (tab == 0) {
             journal(page);
         } else if (tab == 1) {
@@ -311,6 +295,26 @@ public final class MainActivity extends Activity {
         }
         setContentView(root);
         root.requestFocus();
+    }
+
+    static void addNavigation(LinearLayout root, int selected, IntConsumer onSelect) {
+        Context context = root.getContext();
+        View border = new View(context);
+        border.setBackgroundColor(LINE);
+        root.addView(border, new LinearLayout.LayoutParams(-1, dp(context, 1)));
+        LinearLayout tabs = new LinearLayout(context);
+        tabs.setGravity(Gravity.CENTER_VERTICAL);
+        tabs.setBaselineAligned(false);
+        tabs.setPadding(dp(context, 8), dp(context, 6), dp(context, 8), dp(context, 6));
+        tabs.setBackgroundColor(WHITE);
+        for (int destination : TAB_ORDER) {
+            boolean active = destination == selected;
+            Button tab = button(context, TABS[destination], active ? MINT : WHITE, active ? FOREST : MUTED);
+            tab.setSelected(active);
+            tab.setOnClickListener(view -> onSelect.accept(destination));
+            tabs.addView(tab, new LinearLayout.LayoutParams(0, -2, 1));
+        }
+        root.addView(tabs);
     }
 
     private void report(LinearLayout page) {
@@ -370,9 +374,6 @@ public final class MainActivity extends Activity {
         shareReportProgress = new LoadingStatus(this, "正在製作日報圖片…", FOREST);
         add(page, shareReportProgress, 5);
         updateDailyShareUi();
-        Button plan = button("AI 菜單規劃", MINT, FOREST);
-        plan.setOnClickListener(view -> startActivity(mealPlanIntent(dailyReportDate)));
-        add(page, plan, 8);
     }
 
     private void showDailyReport(LocalDate date) {
@@ -1879,7 +1880,11 @@ public final class MainActivity extends Activity {
     }
 
     private Button button(String value, int background, int foreground) {
-        Button button = new Button(this);
+        return button(this, value, background, foreground);
+    }
+
+    private static Button button(Context context, String value, int background, int foreground) {
+        Button button = new Button(context);
         button.setText(value);
         button.setAllCaps(false);
         button.setTextColor(foreground);
@@ -1887,10 +1892,10 @@ public final class MainActivity extends Activity {
         button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         button.setMinWidth(0);
         button.setMinimumWidth(0);
-        button.setMinimumHeight(dp(48));
-        button.setPadding(dp(9), dp(6), dp(9), dp(6));
+        button.setMinimumHeight(dp(context, 48));
+        button.setPadding(dp(context, 9), dp(context, 6), dp(context, 9), dp(context, 6));
         button.setStateListAnimator(null);
-        button.setBackground(touch(background, 14));
+        button.setBackground(touch(context, background, 14));
         return button;
     }
 
@@ -1914,22 +1919,34 @@ public final class MainActivity extends Activity {
     }
 
     private GradientDrawable shape(int color, int radius, int border) {
+        return shape(this, color, radius, border);
+    }
+
+    private static GradientDrawable shape(Context context, int color, int radius, int border) {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(color);
-        drawable.setCornerRadius(dp(radius));
+        drawable.setCornerRadius(dp(context, radius));
         if (border != Color.TRANSPARENT) {
-            drawable.setStroke(dp(1), border);
+            drawable.setStroke(dp(context, 1), border);
         }
         return drawable;
     }
 
     private RippleDrawable touch(int color, int radius) {
-        return new RippleDrawable(ColorStateList.valueOf(0x334d876d), shape(color, radius, Color.TRANSPARENT),
-                shape(Color.WHITE, radius, Color.TRANSPARENT));
+        return touch(this, color, radius);
+    }
+
+    private static RippleDrawable touch(Context context, int color, int radius) {
+        return new RippleDrawable(ColorStateList.valueOf(0x334d876d), shape(context, color, radius, Color.TRANSPARENT),
+                shape(context, Color.WHITE, radius, Color.TRANSPARENT));
     }
 
     private int dp(int value) {
-        return Math.round(value * getResources().getDisplayMetrics().density);
+        return dp(this, value);
+    }
+
+    private static int dp(Context context, int value) {
+        return Math.round(value * context.getResources().getDisplayMetrics().density);
     }
 
     private void hideKeyboard() {

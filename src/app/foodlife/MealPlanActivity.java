@@ -39,7 +39,6 @@ import java.util.concurrent.Executors;
 public final class MealPlanActivity extends Activity {
     static final String EXTRA_DATE = "date";
     static final String EXTRA_GOAL = "goal";
-    static final String EXTRA_FROM_TAB = "from_menu_tab";
     static final String EXTRA_DESTINATION = "destination";
     static final String STORAGE = "meal_plan_reports";
     private static final int PAPER = 0xfff4f7f1, WHITE = 0xfffcfcf8, FOREST = 0xff175c49;
@@ -80,13 +79,13 @@ public final class MealPlanActivity extends Activity {
         LinearLayout root = column();
         root.setBackgroundColor(PAPER);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-        boolean fromTab = getIntent().getBooleanExtra(EXTRA_FROM_TAB, false);
-        if (fromTab) addNavigation(root);
+        MainActivity.addNavigation(root, MainActivity.MENU_TAB, destination -> {
+            if (destination == MainActivity.MENU_TAB) return;
+            setResult(RESULT_OK, new Intent().putExtra(EXTRA_DESTINATION, destination));
+            finish();
+        });
         setContentView(root);
 
-        Button back = button("‹ 返回", false);
-        back.setOnClickListener(view -> finish());
-        if (!fromTab) page.addView(back, new LinearLayout.LayoutParams(-2, -2));
         add(page, label("AI 菜單規劃", 25, INK, true), 5);
         add(page, label(date.format(DAY), 15, MUTED, false), 2);
 
@@ -140,30 +139,6 @@ public final class MealPlanActivity extends Activity {
             setStatus(savedState.getBoolean("generating") ? "規劃已中斷，可再次產生菜單。" : savedState.getString("status", ""));
         }
         page.requestFocus();
-    }
-
-    private void addNavigation(LinearLayout root) {
-        View border = new View(this);
-        border.setBackgroundColor(0xffd8e4da);
-        root.addView(border, new LinearLayout.LayoutParams(-1, dp(1)));
-        LinearLayout tabs = new LinearLayout(this);
-        tabs.setPadding(dp(8), dp(6), dp(8), dp(6));
-        tabs.setBackgroundColor(WHITE);
-        for (int destination : MainActivity.TAB_ORDER) {
-            boolean current = destination == MainActivity.MENU_TAB;
-            Button tab = button(MainActivity.TABS[destination], current);
-            tab.setSelected(current);
-            tab.setTextSize(13);
-            tab.setPadding(0, 0, 0, 0);
-            if (!current) tab.setBackgroundTintList(ColorStateList.valueOf(WHITE));
-            tab.setOnClickListener(view -> {
-                if (current) return;
-                setResult(RESULT_OK, new Intent().putExtra(EXTRA_DESTINATION, destination));
-                finish();
-            });
-            tabs.addView(tab, new LinearLayout.LayoutParams(0, dp(48), 1));
-        }
-        root.addView(tabs);
     }
 
     private void addMealOptions(LinearLayout form, int meal) {
