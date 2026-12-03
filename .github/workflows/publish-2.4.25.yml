@@ -1,0 +1,52 @@
+name: Publish FoodLife 2.4.25
+on:
+  push:
+    branches: [foodlife/publish-2.4.25]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify the signed preview and publish the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=FoodLife-2.4.25-preview.apk
+          : > "$apk"
+          while IFS= read -r blob; do
+            gh api "repos/$GITHUB_REPOSITORY/git/blobs/$blob" --jq .content | base64 --decode >> "$apk"
+          done <<'FOODLIFE_APK_BLOBS'
+          b13a9c4278984556b29ab7fa6cfcd13991f9c97f
+          e9bba181d43d54872587f2e011a14082ed96b336
+          015271d98638be5e6d09a57e6698cb0d3166d211
+          3b84690d99922373ae218c5d70b1a1cb4723ac0e
+          0234e10621489c4e5126b6baed585bf73e18abb4
+          0d989e219fbf529b3baefe6780608b96d7bc4a60
+          c233ce71f665d8203d061e7a7d29607ab6911254
+          27c797837347b7e3326d62e33c681c18115e63c7
+          5f770f6fe9d293bbfd18b45a882463d31ca98fb0
+          b164b24b6a667ef89cf436ae5f7abcde8248faef
+          49fc647d2697fe9a385885b82ca40380f9307d49
+          76eb4ce0cc392f1160e13425629e006679e91323
+          d4910788e81f7e480756de606c5e6c4732ec3b43
+          28b63a6f98dd74a9b1dbacb96ff695acc1f98acb
+          5104749f32f210fb6dc5729db774723c7d5ef3dd
+          d7fb199a0e64e4113e1aa49810124f2117f7b524
+          fd32d8d919794726d9dbf4e0ef8bd3dc848e542f
+          62150d60936e26157dde622fc27ab4faa9d91314
+          FOODLIFE_APK_BLOBS
+          printf '%s  %s\n' eb079c3d675642e8669b2bebc03771465bda0bae8f7762683f5f1e1c58fc5ac1 "$apk" | sha256sum --check -
+          test "$(stat -c '%s' "$apk")" = 9233728
+          cat > release-notes.md <<'NOTES'
+          ## FoodLife 2.4.25
+
+          - 日報依當日實測體重估算蛋白質，並依每日熱量目標換算碳水與脂肪。
+          - 「今日體重」與「目標體重」分開記錄。日報與分享圖片標明估算採用的體重。
+
+          Assets 附上已簽署的 Android 測試版 APK，可覆蓋同系列 2.4.24 測試版。
+          NOTES
+          gh release create v2.4.25 "$apk" --repo "$GITHUB_REPOSITORY" --target c2fe601e2ead191459b45332cb068db504f309a4 --title 'FoodLife 2.4.25' --notes-file release-notes.md
