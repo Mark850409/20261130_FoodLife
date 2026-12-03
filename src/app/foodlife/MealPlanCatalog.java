@@ -43,7 +43,10 @@ final class MealPlanCatalog {
             int score = preferred ? 12 : 0;
             if (data.favorite(food)) score += 2;
             if (previous.contains(food.id)) score -= 3;
-            if (food.channel == FoodData.INGREDIENTS && COMMON.matcher(food.name).find()) score += random.nextInt(3);
+            if (food.channel == FoodData.INGREDIENTS) {
+                if (COMMON.matcher(food.name).find()) score += random.nextInt(3);
+                if (MarketFoods.group(food) >= 0) score += 2;
+            }
             if (meal == 0 && breakfast(food)) score++;
             choices.add(new Choice(food, preferred, score));
         }
@@ -57,14 +60,31 @@ final class MealPlanCatalog {
         add(choices, selected, ids, names, choice -> choice.preferred, 10);
         add(choices, selected, ids, names, choice -> choice.food.channel == FoodData.CUSTOM, 8);
         if (style == Style.ANY || style == Style.TAKEOUT) {
-            int mains = style == Style.ANY ? 7 : 12;
-            add(choices, selected, ids, names, choice -> takeoutMain(choice.food, meal), mains);
-            add(choices, selected, ids, names, choice -> takeoutSide(choice.food), 5);
+            add(choices, selected, ids, names, choice -> takeoutMain(choice.food, meal), 24);
+            if (meal != 0) {
+                add(choices, selected, ids, names, choice -> takeoutMain(choice.food, meal)
+                        && choice.food.nutrients.calories >= 550, 14);
+            }
+            Set<String> stores = new java.util.LinkedHashSet<>();
+            for (Choice choice : selected) {
+                if (takeoutMain(choice.food, meal) || (choice.preferred && !MealPlanRules.ingredient(choice.food))) {
+                    stores.add(choice.food.brand);
+                }
+            }
+            for (String store : stores) {
+                for (MealPlanRules.Role role : MealPlanRules.Role.values()) {
+                    if (role == MealPlanRules.Role.MAIN || role == MealPlanRules.Role.OIL) continue;
+                    add(choices, selected, ids, names, choice -> choice.food.brand.equals(store)
+                            && takeoutSide(choice.food) && MealPlanRules.role(choice.food) == role, 3);
+                }
+            }
+            add(choices, selected, ids, names, choice -> choice.food.channel == FoodData.FRUIT, 5);
         }
         if (style == Style.ANY || style == Style.HOME) {
-            for (int group = 1; group <= 4; group++) {
-                int category = group;
-                add(choices, selected, ids, names, choice -> ingredientGroup(choice.food) == category, group == 4 ? 2 : 4);
+            for (MealPlanRules.Role role : MealPlanRules.Role.values()) {
+                if (role == MealPlanRules.Role.SIDE || role == MealPlanRules.Role.DRINK) continue;
+                add(choices, selected, ids, names, choice -> MealPlanRules.ingredient(choice.food)
+                        && MealPlanRules.role(choice.food) == role, role == MealPlanRules.Role.OIL ? 2 : 6);
             }
         }
         if (selected.isEmpty()) add(choices, selected, ids, names, choice -> true, 10);
@@ -72,6 +92,8 @@ final class MealPlanCatalog {
     }
 
     private static boolean eligible(FoodData.Food food, Style style) {
+        if (MealPlanRules.ingredient(food) && MealPlanRules.role(food) == MealPlanRules.Role.MAIN
+                && MarketFoods.group(food) < 0 && food.name.matches(".*(粉末|粉$|澱粉|麵粉|玉米粉|粉漿|爆米花|洋芋片|薯條|甘藷球|蒟蒻粉).*")) return false;
         if (food.id.isEmpty() || food.serving.isEmpty() || !Double.isFinite(food.nutrients.calories)
                 || food.nutrients.calories < 0 || food.nutrients.calories > MealPlanAi.MAX_GOAL) return false;
         switch (style) {
@@ -96,30 +118,20 @@ final class MealPlanCatalog {
         return food.channel == FoodData.BREAKFAST || food.group == 0 || food.group == 6 || food.group == 7;
     }
 
-    private static boolean takeoutMain(FoodData.Food food, int meal) {
+    static boolean takeoutMain(FoodData.Food food, int meal) {
         if (food.channel == FoodData.INGREDIENTS || food.channel == FoodData.CUSTOM) return false;
-        if (meal == 0) return breakfast(food) && food.group != 3 && food.group != 5 && food.group != 2;
-        return food.group == FoodData.FAST_FOOD_MAIN_GROUP || food.group == 1 || food.group == 6 || food.group == 8 || food.group == 9
+        if (MealPlanRules.role(food) != MealPlanRules.Role.MAIN) return false;
+        if (meal == 0) return breakfast(food) || food.group == FoodData.SNACK_GROUP;
+        if (food.channel == FoodData.BREAKFAST && food.name.contains("+")) return false;
+        if (food.group == 2 && food.nutrients.calories >= 300) return true;
+        return food.group == FoodData.FAST_FOOD_MAIN_GROUP || food.group == FoodData.PIZZA_GROUP || food.group == 1 || food.group == 6 || food.group == 8 || food.group == 9
                 || food.group == 10 || food.group == 11 || food.group == 12;
     }
 
     private static boolean takeoutSide(FoodData.Food food) {
         return food.channel != FoodData.INGREDIENTS && food.channel != FoodData.CUSTOM
-                && (food.group == 2 || food.group == 3 || food.group == FoodData.SNACK_GROUP
+                && (MealPlanRules.role(food) == MealPlanRules.Role.DRINK || food.group == 2 || food.group == FoodData.SNACK_GROUP
                         || food.group == FoodData.FRUIT_GROUP || food.group == 13 || food.group == FoodData.STIR_FRY_GROUP);
-    }
-
-    private static int ingredientGroup(FoodData.Food food) {
-        if (food.channel != FoodData.INGREDIENTS) return 0;
-        if (!food.id.startsWith("tfda-")) return 1;
-        switch (food.id.charAt(5)) {
-            case 'A': case 'B': return 1;
-            case 'H': case 'I': case 'J': case 'K': return 2;
-            case 'D': case 'E': case 'F': case 'G': return 3;
-            case 'M': return 4;
-            case 'R': return food.name.contains("豆腐") ? 2 : 0;
-            default: return 0;
-        }
     }
 
     private static void add(List<Choice> choices, List<Choice> result, Set<String> ids, Set<String> names,

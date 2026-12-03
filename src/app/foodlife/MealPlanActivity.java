@@ -272,6 +272,8 @@ public final class MealPlanActivity extends Activity {
                 });
             } catch (MealPhotoAi.ServiceError error) {
                 fail(error.displayMenuMessage());
+            } catch (MealPlanSelection.MenuCombinationException error) {
+                fail(error.getMessage() + "。可調整該餐的用餐方式、關鍵字或飲食偏好後再試一次。");
             } catch (IOException | JSONException | GeneralSecurityException | RuntimeException error) {
                 fail("暫時無法取得完整的三餐菜單。輸入內容已保留，可再試一次。");
             }
@@ -296,6 +298,10 @@ public final class MealPlanActivity extends Activity {
                 add(mealCard, label(foodLine(item), 14, INK, false), 3);
             }
             add(result, mealCard, 6);
+        }
+        if (Math.abs(goal - plan.calories) > MealPlanOptions.tolerance(goal)) {
+            add(result, label("這份搭配與目標相差超過 5%。可調整用餐方式或優先搜尋的品項，再產生一份菜單。",
+                    13, MUTED, false), 6);
         }
         add(result, label(reportNote(plan), 13, MUTED, false), 6);
         Button share = button("分享菜單報告", false);

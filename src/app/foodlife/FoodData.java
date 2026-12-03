@@ -19,8 +19,8 @@ final class FoodData {
     static final String CUSTOM_SOURCE = "自訂營養資料";
     static final String AI_ESTIMATE_SOURCE = "AI 營養估算";
     static final String[] MEALS = {"早餐", "午餐", "晚餐", "點心", "水果"};
-    static final String[] GROUPS = {"早餐主食", "飯麵便當", "小吃配菜", "飲品", "自訂食物", "點心", "飯糰壽司", "三明治", "鮮食便當", "麵食", "沙拉輕食", "水餃", "港點", "湯品", "食材", "水果", "熱炒", "漢堡與主餐"};
-    static final String[] CHANNELS = {"全部", "台灣外食", "連鎖早餐", "超商", "浩克健康餐盒", "已收藏", "自訂", "淡水五花馬", "食材資料", "連鎖飲料店", "夜市小吃", "速食店", "快炒店", "便當店", "點心", "水果"};
+    static final String[] GROUPS = {"早餐主食", "飯麵便當", "小吃配菜", "飲品", "自訂食物", "點心", "飯糰壽司", "三明治", "鮮食便當", "麵食", "沙拉輕食", "水餃", "港點", "湯品", "食材", "水果", "熱炒", "漢堡與主餐", "比薩"};
+    static final String[] CHANNELS = {"全部", "台灣外食", "連鎖早餐", "超商", "浩克健康餐盒", "已收藏", "自訂", "淡水五花馬", "食材資料", "連鎖飲料店", "夜市小吃", "速食店", "快炒店", "便當店", "點心", "水果", "傳統市場"};
     static final int ALL = 0;
     static final int TAIWAN = 1;
     static final int BREAKFAST = 2;
@@ -37,6 +37,7 @@ final class FoodData {
     static final int BENTO = 13;
     static final int SNACKS = 14;
     static final int FRUIT = 15;
+    static final int MARKET = 16;
 
     static final int SNACK_MEAL = 3;
     static final int FRUIT_MEAL = 4;
@@ -45,6 +46,7 @@ final class FoodData {
     static final int FRUIT_GROUP = 15;
     static final int STIR_FRY_GROUP = 16;
     static final int FAST_FOOD_MAIN_GROUP = 17;
+    static final int PIZZA_GROUP = 18;
 
     private static final String[] STARTER_FOODS = {
         "egg-pancake|原味蛋餅|0|1 份（約 105 g）|280|9|30|14",
@@ -185,6 +187,7 @@ final class FoodData {
         private static String searchable(String value) {
             return java.text.Normalizer.normalize(value, java.text.Normalizer.Form.NFKC).toLowerCase(Locale.ROOT)
                     .replace("臺", "台").replace("飯團", "飯糰").replace("鷄", "雞")
+                    .replaceAll("85\\s*[°度]?\\s*c", "85度c").replace("披薩", "比薩")
                     .replace("五十嵐", "50嵐").replace("鹹酥雞", "鹽酥雞").replace("熱炒", "快炒")
                     .replace("晧", "浩").replace("皓克", "浩克");
         }

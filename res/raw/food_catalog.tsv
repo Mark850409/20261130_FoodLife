@@ -1041,3 +1041,61 @@ browse-drink-milksha-pearl	珍珠大正紅茶拿鐵	3	1 杯（大杯、半糖）
 browse-drink-milksha-oolong	琥珀高峰烏龍（無糖）	3	1 杯（大杯、無加料）	5	0	1.2	0	9	迷客夏	店家菜單 · 常見糖冰配方估算	https://www.milksha.com/products.php	無糖烏龍 milksha
 browse-drink-milksha-wintermelon	原鄉冬瓜茶	3	1 杯（大杯）	210	0	52.5	0	9	迷客夏	店家菜單 · 常見糖冰配方估算	https://www.milksha.com/products.php	冬瓜茶 milksha
 browse-trc-pork	排骨便當（列車供應）	8	1 盒	920	33	115	36	13	臺鐵便當	官網熱量 · 三大營養素估算	https://www.railway.gov.tw/tra-tip-web/tip/tip004/tip421/dishes/1925	台鐵排骨 鐵路便當 滷排骨
+browse-85c-4	美式咖啡（冰）	3	1 杯（480 mL）	23.8	1	4.5	0.2	9	85度C	臺北市食材登錄熱量 · 三大營養素估算	https://foodtracer.health.gov.taipei/UniPages/CustPageView?company_id=27617149&fid=9118d458-7424-42da-8b7e-51cfcfe48cf0&itemno=4&mid=f22d992b-96d4-4c16-9bb5-04fbc64d71d8	冰美式 黑咖啡
+browse-85c-10	招牌咖啡（冰）	3	1 杯（480 mL）	322.8	2	47	14.1	9	85度C	臺北市食材登錄熱量 · 三大營養素估算	https://foodtracer.health.gov.taipei/UniPages/CustPageView?company_id=27617149&fid=9118d458-7424-42da-8b7e-51cfcfe48cf0&itemno=10&mid=f22d992b-96d4-4c16-9bb5-04fbc64d71d8	冰招牌
+browse-85c-20	拿鐵咖啡（冰）	3	1 杯（480 mL）	312	10	40	12.4	9	85度C	臺北市食材登錄熱量 · 三大營養素估算	https://foodtracer.health.gov.taipei/UniPages/CustPageView?company_id=27617149&fid=9118d458-7424-42da-8b7e-51cfcfe48cf0&itemno=20&mid=f22d992b-96d4-4c16-9bb5-04fbc64d71d8	冰拿鐵
+browse-85c-210	特濃招牌咖啡（冰）	3	1 杯（660 mL）	412.6	2.5	58	19	9	85度C	臺北市食材登錄熱量 · 三大營養素估算	https://foodtracer.health.gov.taipei/UniPages/CustPageView?company_id=27617149&fid=9118d458-7424-42da-8b7e-51cfcfe48cf0&itemno=210&mid=f22d992b-96d4-4c16-9bb5-04fbc64d71d8	厚招牌咖啡
+browse-85c-211	特濃招牌咖啡（熱）	3	1 杯（660 mL）	405.8	2.5	57	18.6	9	85度C	臺北市食材登錄熱量 · 三大營養素估算	https://foodtracer.health.gov.taipei/UniPages/CustPageView?company_id=27617149&fid=9118d458-7424-42da-8b7e-51cfcfe48cf0&itemno=211&mid=f22d992b-96d4-4c16-9bb5-04fbc64d71d8	厚招牌咖啡
+browse-85c-520	就是海岩咖啡（熱）	3	1 杯（480 mL）	230	3	32	10	9	85度C	臺北市食材登錄熱量 · 三大營養素估算	https://foodtracer.health.gov.taipei/UniPages/CustPageView?company_id=27617149&fid=9118d458-7424-42da-8b7e-51cfcfe48cf0&itemno=520&mid=f22d992b-96d4-4c16-9bb5-04fbc64d71d8	海鹽咖啡 海岩咖啡
+browse-85c-548	就是海岩綠茶（熱）	3	1 杯（480 mL）	284.3	3	45	10.3	9	85度C	臺北市食材登錄熱量 · 三大營養素估算	https://foodtracer.health.gov.taipei/UniPages/CustPageView?company_id=27617149&fid=9118d458-7424-42da-8b7e-51cfcfe48cf0&itemno=548&mid=f22d992b-96d4-4c16-9bb5-04fbc64d71d8	海鹽綠茶 奶蓋綠茶
+browse-85c-35	焦糖瑪奇朵（熱）	3	1 杯（480 mL）	363.1	9	55	11.9	9	85度C	臺北市食材登錄熱量 · 三大營養素估算	https://foodtracer.health.gov.taipei/UniPages/CustPageView?company_id=27617149&fid=9118d458-7424-42da-8b7e-51cfcfe48cf0&itemno=35&mid=f22d992b-96d4-4c16-9bb5-04fbc64d71d8	焦糖咖啡 caramel macchiato
+browse-pizzahut-hawaiian-b	夏威夷比薩（大鬆厚）	18	1 片（90 g）	291	11.4	29.9	13.9	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/bpizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-hawaiian-s	夏威夷比薩（小鬆厚）	18	1 片（72 g）	227	8.4	24.9	10.4	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/spizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-super-hawaiian-b	超級夏威夷比薩（大鬆厚）	18	1 片（88 g）	256	9.2	28.6	11.6	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/bpizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-super-hawaiian-s	超級夏威夷比薩（小鬆厚）	18	1 片（76 g）	221	8.1	24	10.2	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/spizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-supreme-b	超級總匯比薩（大鬆厚）	18	1 片（92 g）	277	10.6	26.5	13.2	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/bpizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-supreme-s	超級總匯比薩（小鬆厚）	18	1 片（75 g）	277	9.9	22.3	13.9	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/spizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-pepperoni-b	雙層美式臘腸比薩（大鬆厚）	18	1 片（80 g）	313	12.9	24.4	18	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/bpizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-pepperoni-s	雙層美式臘腸比薩（小鬆厚）	18	1 片（60 g）	243	9.6	20.3	13.6	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/spizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-veggie-b	彩蔬鮮菇比薩（大鬆厚）	18	1 片（85 g）	227	8.4	26.8	9.6	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/bpizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-veggie-s	彩蔬鮮菇比薩（小鬆厚）	18	1 片（75 g）	195	7.1	23	8.2	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/spizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-teriyaki-b	日式照燒雞比薩（大鬆厚）	18	1 片（76 g）	231	7.6	26.9	10.3	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/bpizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-teriyaki-s	日式照燒雞比薩（小鬆厚）	18	1 片（67 g）	193	6.5	22.5	8.6	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/spizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-four-toppings-b	四小福比薩（大鬆厚）	18	1 片（75 g）	224	7.9	26.2	9.8	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/bpizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-four-toppings-s	四小福比薩（小鬆厚）	18	1 片（67 g）	194	6.9	22	8.7	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/spizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-pineapple-seafood-b	熱帶鳳梨海鮮總匯比薩（大鬆厚）	18	1 片（74 g）	214	6.5	27.3	8.8	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/bpizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-pineapple-seafood-s	熱帶鳳梨海鮮總匯比薩（小鬆厚）	18	1 片（62 g）	184	5.6	22.7	8	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/spizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-beef-b	經典費城起司牛肉比薩（大鬆厚）	18	1 片（80 g）	237	8.7	26.8	10.5	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/bpizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-beef-s	經典費城起司牛肉比薩（小鬆厚）	18	1 片（72 g）	206	7.7	22.8	9.4	11	必勝客	店家官網營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2026M10/spizza-02.jpg	Pizza Hut 披薩 鬆厚餅皮
+browse-pizzahut-parmesan-teriyaki	帕瑪森個人比薩－日式照燒雞	18	1 片（56 g）	148	4.6	18.1	6.3	11	必勝客	必勝即享站官方營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2025M1/Hot-Holder.pdf	Pizza Hut 披薩 個人披薩
+browse-pizzahut-parmesan-beef	帕瑪森個人比薩－經典費城起司牛肉	18	1 片（57 g）	165	6.6	18.9	7	11	必勝客	必勝即享站官方營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2025M1/Hot-Holder.pdf	Pizza Hut 披薩 個人披薩
+browse-pizzahut-parmesan-mentaiko	帕瑪森個人比薩－炙燒明太子嫩雞	18	1 片（59 g）	174	7	18.9	7.8	11	必勝客	必勝即享站官方營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2025M1/Hot-Holder.pdf	Pizza Hut 披薩 個人披薩
+browse-pizzahut-parmesan-veggie	帕瑪森個人比薩－彩蔬鮮菇	18	1 片（56 g）	151	6	18.2	6	11	必勝客	必勝即享站官方營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2025M1/Hot-Holder.pdf	Pizza Hut 披薩 個人披薩
+browse-pizzahut-parmesan-crispy	帕瑪森個人比薩－金沙黃金脆雞	18	1 片（65 g）	185	7.1	21.1	8	11	必勝客	必勝即享站官方營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2025M1/Hot-Holder.pdf	Pizza Hut 披薩 個人披薩
+browse-pizzahut-parmesan-supreme	帕瑪森個人比薩－超級總匯	18	1 片（65 g）	195	8.3	18.6	9.7	11	必勝客	必勝即享站官方營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2025M1/Hot-Holder.pdf	Pizza Hut 披薩 個人披薩
+browse-pizzahut-parmesan-hawaiian	帕瑪森個人比薩－夏威夷	18	1 片（52 g）	161	6.6	18.8	6.6	11	必勝客	必勝即享站官方營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2025M1/Hot-Holder.pdf	Pizza Hut 披薩 個人披薩
+browse-pizzahut-parmesan-octopus	帕瑪森個人比薩－和風章魚燒	18	1 片（61 g）	180	7.1	19.6	8.1	11	必勝客	必勝即享站官方營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2025M1/Hot-Holder.pdf	Pizza Hut 披薩 個人披薩
+browse-pizzahut-parmesan-pepperoni	帕瑪森個人比薩－雙層美式臘腸	18	1 片（48 g）	174	7.3	17.5	8.3	11	必勝客	必勝即享站官方營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2025M1/Hot-Holder.pdf	Pizza Hut 披薩 個人披薩
+browse-pizzahut-parmesan-seafood	帕瑪森個人比薩－海鮮	18	1 片（62 g）	162	7.2	18.4	6.3	11	必勝客	必勝即享站官方營養標示	https://image.pizzahut.com.tw/dynamic/nutrition/2025M1/Hot-Holder.pdf	Pizza Hut 披薩 個人披薩
+# 潮味決。套餐以估算食材份量及原味湯底用油計算，另附飲料及小菜分開記錄。
+browse-ciaowin-classic-set	湯滷合作套餐	1	1 碗（烏龍麵、原味湯底估算，不含另附飲料／小菜）	550	38.6	64.5	17.0	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 豬肉片 蛋白磚 花干 米血糕
+browse-ciaowin-protein-set	健人最愛套餐	1	1 碗（烏龍麵、原味湯底估算，不含另附飲料／小菜）	487	42.2	45.5	16.2	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 高蛋白 健身 豬肉片 黑豆干
+browse-ciaowin-meat-set	肉食系5盎司套餐	1	1 碗（烏龍麵、原味湯底估算，不含另附飲料／小菜）	675	41.9	52.8	33.5	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 肉食系五盎司 牛肉片 豬肉片 舒肥雞
+browse-ciaowin-panda-set	胖打熊貓豆腐套餐	1	1 碗（烏龍麵、原味湯底估算，不含另附飲料／小菜）	482	37.8	51.5	14.9	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 豬肉片 滷豆腐 招牌滷鴨血
+browse-ciaowin-chicken-set	元氣舒肥雞套餐	1	1 碗（烏龍麵、原味湯底估算，不含另附飲料／小菜）	469	40.0	63.9	7.8	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 雞胸 栗子地瓜
+browse-ciaowin-fairy-set	仙女 2.0 套餐	1	1 碗（烏龍麵、原味湯底估算，不含另附飲料／小菜）	353	14.1	62.4	7.8	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 仙女 蔬菜
+browse-ciaowin-plate-211	211餐盤套餐	1	1 碗（原味湯底估算，不含另附飲料／小菜）	455	34.2	46.2	16.5	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 飲控餐盤 豬肉片 地瓜 馬鈴薯
+browse-ciaowin-duck-blood	招牌滷鴨血	2	1 份（約 100 g，不含湯汁）	47	6.0	0.0	2.3	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.ciaowin.com/products_detail/17	潮味决 湯滷 湯滷專門店 滷味 麻辣鴨血
+browse-ciaowin-spicy-tofu	麻辣豆腐	2	1 份（約 100 g，不含湯汁）	114	8.5	6.0	6.4	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.ciaowin.com/products_detail/17	潮味决 湯滷 湯滷專門店 滷味 滷豆腐
+browse-ciaowin-panda-tofu	熊貓豆腐	2	1 份（約 120 g，不含湯汁）	96	8.7	3.6	5.2	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.ciaowin.com/products_detail/17	潮味决 湯滷 湯滷專門店 滷味 鴨血豆腐 麻辣小菜
+browse-ciaowin-fish-ball	麻辣乒乓魚蛋	2	1 份（約 60 g，不含湯汁）	112	7.7	7.2	6.0	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.ciaowin.com/products_detail/17	潮味决 湯滷 湯滷專門店 滷味 魚丸
+browse-ciaowin-egg-white	麻辣蛋白磚	2	1 份（約 60 g，不含湯汁）	68	10.0	2.3	2.1	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.ciaowin.com/products_detail/17	潮味决 湯滷 湯滷專門店 滷味 滷蛋白
+browse-ciaowin-cabbage	高麗菜	2	1 份（約 100 g，不含湯汁）	21	1.3	4.8	0.1	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 滷高麗菜
+browse-ciaowin-enoki	金針菇	2	1 份（約 75 g，不含湯汁）	25	1.9	5.4	0.2	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 滷金針菇
+browse-ciaowin-pork	豬肉片	2	1 份（約 75 g，不含湯汁）	104	15.8	0.0	4.0	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 滷豬肉
+browse-ciaowin-chicken	舒肥雞	2	1 份（約 90 g，不含湯汁）	105	21.0	0.5	1.7	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 舒肥雞胸
+browse-ciaowin-udon	烏龍麵	2	1 份（約 120 g，不含湯汁）	151	4.1	33.8	0.4	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.ciaowin.com/products_detail/17	潮味决 湯滷 湯滷專門店 滷味 烏冬 單點主食
+browse-ciaowin-rice-noodle	粿仔條	2	1 份（約 100 g，不含湯汁）	193	0.5	45.0	1.2	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.ciaowin.com/products_detail/17	潮味决 湯滷 湯滷專門店 滷味 粄條 單點主食
+browse-ciaowin-jinsyuan	冷泡金萱裝文青	3	1 瓶（無糖、未加料）	0	0.0	0.0	0.0	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 無糖冷泡金萱茶
+browse-ciaowin-oolong	經典烏龍森呼吸	3	1 瓶（無糖、未加料）	0	0.0	0.0	0.0	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 無糖烏龍茶
+browse-ciaowin-green-tea	梔子花綠茶好清新	3	1 瓶（無糖、未加料）	0	0.0	0.0	0.0	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 無糖綠茶
