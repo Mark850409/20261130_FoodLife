@@ -82,7 +82,7 @@ public final class MainActivity extends Activity {
     private static final int CHAT_MEAL_REQUEST = 412;
     private static final int MENU_TAB_REQUEST = 413;
     private static final int EXPORT_REPORT_REQUEST = 411;
-    private static final int[] FOOD_CHANNEL_ORDER = {FoodData.ALL, FoodData.DRINK_SHOPS, FoodData.NIGHT_MARKET,
+    private static final int[] FOOD_CHANNEL_ORDER = {FoodData.ALL, FoodData.MARKET, FoodData.DRINK_SHOPS, FoodData.NIGHT_MARKET,
             FoodData.FAST_FOOD, FoodData.STIR_FRY, FoodData.BENTO, FoodData.SNACKS, FoodData.FRUIT, FoodData.TAIWAN,
             FoodData.BREAKFAST, FoodData.CONVENIENCE, FoodData.HULK, FoodData.DUMPLINGS, FoodData.INGREDIENTS,
             FoodData.FAVORITES, FoodData.CUSTOM};
@@ -1002,6 +1002,7 @@ public final class MainActivity extends Activity {
 
         foodShortcuts = column();
         add(foodShortcuts, label("依分類瀏覽", 15, INK, true), 2);
+        add(foodShortcuts, foodChip("傳統市場", false, () -> selectFoodChannel(FoodData.MARKET)), 5);
         for (int i = 0; i < FOOD_SHORTCUTS.length; i += 3) {
             LinearLayout shortcuts = row();
             for (int j = i; j < i + 3; j++) {
@@ -1187,6 +1188,7 @@ public final class MainActivity extends Activity {
         if (foodChannel == FoodData.FAVORITES) return data.favorite(food);
         if (foodChannel == FoodData.SNACKS) return food.group == FoodData.SNACK_GROUP;
         if (foodChannel == FoodData.FRUIT) return food.group == FoodData.FRUIT_GROUP;
+        if (foodChannel == FoodData.MARKET) return MarketFoods.group(food) >= 0;
         return foodChannel == food.channel;
     }
 
@@ -1200,7 +1202,7 @@ public final class MainActivity extends Activity {
             for (FoodData.Food food : foods) {
                 if (inFoodChannel(food)) {
                     brands.add(food.brand);
-                    if (foodBrand.isEmpty() || food.brand.equals(foodBrand)) groups.add(food.group);
+                    if (foodBrand.isEmpty() || food.brand.equals(foodBrand)) groups.add(browseGroup(food));
                 }
             }
         }
@@ -1228,7 +1230,8 @@ public final class MainActivity extends Activity {
             for (int i = 0; i < labels.length; i++) {
                 int group = choices.get(i);
                 labels[i] = group == -1 ? "所有類型"
-                        : group == FAMILY_HEALTH_BOXES ? "健康志向" : FoodData.GROUPS[group];
+                        : group == FAMILY_HEALTH_BOXES ? "健康志向"
+                        : foodChannel == FoodData.MARKET ? MarketFoods.GROUPS[group] : FoodData.GROUPS[group];
             }
             int selected = Math.max(0, choices.indexOf(foodGroup));
             Button type = foodChip((foodGroup == -1 ? "類型" : labels[selected]) + " ▾", foodGroup != -1,
@@ -1242,6 +1245,17 @@ public final class MainActivity extends Activity {
         renderFoods();
     }
 
+    private int browseGroup(FoodData.Food food) {
+        return foodChannel == FoodData.MARKET ? MarketFoods.group(food) : food.group;
+    }
+
+    private boolean matchesMarketTitle(FoodData.Food food, String[] terms) {
+        if (foodChannel != FoodData.MARKET) return false;
+        String title = MarketFoods.title(food);
+        for (String term : terms) if (!title.contains(term)) return false;
+        return true;
+    }
+
     private void renderFoods() {
         foodResults.removeAllViews();
         String query = search.trim();
@@ -1252,11 +1266,15 @@ public final class MainActivity extends Activity {
         if (!query.isEmpty()) for (int i = 0; i < FoodData.SEARCH_RANKS; i++) ranked.add(new ArrayList<>());
         for (FoodData.Food food : foods) {
             boolean groupMatches = foodGroup == -1 || (foodGroup == FAMILY_HEALTH_BOXES
-                    ? food.familyHealthBox : food.group == foodGroup);
+                    ? food.familyHealthBox : browseGroup(food) == foodGroup);
             if (inFoodChannel(food) && (foodBrand.isEmpty() || food.brand.equals(foodBrand))
-                    && groupMatches && food.matches(terms)) {
+                    && groupMatches && (food.matches(terms) || matchesMarketTitle(food, terms))) {
                 if (query.isEmpty()) matches.add(food);
-                else ranked.get(food.searchRank(query, data.favorite(food))).add(food);
+                else {
+                    int rank = foodChannel == FoodData.MARKET && MarketFoods.title(food).equals(query)
+                            ? 0 : food.searchRank(query, data.favorite(food));
+                    ranked.get(rank).add(food);
+                }
             }
         }
         for (List<FoodData.Food> rank : ranked) matches.addAll(rank);
@@ -1304,7 +1322,7 @@ public final class MainActivity extends Activity {
         LinearLayout details = column();
         details.setPadding(dp(4), dp(5), dp(5), dp(5));
         details.setBackground(touch(Color.TRANSPARENT, 10));
-        details.addView(label(food.name, 17, INK, true));
+        details.addView(label(foodChannel == FoodData.MARKET ? MarketFoods.title(food) : food.name, 17, INK, true));
         add(details, label(food.serving + " · " + number(food.nutrients.calories) + " 大卡", 14, MUTED, false), 3);
         add(details, label((food.brand.isEmpty() ? "" : food.brand + " · ") + food.sourceNote, 12, FOREST, false), 3);
         details.setOnClickListener(view -> portionDialog(food));
@@ -1341,13 +1359,17 @@ public final class MainActivity extends Activity {
         LinearLayout form = form();
         form.addView(label("記錄至 " + journalDate.format(FULL_DATE), 15, MUTED, false));
         Spinner meal = spinner(FoodData.MEALS);
+        boolean market = foodChannel == FoodData.MARKET;
         int suggested = preferredMealForChannel();
-        if (!mealFromJournal && food.group == FoodData.FRUIT_GROUP) suggested = FoodData.FRUIT_MEAL;
+        if (!mealFromJournal && (food.group == FoodData.FRUIT_GROUP
+                || (market && MarketFoods.group(food) == MarketFoods.FRUIT))) suggested = FoodData.FRUIT_MEAL;
         if (!mealFromJournal && food.group == FoodData.SNACK_GROUP) suggested = FoodData.SNACK_MEAL;
         meal.setSelection(suggested);
         appendField(form, "餐別", meal);
-        EditText amount = input("例如 0.5", "1", true, 8);
-        appendField(form, "食用份數｜1 份 = " + food.serving, amount);
+        EditText amount = input(market ? "例如 150" : "例如 0.5", market ? "100" : "1", true, 8);
+        appendField(form, market ? "食用重量（g，可食部）" : "食用份數｜1 份 = " + food.serving, amount);
+        double unit = market ? 100 : 1;
+        String amountError = market ? "請輸入 1 到 10000 g" : "請輸入 0.01 到 100 份";
         TextView preview = label(nutritionLine(food.nutrients), 15, FOREST, true);
         add(form, preview, 14);
         add(form, label(food.sourceNote, 13, MUTED, false), 9);
@@ -1363,18 +1385,18 @@ public final class MainActivity extends Activity {
             add(form, source, 5);
         }
         watch(amount, () -> {
-            Double value = readNumber(amount, 0.01, 100, false);
-            preview.setText(value == null ? "請輸入 0.01 到 100 份" : nutritionLine(food.nutrients.times(value)));
+            Double value = readNumber(amount, 0.01 * unit, 100 * unit, false);
+            preview.setText(value == null ? amountError : nutritionLine(food.nutrients.times(value / unit)));
         });
-        AlertDialog dialog = dialog(food.name, form, "加入日記");
+        AlertDialog dialog = dialog(market ? MarketFoods.title(food) : food.name, form, "加入日記");
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
-            Double count = readNumber(amount, 0.01, 100, false);
+            Double count = readNumber(amount, 0.01 * unit, 100 * unit, false);
             if (count == null) {
-                amount.setError("請輸入 0.01 到 100 份");
+                amount.setError(amountError);
                 return;
             }
             int selected = meal.getSelectedItemPosition();
-            data.addEntry(journalDate.toString(), selected, food, count);
+            data.addEntry(journalDate.toString(), selected, food, count / unit);
             defaultMeal = selected;
             dialog.dismiss();
             open(0);
