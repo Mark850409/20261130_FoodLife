@@ -404,10 +404,21 @@ public final class MainActivity extends Activity {
         if (goal > 0) calorie.addView(label("目前目標 " + number(goal), 13, CITRUS, false));
         summary.addView(calorie);
         LinearLayout macros = row();
-        addMacro(macros, "蛋白質", total.protein);
-        addMacro(macros, "碳水", total.carbs);
-        addMacro(macros, "脂肪", total.fat);
+        boolean hasWeight = Double.isFinite(weight) && weight > 0;
+        double protein = hasWeight ? weight * 1.1 : 0;
+        double fatCalories = goal * 0.30;
+        double carbCalories = goal - protein * 4 - fatCalories;
+        boolean canAllocateCalories = hasWeight && goal > 0 && carbCalories > 0;
+        addDailyMacro(macros, "蛋白質", total.protein, protein);
+        addDailyMacro(macros, "碳水", total.carbs, canAllocateCalories ? carbCalories / 4 : 0);
+        addDailyMacro(macros, "脂肪", total.fat, canAllocateCalories ? fatCalories / 9 : 0);
         add(summary, macros, 6);
+        String macroNote;
+        if (!hasWeight) macroNote = "記錄這一天的實測體重後顯示建議量";
+        else if (goal <= 0) macroNote = "設定每日熱量目標後顯示碳水及脂肪建議量";
+        else if (!canAllocateCalories) macroNote = "目前熱量目標不足以分配三大營養素";
+        else macroNote = "依當日體重 " + number(weight) + " 公斤估算蛋白質 · 脂肪占目標熱量 30%";
+        add(summary, label(macroNote, 12, CITRUS, false), 5);
         add(card, summary, 7);
 
         for (int i = 0; i < meals.size(); i++) {
@@ -934,12 +945,20 @@ public final class MainActivity extends Activity {
         return summary;
     }
 
-    private void addMacro(LinearLayout parent, String name, double amount) {
+    private void addDailyMacro(LinearLayout parent, String name, double amount, double recommended) {
+        LinearLayout item = addMacro(parent, name, amount);
+        if (recommended > 0) {
+            add(item, label("建議 " + number(Math.round(recommended)) + " g", 13, CITRUS, false), 2);
+        }
+    }
+
+    private LinearLayout addMacro(LinearLayout parent, String name, double amount) {
         LinearLayout item = column();
         item.setPadding(0, 0, dp(6), 0);
         item.addView(label(name, 13, CITRUS, false));
         add(item, label(number(amount) + " g", 17, Color.WHITE, true), 3);
         parent.addView(item, new LinearLayout.LayoutParams(0, -2, 1));
+        return item;
     }
 
     private View journalRow(JSONObject entry, int index) {
@@ -1420,15 +1439,45 @@ public final class MainActivity extends Activity {
     }
 
     private void renderWeight() {
+        renderWeight(null);
+    }
+
+    private void renderWeightPreservingTodayInput() {
+        renderWeight(todayWeightInput.getText().toString());
+    }
+
+    private EditText todayWeightInput;
+
+    private void renderWeight(String pendingWeight) {
         if (weightContent == null) return;
         LinearLayout page = weightContent;
         page.removeAllViews();
+        LocalDate today = LocalDate.now();
+        page.addView(heading("今日體重", 21));
+        add(page, label(today.format(FULL_DATE), 13, MUTED, false), 4);
+        EditText todayKg = input("例如 80.2", pendingWeight == null ? weightValue(today) : pendingWeight, true, 8);
+        todayWeightInput = todayKg;
+        appendField(page, "實測體重（kg）", todayKg);
+        Button saveToday = button("儲存今日體重", FOREST, Color.WHITE);
+        saveToday.setOnClickListener(view -> {
+            Double weight = readNumber(todayKg, 1, 1000, false);
+            if (weight == null) {
+                todayKg.setError("請輸入 1 到 1000 kg");
+                return;
+            }
+            data.saveWeight(today.toString(), weight);
+            hideKeyboard();
+            renderWeight();
+            toast("已儲存今日體重");
+        });
+        add(page, saveToday, 9);
+
         LinearLayout title = row();
         title.addView(heading("體重紀錄", 19), new LinearLayout.LayoutParams(0, -2, 1));
-        Button enter = button("＋ 記體重", FOREST, Color.WHITE);
-        enter.setOnClickListener(view -> weightDialog(LocalDate.now()));
+        Button enter = button("補登體重", MINT, FOREST);
+        enter.setOnClickListener(view -> weightDialog(today));
         title.addView(enter);
-        add(page, title, 3);
+        add(page, title, 12);
 
         JSONObject weights = data.weights();
         List<String> dates = new ArrayList<>();
@@ -1517,7 +1566,7 @@ public final class MainActivity extends Activity {
     private void settings(LinearLayout page) {
         add(page, heading("設定", 27), 3);
         LinearLayout goals = panel(WHITE, LINE);
-        goals.addView(heading("目標與體重", 21));
+        goals.addView(heading("每日目標", 21));
         add(goals, label("目標可留空，之後也能更改。", 14, MUTED, false), 5);
         EditText calories = input("未設定", data.caloriesGoal() > 0 ? String.valueOf(data.caloriesGoal()) : "", true, 6);
         calories.setInputType(InputType.TYPE_CLASS_NUMBER);
@@ -1527,7 +1576,8 @@ public final class MainActivity extends Activity {
         Button calculator = button("每日熱量計算器", MINT, FOREST);
         calculator.setOnClickListener(view -> calorieCalculator(calories));
         add(goals, calculator, 8);
-        appendField(goals, "體重目標（kg）", kg);
+        appendField(goals, "目標體重（kg）", kg);
+        add(goals, label("用於比較體重進度。", 13, MUTED, false), 4);
         Button save = button("儲存目標", FOREST, Color.WHITE);
         save.setOnClickListener(view -> {
             Double kcal = readNumber(calories, 1, 100000, true);
@@ -1543,20 +1593,14 @@ public final class MainActivity extends Activity {
             data.saveGoals(kcal.intValue(), weight);
             hideKeyboard();
             save.requestFocus();
-            renderWeight();
+            renderWeightPreservingTodayInput();
             toast("已儲存目標");
         });
         add(goals, save, 16);
-        View divider = new View(this);
-        divider.setBackgroundColor(LINE);
-        LinearLayout.LayoutParams spacing = new LinearLayout.LayoutParams(-1, dp(1));
-        spacing.topMargin = dp(17);
-        spacing.bottomMargin = dp(12);
-        goals.addView(divider, spacing);
-        weightContent = column();
-        goals.addView(weightContent);
-        renderWeight();
         add(page, goals, 13);
+        weightContent = panel(WHITE, LINE);
+        renderWeight();
+        add(page, weightContent, 13);
         LinearLayout photoAi = panel(WHITE, LINE);
         photoAi.addView(heading("AI 服務", 19));
         TextView status = label(photoAiStatus(), 14, MUTED, false);
@@ -1743,9 +1787,11 @@ public final class MainActivity extends Activity {
     private String latestWeightForCalculator() {
         JSONObject weights = data.weights();
         String latest = "";
+        String today = LocalDate.now().toString();
         for (Iterator<String> dates = weights.keys(); dates.hasNext();) {
             String date = dates.next();
-            if (date.compareTo(latest) > 0 && weights.optDouble(date, 0) > 0) {
+            double value = weights.optDouble(date, 0);
+            if (date.compareTo(today) <= 0 && date.compareTo(latest) > 0 && Double.isFinite(value) && value > 0) {
                 latest = date;
             }
         }
