@@ -1,0 +1,52 @@
+name: Publish FoodLife 2.4.22
+on:
+  push:
+    branches: [foodlife/publish-2.4.22]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify the signed APK and publish the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=FoodLife-2.4.22-preview.apk
+          : > "$apk"
+          while IFS= read -r blob; do
+            gh api "repos/$GITHUB_REPOSITORY/git/blobs/$blob" --jq .content | base64 --decode >> "$apk"
+          done <<'FOODLIFE_APK_BLOBS'
+          7279d0a4aa9550d4a88c6c3b7dfdc041cf0036c7
+          3271350fba8a25ba5ae48837529acb406a66c3ca
+          d0994f839b045a7adfea5b0037f24fe3777abc51
+          829a0794646de24cdbf7224b4548a54c54d7d8c0
+          cba62b140f7ba387d5e9c64b94ff1b2819183418
+          51a66c3b85d167e06fcec175bc6edd6b366333ec
+          c1617accc0485bf3a4695f6c6dde1055ea5cce19
+          840f23a10f2cbfeed3033d1fb04cf5504c96bebb
+          26330833f8a2e1d1b8a11ba459bd757fb03229a7
+          aee7f92887d2be379b98d9599a7deee811589f15
+          7dc70e2c3b049d30f000c0311cef726ba7cbb201
+          945a159d276077746daa80d64357c5f986f8980b
+          9131ee8819320719d17c5c2f1d9f1224393410d9
+          8355ed65ce7b792eec889d929cebd96a7b50b360
+          16d619fd7de6139360a8b9587005633c61d1d582
+          c9008c82f34ce119a2e665f993f4016801d007d0
+          71fb5f696b89dc72b2601d56bb93dae98853fc94
+          5dc55362d0ebf268a41500264cc78017a4f137e8
+          FOODLIFE_APK_BLOBS
+          printf '%s  %s\n' f74285d6906b3163e632c8d61af7eb4bc26045f7cc960bef8d5bcb90fd744340 "$apk" | sha256sum --check -
+          test "$(stat -c '%s' "$apk")" = 9229632
+          cat > release-notes.md <<'NOTES'
+          ## FoodLife 2.4.22
+
+          - 找食物新增潮味決 21 個品項，以及傳統市場、85 度 C 和必勝客。
+          - AI 菜單依用餐方式與合理份量搭配三餐，並比較全日熱量與目標。
+
+          Assets 附上已簽署的 Android 測試版 APK，可覆蓋同系列 2.4.21 測試版。
+          NOTES
+          gh release create v2.4.22 "$apk" --repo "$GITHUB_REPOSITORY" --target 82599da10e77e577b897c1be066ca97dab675c84 --title 'FoodLife 2.4.22' --notes-file release-notes.md
