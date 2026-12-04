@@ -266,6 +266,7 @@ final class MealPhotoAi {
         }
 
         String displayMessage() {
+            if (status == 503) return "餐點辨識服務可能正在暖機或暫時忙碌，請稍候再試。";
             return "辨識服務（HTTP " + status + "）" + diagnose(status);
         }
 
