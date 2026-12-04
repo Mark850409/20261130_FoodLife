@@ -1099,3 +1099,27 @@ browse-ciaowin-rice-noodle	粿仔條	2	1 份（約 100 g，不含湯汁）	193	0
 browse-ciaowin-jinsyuan	冷泡金萱裝文青	3	1 瓶（無糖、未加料）	0	0.0	0.0	0.0	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 無糖冷泡金萱茶
 browse-ciaowin-oolong	經典烏龍森呼吸	3	1 瓶（無糖、未加料）	0	0.0	0.0	0.0	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 無糖烏龍茶
 browse-ciaowin-green-tea	梔子花綠茶好清新	3	1 瓶（無糖、未加料）	0	0.0	0.0	0.0	1	潮味決	菜單品項 · 參考食藥署食材及常見份量估算	https://www.foodpanda.com.tw/restaurant/kwjw/chao-wei-jue-tang-lu-zhuan-men-dian-tai-bei-san-min-fen-she-kwjw	潮味决 湯滷 湯滷專門店 滷味 無糖綠茶
+browse-maiting-roast-pork-toast	中秋烤肉蛋吐司	0	1 份（約 190 g）	439	25.2	42.1	19.3	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=3	麥町 烤肉蛋吐司 烤肉吐司 里肌豬排吐司
+browse-maiting-chicken-toast	鐵板燒雞排蛋吐司	0	1 份（約 195 g）	451	26.5	38.3	21.6	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=3	麥町 雞排蛋吐司 雞排吐司
+browse-maiting-spicy-pork-cheese-toast	地獄烤肉起司蛋吐司	0	1 份（約 210 g）	501	28.8	43.2	24.1	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=3	麥町 辣烤肉吐司 起司烤肉吐司
+browse-maiting-kimchi-pork-toast	泡菜雪花肉蛋吐司	0	1 份（約 215 g）	487	24.4	42.5	24.8	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=3	麥町 泡菜豬肉吐司 泡菜蛋吐司
+browse-maiting-snow-pork-toast	雪花肉蛋吐司	0	1 份（約 190 g）	479	23.9	41.1	24.7	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=3	麥町 雪花豬肉吐司 豬肉蛋吐司
+browse-maiting-fried-chicken-toast	鹹酥雞蛋吐司	0	1 份（約 220 g）	569	28.5	49.0	29.2	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=3	麥町 鹹酥雞吐司 炸雞蛋吐司
+browse-maiting-tuna-toast	和風鮪魚蛋吐司	0	1 份（193 g）	448	24.6	38.5	22.0	2	麥町吐司工房	臺北市食材登錄份量與熱量 · 三大營養素估算	https://foodtracer.health.gov.taipei/UniPages/CustPageView?fid=0b7e6364-ef37-4754-bfbd-f5ad4665934f&mid=04b1af3a-66ec-4aa4-a437-2141b1ae9fac&company_id=28844868&itemno=6&pt=%E5%90%90%E5%8F%B8%E7%B3%BB%E5%88%97	麥町 和風鮪魚吐司 鮪魚蛋吐司
+browse-maiting-bacon-toast	培根吐司	0	1 份（173 g）	405	15.7	33.0	23.9	2	麥町吐司工房	臺北市食材登錄份量與熱量 · 三大營養素估算	https://foodtracer.health.gov.taipei/UniPages/CustPageView?fid=0b7e6364-ef37-4754-bfbd-f5ad4665934f&mid=04b1af3a-66ec-4aa4-a437-2141b1ae9fac&company_id=28844868&itemno=7&pt=%E5%90%90%E5%8F%B8%E7%B3%BB%E5%88%97	麥町 培根蛋吐司
+browse-maiting-hot-dog-pancake	美式熱狗蔥花蛋餅	0	1 份（約 155 g）	354	14.8	27.8	20.8	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=2	麥町 熱狗蛋餅
+browse-maiting-kimchi-pork-pancake	泡菜雪花蔥花蛋餅	0	1 份（約 195 g）	456	20.3	29.1	29.0	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=2	麥町 泡菜蛋餅 泡菜雪花肉蛋餅
+browse-maiting-roast-pork-pancake	中秋烤肉蔥花蛋餅	0	1 份（約 180 g）	409	21.1	28.7	23.5	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=2	麥町 烤肉蛋餅 里肌蛋餅
+browse-maiting-radish-pancake	青葉招牌菜脯蛋餅	0	1 份（約 140 g）	295	9.9	25.9	17.8	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=2	麥町 菜脯蛋餅 蘿蔔乾蛋餅
+browse-maiting-scallion-pancake	香蔥美人蛋餅	0	1 份（114 g）	300	11.3	28.3	16.2	2	麥町吐司工房	臺北市食材登錄份量與熱量 · 三大營養素估算	https://foodtracer.health.gov.taipei/UniPages/CustPageView?fid=0b7e6364-ef37-4754-bfbd-f5ad4665934f&mid=04b1af3a-66ec-4aa4-a437-2141b1ae9fac&company_id=28844868&itemno=3	麥町 美人蛋餅 蔥花蛋餅 香蔥蛋餅
+browse-maiting-bacon-pancake	香煎培根蛋餅	0	1 份（143 g）	300	11.2	19.8	19.9	2	麥町吐司工房	臺北市食材登錄份量與熱量 · 三大營養素估算	https://foodtracer.health.gov.taipei/UniPages/CustPageView?fid=0b7e6364-ef37-4754-bfbd-f5ad4665934f&mid=04b1af3a-66ec-4aa4-a437-2141b1ae9fac&company_id=28844868-1&itemno=9&pt=%E8%9B%8B%E9%A4%85%E7%B3%BB%E5%88%97	麥町 培根蛋餅
+browse-maiting-beef-burger	國王厚牛美式漢堡	0	1 個（約 200 g）	571	24.2	46.9	32.7	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=4	麥町 國王厚牛 厚牛漢堡 牛肉堡
+browse-maiting-pork-burger	雪花肉蛋漢堡	0	1 個（約 205 g）	558	24.5	44.6	31.6	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=4	麥町 雪花肉漢堡 豬肉蛋堡
+browse-maiting-kimchi-pork-burger	泡菜雪花肉蛋漢堡	0	1 個（約 230 g）	565	25.0	46.1	31.7	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=4	麥町 泡菜漢堡 泡菜豬肉堡
+browse-maiting-grilled-chicken-burger	麥媽炭烤雞腿漢堡	0	1 個（約 190 g）	503	25.6	45.0	24.6	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=4	麥町 炭烤雞腿堡 雞腿漢堡
+browse-maiting-black-tea	手作紅茶	3	1 杯（約 350 mL，含糖估算）	81	0.0	20.9	0.1	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=6	麥町 紅茶 早餐紅茶
+browse-maiting-soy-milk	永和豆漿	3	1 杯（約 350 mL，含糖估算）	196	11.2	31.5	4.5	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=6	麥町 豆漿 有糖豆漿
+browse-maiting-milk-tea	手作奶茶	3	1 杯（約 350 mL，含糖估算）	202	0.5	33.5	7.7	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=6	麥町 奶茶 早餐奶茶
+browse-maiting-tea-latte	紅茶拿鐵	3	1 杯（約 350 mL，含糖估算）	183	5.4	27.3	6.4	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=6	麥町 鮮奶茶 紅茶鮮奶
+browse-maiting-chocolate-drink	濃情巧克力	3	1 杯（約 350 mL，含糖估算）	279	9.6	38.1	11.1	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=6	麥町 巧克力牛奶 可可
+browse-maiting-soup	主廚濃湯	13	1 碗（約 250 mL）	163	3.1	29.3	3.9	2	麥町吐司工房	店家菜單 · 參考食藥署食材及常見份量估算	https://www.mt-toast.com.tw/menu-inner.php?tid=6	麥町 濃湯 玉米濃湯
