@@ -1,0 +1,54 @@
+name: Publish FoodLife 2.4.26
+on:
+  push:
+    branches: [foodlife/publish-2.4.26]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Publish and verify the signed preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=FoodLife-2.4.25-preview.apk
+          apk=FoodLife-2.4.26-preview.apk
+          gh release download v2.4.25 --repo "$GITHUB_REPOSITORY" --pattern "$base"
+          printf '%s  %s\n' eb079c3d675642e8669b2bebc03771465bda0bae8f7762683f5f1e1c58fc5ac1 "$base" | sha256sum --check -
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/70bb977d6446b6cf64dac2cad3a7ebfe12484cd0" --jq .content | base64 --decode > delta.zlib
+          python3 - "$base" "$apk" <<'PY'
+          import base64
+          import json
+          from pathlib import Path
+          import sys
+          import zlib
+
+          base = Path(sys.argv[1]).read_bytes()
+          instructions = json.loads(zlib.decompress(Path("delta.zlib").read_bytes()))
+          with Path(sys.argv[2]).open("wb") as apk:
+              for instruction in instructions:
+                  if isinstance(instruction, str):
+                      apk.write(base64.b64decode(instruction, validate=True))
+                  else:
+                      offset, length = instruction
+                      apk.write(base[offset:offset + length])
+          PY
+          printf '%s  %s\n' 3e1a2de79abacc7008434b60fcbf961422772604b99178a68f9756dc28df2c0e "$apk" | sha256sum --check -
+          test "$(stat -c '%s' "$apk")" = 9233728
+          cat > release-notes.md <<'NOTES'
+          ## FoodLife 2.4.26
+
+          - 「找食物 → 連鎖早餐」新增麥町吐司工房 24 項品項，可依店家篩選，也可在 AI 菜單的早餐輸入「麥町」優先選用。
+          - 食物明細標明公開登錄的份量與熱量，以及營養估算值。
+
+          Assets 附上與 Google Drive 相同的已簽署測試版 APK，可更新同系列 2.4.25 測試版。
+          NOTES
+          gh release create v2.4.26 "$apk" --repo "$GITHUB_REPOSITORY" --target 9a38ff193b0c9428bfa9cf066537384dbab762d2 --title 'FoodLife 2.4.26' --notes-file release-notes.md
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/v2.4.26" > release.json
+          jq -e --arg apk "$apk" --arg digest "sha256:3e1a2de79abacc7008434b60fcbf961422772604b99178a68f9756dc28df2c0e" \
+            'select(.draft == false and .tag_name == "v2.4.26") | .assets[] | select(.name == $apk and .size == 9233728 and .digest == $digest and .state == "uploaded") | {browser_download_url, size, digest}' release.json
+          gh release view v2.4.26 --repo "$GITHUB_REPOSITORY" --json url --jq .url
